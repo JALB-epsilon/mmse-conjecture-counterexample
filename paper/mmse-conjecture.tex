@@ -265,34 +265,53 @@ of the full curves. This
 proves Theorem~\ref{propagation} without assuming convergence of the
 MMSE Taylor series at zero.
 
-\subsection{The construction}
-In the absolute-moment problem for partial sums \cite{bmsgauss},
-geometric scales give a normalized sum periodic in the logarithm
-of the scale. Complex conjugate rates allow cancellation of its
-nonconstant Fourier modes while the atom masses stay positive.
-Here $sM_{aX}(s)=(a^2s)M_X(a^2s)$ for $a>0$ gives translations on
-the full logarithmic line. We correct the Fourier transform of
-the difference of two finite-law profiles. Exchanging the two
-groups of atoms reverses the sign of a correction while both
-laws gain positive mass before normalization.
+\subsection{From absolute moments to MMSE}\label{origin}
+The key idea for Theorem~\ref{main} came from my earlier
+counterexample to Gaussian identification by absolute moments of
+partial sums \cite{bmsgauss}. In both problems the aim is to satisfy
+infinitely many exact identities by cancelling errors across scales
+while keeping every atom mass positive.
 
-Start from two finite laws having slightly different largest atom
-masses and many equal moments. We add small groups of atoms to both
-laws. Three features of the error determine the construction.
+In \cite{bmsgauss} independent copies of a purely atomic input give
+$\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}$ for every $n\ge1$.
+Geometric scales indexed by powers of five give a normalized sum
+periodic in the logarithm of the rescaled sample size. Conjugate
+complex rates cancel its nonconstant Fourier modes. A common law
+on the $5$-adic units coordinates the phases across scales. Bounding
+each correction relative to the mass of its residue class preserves
+positivity.
 
-First, multiplying $M_X(s)$ by $s$ makes a spatial dilation act as
-a translation in $x=\log s$. An isolated group can therefore produce
-a specified translate of a single profile. Second, adding groups
-is nonlinear. At high $s$, Gaussian localization makes separated
-groups nearly independent in the risk integral. At low $s$, equal
-moments within each pair of groups make the difference of the two
-risks very small, irrespective of the distances between groups.
-Third, the Fourier transforms of the available profiles must be
-large enough at every frequency to correct the outstanding difference
-at a small cost in mass.
+For MMSE the comparison law must change. For a centered input of
+variance one and any fixed $s>0$, the linear estimator gives
+\[
+ M_X(s)\le \frac{1}{1+s},
+ \qquad
+ M_X(s)=\frac{1}{1+s}\ \Longleftrightarrow\ X\sim N(0,1)
+\]
+by Guo et al.\ \cite[Proposition~15]{guo}. Thus even a single
+positive level distinguishes the Gaussian from every other such
+law. Both laws in Theorem~\ref{main} must be non-Gaussian.
 
-The last requirement sets the scale of the proof. With minimum atom
-mass $\e^{-A}$, a sector estimate gives a logarithmic strip of
+The proof here is independent of \cite{bmsgauss}. Set
+$F_X(x)=\e^x M_X(\e^x)$. Since $F_{aX}(x)=F_X(x+2\log a)$ for
+$a>0$, we can translate a profile along the whole real line.
+We start with two finite laws that agree in many moments but differ
+in their largest atom masses. At each step we approximate the
+negative of $F_X-F_Y$ by a finite sum of translated profiles.
+Exchanging the groups assigned to the two laws reverses the sign
+of a profile while both laws gain positive mass.
+
+The MMSE depends nonlinearly on the input law, so we must also
+control the interaction between groups. At high $s$, Gaussian
+localization makes separated groups nearly independent in the risk
+integral. At low $s$, matching moments within each pair of groups
+controls the error irrespective of the distances between groups.
+To keep the added mass small, we need quantitative lower bounds
+on the Fourier transforms of the available profiles at every
+frequency.
+
+The lower bound dictates the size of the rare atom. With minimum
+atom mass $\e^{-A}$, a sector estimate gives a logarithmic strip of
 half-width $\pi/(A+O(\log A))$. For the fixed sites of
 Section~\ref{packets} we also bound the risk variation caused by
 a perturbation of size $\e^{-N}$. Combining these bounds when

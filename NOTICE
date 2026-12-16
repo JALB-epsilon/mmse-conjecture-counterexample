@@ -14,10 +14,10 @@ statements, bounded-input transfer, heat-flow entropy, Gaussian
 mixtures, the sharp three-site results and a statement of the
 conjecture on one probability space.
 
-Both this MMSE construction and the author's earlier Gaussian
-counterexample use Fourier cancellation on a logarithmic scale
-under a positivity constraint. The MMSE theorem has a standalone
-Lean proof. The earlier paper is available at
+The author's earlier Gaussian counterexample supplied the key idea
+for the MMSE construction. Both proofs use Fourier cancellation on a
+logarithmic scale while preserving positive masses. The mathematical
+proofs are independent. See the earlier paper at
 https://arxiv.org/abs/2612.20988.
 
 Audit.lean, verification/Roots.lean, verification/prepare_replay.py

@@ -16,6 +16,8 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
+**Origin of the construction.** My [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988) supplied the key idea for the MMSE counterexample. The [comparison below](#connection-to-the-gaussian-counterexample) and Section 1.4 of the [manuscript](paper/mmse-conjecture.pdf) explain how the two independent proofs achieve cancellation while preserving positive masses.
+
 ## Reading the proofs
 
 The [root module](lean/RConjecture.lean) and its dependencies comprise 465 project modules. Lean audited 6,395 project declarations, with only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The independent Lean4Lean run checked 6,391 declarations. It skips four compiler-generated runtime helpers. The export contains all 3,514 public theorem names and their dependencies.
@@ -60,15 +62,28 @@ Almost every positive $q$-tuple identifies all laws on at most three sites exact
 
 ## Connection to the Gaussian counterexample
 
-The [earlier paper on absolute moments of partial sums](https://arxiv.org/abs/2612.20988) uses geometric scales indexed by powers of five. Its normalized sum is periodic in the logarithm of the scale. Conjugate complex rates cancel the nonconstant Fourier modes while keeping the atom masses positive.
+In my [earlier paper](https://arxiv.org/abs/2612.20988), a purely atomic input reproduces the first absolute moment of every Gaussian partial sum. The shared idea is to satisfy infinitely many exact identities by cancelling errors across scales while keeping every atom mass positive.
 
-For MMSE, set $F_X(x)=e^x M_X(e^x)$. The [scaling identity](lean/UScale.lean) gives
+For MMSE, the Gaussian itself is identifiable at **one positive SNR**. For a centered input of variance one and $s>0$, [Guo et al., Proposition 15](https://arxiv.org/pdf/1004.3332#page=13) gives
+
+$$M_X(s)\le \frac{1}{1+s},\qquad M_X(s)=\frac{1}{1+s}\ \Longleftrightarrow\ X\sim N(0,1).$$
+
+At zero every such input has MMSE one. At positive SNR, the equality case forces both members of the counterexample to be non-Gaussian.
+
+| | Absolute moments of partial sums | MMSE in Gaussian noise |
+|---|---|---|
+| Observations | Every positive integer sample size | Every real signal-to-noise ratio $s\ge 0$ |
+| Scale | Geometric scales give a periodic function of log sample size | Dilation translates a profile along the whole log SNR line |
+| Cancellation | Conjugate complex rates cancel nonconstant Fourier modes | Translated profiles approximate the negative of the current discrepancy |
+| Positivity | A common law on the $5$-adic units coordinates phases. Bounds in each residue class protect its mass. | Swapping the two groups of atoms reverses a correction. Both laws gain positive mass. |
+
+For $F_X(x)=e^x M_X(e^x)$ the [scaling identity](lean/UScale.lean) gives
 
 $$F_{aX}(x)=F_X(x+2\log a),\qquad a>0.$$
 
-Here the Fourier transform of the difference between two finite-stage profiles is defined on the whole real line. Swapping two groups of atoms reverses the sign of their contribution. Both measures gain positive mass. The proof controls the interaction between groups as it repeats this correction.
+The MMSE of a mixture depends nonlinearly on its components. The proof bounds the [interaction between groups](lean/UDRisk.lean) and uses a [rare central atom](lean/UMAsymptotic.lean) to obtain the Fourier lower bounds needed for [local inversion](lean/UTInverse.lean). The [successive corrections](lean/UGIteration.lean) drive the discrepancy to zero while preserving a difference in the largest atom masses.
 
-The MMSE proofs in this repository use Lean and Mathlib. The [earlier formalization](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b) supplies the design of several verification tools, as detailed in [NOTICE](NOTICE). The two constructions share the log-scale cancellation idea. The MMSE construction is independent of the earlier theorem and its $5$-adic arithmetic.
+The two mathematical proofs are independent. The MMSE formalization imports only this project's modules and Mathlib. [NOTICE](NOTICE) records the verification tools adapted from the [Gaussian repository](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b).
 
 ## Reproduction
 
@@ -86,6 +101,10 @@ The first command reconciles source hashes with the archived audit and replay re
 The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
 
 The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. These checks use the formal construction. They are separate from the 465 project modules.
+
+## Citation
+
+[CITATION.cff](CITATION.cff) gives the software citation for the Lean formalization and verification tools. The [manuscript](paper/mmse-conjecture.pdf) cites the [earlier Gaussian paper](https://arxiv.org/abs/2612.20988) in Section 1.4 and reference [6].
 
 ## License
 

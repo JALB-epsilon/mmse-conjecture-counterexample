@@ -19,7 +19,7 @@ Lean4Lean skips 4 compiler-generated runtime helpers named `_unsafe_rec`. The fu
 
 The [statement audit](ADVERSARIAL.md) connects Conjecture 1 to its Lean negation and compares the conditional expectation with optimization over all Borel estimators. After the build, run `python3 verification/statements.py` to check the three separate formulations in the [statement log](statements.txt). The supplemental checks import the library and do not contribute to its module count.
 
-The audit and replay tools adapt the [earlier Gaussian project](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b). The [mathematical connection](../README.md#connection-to-the-gaussian-counterexample) concerns Fourier cancellation after taking logarithms of scale. Mathlib is the only direct package dependency.
+The audit and replay tools adapt the [earlier Gaussian project](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b). The [Gaussian paper](https://arxiv.org/abs/2612.20988) supplied the [idea of cancellation across scales](../README.md#connection-to-the-gaussian-counterexample) while preserving positive masses. The MMSE proof is independent. Mathlib is the only direct package dependency.
 
 ## Clean check
 

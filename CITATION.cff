@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this repository when using its Lean formalization or verification
+  tools. The accompanying manuscript gives the mathematical arguments.
+type: software
+title: "The MMSE conjecture: false in general, true for finite laws"
+authors:
+  - family-names: Lara Benitez
+    given-names: Jose Antonio
+repository-code: https://github.com/JALB-epsilon/mmse_conjecture
+url: https://github.com/JALB-epsilon/mmse_conjecture/blob/main/paper/mmse-conjecture.pdf
+abstract: >-
+  This Lean 4 development constructs two centered unit-variance laws, distinct
+  even up to reflection, with equal minimum mean-square error at every
+  signal-to-noise ratio in Gaussian noise. It also proves that observations at
+  any infinite set of positive ratios identify a finite reference law up to
+  translation and reflection among compactly supported laws.
+keywords:
+  - minimum mean-square error
+  - Gaussian channel
+  - identifiability
+  - Lean 4
+  - formal verification
+references:
+  - type: article
+    title: First absolute moments of partial sums do not characterize the Gaussian law
+    authors:
+      - family-names: Lara Benitez
+        given-names: Jose Antonio
+    journal: arXiv
+    year: 2026
+    status: preprint
+    identifiers:
+      - type: other
+        value: "arXiv:2612.20988"
+    url: https://arxiv.org/abs/2612.20988
+    scope: >-
+      This paper supplied the idea of cancelling errors across scales while
+      preserving positive atom masses. The MMSE proof is independent.
