@@ -3,12 +3,13 @@ message: >-
   Please cite this repository when using its Lean formalization or verification
   tools. The accompanying manuscript gives the mathematical arguments.
 type: software
+version: "1.0.0"
 title: "The MMSE conjecture: false in general, true for finite laws"
 authors:
   - family-names: Lara Benitez
     given-names: Jose Antonio
-repository-code: https://github.com/JALB-epsilon/mmse_conjecture
-url: https://github.com/JALB-epsilon/mmse_conjecture/blob/main/paper/mmse-conjecture.pdf
+repository-code: https://github.com/JALB-epsilon/mmse-conjecture-counterexample
+url: https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/paper/mmse-conjecture.pdf
 abstract: >-
   This Lean 4 development constructs two centered unit-variance laws, distinct
   even up to reflection, with equal minimum mean-square error at every

@@ -103,15 +103,19 @@ carried by a countable subset of $\R$, such that
 \[
                             M_X(s)=M_Y(s)\qquad(0\le s<\infty).
 \]
-For each $0<t<1$ there is also an incongruent pair with
-strictly positive densities. We use $\sqrt{1-t}\,X+\sqrt t\,G$ and
-$\sqrt{1-t}\,Y+\sqrt t\,G$, where $G$ is standard Gaussian and
-independent of the countably carried pair. The resulting laws are
-centered with variance one and have the same MMSE at every $s\ge0$.
-Their densities are bounded by $(2\pi t)^{-1/2}$ and extend to
+Fix this pair $X,Y$ and let $G$ be a standard Gaussian independent
+of $(X,Y)$. For every $0<t<1$, the laws of $\sqrt{1-t}\,X+\sqrt t\,G$
+and $\sqrt{1-t}\,Y+\sqrt t\,G$ are incongruent, centered and of
+variance one. Their MMSEs agree at every $s\ge0$. Their densities
+are strictly positive, bounded by $(2\pi t)^{-1/2}$ and extend to
 entire functions. For $t\ge1/2$ their laws are each within $1-t$
 of $N(0,1)$ in total variation distance $\sup_E |P(E)-Q(E)|$.
 \end{theorem}
+
+At any fixed $s>0$, only the standard Gaussian attains
+$M_X(s)=1/(1+s)$ among centered laws of variance one
+\cite[Proposition~15]{guo}. Every total variation neighborhood of
+the Gaussian contains two incongruent laws with identical MMSE curves.
 
 \begin{theorem}[Finite reference]\label{finite}
 Let $X$ have finite support and $Y$ compact support in $\R$.
@@ -289,9 +293,8 @@ variance one and any fixed $s>0$, the linear estimator gives
  \qquad
  M_X(s)=\frac{1}{1+s}\ \Longleftrightarrow\ X\sim N(0,1)
 \]
-by Guo et al.\ \cite[Proposition~15]{guo}. Thus even a single
-positive level distinguishes the Gaussian from every other such
-law. Both laws in Theorem~\ref{main} must be non-Gaussian.
+by Guo et al.\ \cite[Proposition~15]{guo}. In particular both laws
+in Theorem~\ref{main} must be non-Gaussian.
 
 The proof here is independent of \cite{bmsgauss}. Set
 $F_X(x)=\e^x M_X(\e^x)$. Since $F_{aX}(x)=F_X(x+2\log a)$ for
@@ -931,11 +934,20 @@ moving $|z|/1000$ to the left, then use the arithmetic-geometric
 mean inequality in $x$. This bounds the shifted integral absolutely
 and gives the remainder in \eqref{firstpole}.
 
-\subsection{The residue integral}
-It remains to bound the integral in \eqref{firstpole} from below.
-On the real axis the integrand is exponentially larger than the
-integral, so we first deform the path. The integrand is even there.
-On the positive half-line continue $\log\cosh z$ by
+\subsection{The residue integral}\label{residuecomparison}
+Write $f_N$ for the integrand in \eqref{firstpole} and
+$J_N=\int_\R f_N(z)\,\dd z$. At $z=N$ we have
+$\re p(N)=4N+O(1)$ and $\im p(N)=-2\pi$, so
+\[
+ \frac{\log|f_N(N)|}{N}
+ =\frac{\omega}{N}\arg p(N)-\frac{N}{2}\re\frac1{p(N)}+o(1)
+ \longrightarrow -\frac12-\frac18=-\frac58 .
+\]
+Equations \eqref{firstpole} and \eqref{limit} will give
+$N^{-1}\log|J_N|\to-1$. Thus $|f_N(N)|/|J_N|=\e^{(3/8+o(1))N}$.
+To evaluate the integral we deform the path.
+Since $f_N$ is even, we work on the positive half-line and
+continue $\log\cosh z$ by
 \[
         L(z)=z+\log\big((1+\e^{-2z})/2\big),\qquad
         p(z)=2(N+L(z)-\pi\ii).
@@ -1829,17 +1841,17 @@ preserves congruence.
 
 \section{Formal verification}\label{formal}
 
-We formalized the main results in Lean~4 with Mathlib. The development is
-in the repository
-\href{https://github.com/JALB-epsilon/mmse_conjecture}{\texttt{JALB-epsilon/mmse\_conjecture}}.
+We formalized the main results in Lean~4 with Mathlib. The proofs
+and verification records are in
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/d9254cfa46f125db84dd5cf50aa75348cf896c77}{\texttt{mmse-conjecture-counterexample}, commit \texttt{d9254cf}}.
 The audit and replay tools adapt those of the
 \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Gaussian counterexample repository}~\cite{bmsgauss}.
 The MMSE proofs import only this project's modules and Mathlib.
 The proofs use the axioms \id{propext}, \id{Classical.choice} and
 \id{Quot.sound} and no others. The public statements about the MMSE use
-conditional expectation given the noisy observation. In the
-counterexamples of Theorem~\ref{main} each observation is defined on the product of the
-input law and the standard Gaussian law. The statements include
+conditional expectation given the noisy observation. The
+library states the countable and analytic examples on the product
+of each input law with the standard Gaussian law. It verifies
 independence, integrability of the squared losses, mean zero and
 unit variance. Theorem \id{posterior\_integral} proves the Gaussian
 integral formula on arbitrary probability spaces.
@@ -1851,11 +1863,13 @@ normal variable independent of the pair. The counterexample attains
 the same minimum over measurable estimators for both inputs, with
 $0<M_X(s)=M_Y(s)\le (1+s)^{-1}$ for $s\ge0$ and $M_X(0)=1$.
 
-The file \texttt{verification/TheoremOne.lean} states Theorem~\ref{main}
-as printed, with one countably carried pair for every $t$. It also
-states the rescaling assertion of Theorem~\ref{three-sharp} with
-conditional expectations. The declarations below are in the
-namespace \id{MMSE}. The README gives their source modules.
+In \texttt{verification/}, \texttt{TheoremOne.lean} proves
+Theorem~\ref{main} on one space with $X,Y$ fixed before $t$ is
+quantified, and verifies the rescaling in Theorem~\ref{three-sharp}.
+\texttt{GaussianExtremality.lean} checks the Gaussian equality case
+in Section~\ref{origin}. \texttt{ResidueCheck.lean} verifies both
+exponential rates in Section~\ref{residuecomparison}.
+The table uses the namespace \id{MMSE}. The README lists the modules.
 \smallskip
 \begin{center}
 \small
