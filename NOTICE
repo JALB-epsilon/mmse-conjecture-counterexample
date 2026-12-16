@@ -1,0 +1,20 @@
+The MMSE conjecture: false in general, true for finite laws
+Jose Antonio Lara Benitez
+
+The Lean development and verification programs are distributed under
+the Apache License, Version 2.0. The paper and its LaTeX source are
+separate from the software.
+
+The project incorporates the author's earlier formalizations of
+finite-alphabet MMSE identification and the general counterexample.
+The finite-input project contributes 182 modules. The counterexample
+project contributes 194, of which 40 are common to both. The combined
+project preserves those 336 modules and adds 124 for the joint
+statements, bounded-input transfer, heat-flow entropy, Gaussian
+mixtures and the sharp three-site results.
+
+Audit.lean, verification/Roots.lean, verification/prepare_replay.py
+and verification/external.py adapt verification tools from the author's
+First absolute moments of partial sums do not characterize the Gaussian law,
+https://github.com/JALB-epsilon/bms-gaussian-counterexample
+Apache License, Version 2.0.

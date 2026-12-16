@@ -16,6 +16,55 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
+## Reading the proofs
+
+The 22 principal statements in [Audit.lean](Audit.lean) use only Lean's Init library and Mathlib in their types. The statements expose the conditional expectations, measures, quantifiers and limits. The Lean namespace is `MMSE`.
+
+| Result | Principal declarations | Source |
+|---|---|---|
+| Original question restricted to standardized laws | `conjecture_one_false` | [NNegation](lean/NNegation.lean) |
+| Countable, analytic and local counterexamples | `countable_counterexample`, `analytic_counterexample`, `local_counterexample` | [UCounterexample](lean/UCounterexample.lean) |
+| Same pairs with equal heat-flow entropy | `countable_counterexample_entropy`, `analytic_counterexample_entropy` | [NHeatFailure](lean/NHeatFailure.lean) |
+| Finite reference and compact or finite Gaussian mixture competitor | `finite_reference` | [NConjecture](lean/NConjecture.lean) |
+| Any infinite positive schedule and flat agreement at zero | `finite_compact_iff` | [NPublic](lean/NPublic.lean) |
+| Flat agreement or bounded infinite samples determine the curve | `bounded_transfer` | [NClass](lean/NClass.lean) |
+| Minimum component variance and mass, recovery for equal variances | `gaussian_mixture_recovery` | [NMixturePublic](lean/NMixturePublic.lean) |
+| Heat-flow entropy difference and finite identification | `entropy_area`, `finite_compact_entropy` | [NHeatPublic](lean/NHeatPublic.lean) |
+| Finite identification and asymptotic discrepancy at both ends | `infinite_samples`, `finite_two_limits` | [HFinite](lean/HFinite.lean) |
+| Uniform order at zero | `bounded_power` | [HUniform](lean/HUniform.lean) |
+| Simultaneous and fixed-reference designs | `generic_design`, `fixed_design` | [SSSamples](lean/SSSamples.lean) |
+| Three-site sharp almost-everywhere count and open family of ambiguous eight-tuples | `three_site_generic_channel`, `three_site_bad_eight_example` | [AXNine](lean/AXNine.lean) |
+| Every seven-tuple can fail | `three_site_sample_example` | [ASeven](lean/ASeven.lean) |
+| First unequal coefficient at order eight | `three_site_example` | [AThree](lean/AThree.lean) |
+| Risk formula on arbitrary probability spaces | `posterior_integral` | [MCanonical](lean/MCanonical.lean) |
+
+The negation is stated on a smaller class than the original conjecture. A universal characterization for centered inputs would in particular hold for centered inputs of variance one. The two laws use canonical product spaces with independent standard Gaussian noise. The stronger statements explicitly exclude every translation and reflection.
+
+### Counterexample
+
+Multiplying the risk by the signal-to-noise ratio turns spatial dilation into translation of a profile in the logarithm of that ratio. A [sector estimate](lean/UDRisk.lean) controls the interaction of distant groups. [Moment cancellation](lean/UEVariation.lean) controls the low-signal tail. A rare central atom supplies a profile with a [uniformly nonzero transform](lean/UBLower.lean) at frequencies selected by its mass. The [residue asymptotic](lean/UMAsymptotic.lean) is the key lower bound.
+
+[Local inversion](lean/UTInverse.lean), [quadrature](lean/UQuadrature.lean) and [finite approximation](lean/UJApprox.lean) give translates that cancel a prescribed difference of profiles. The [positive correction](lean/UZSynthesis.lean) adds a small group to each law. The [iteration](lean/UGIteration.lean) preserves the discrepancy of the largest atom masses and makes the profile error tend to zero. [Passage to the limit](lean/ULSequence.lean), [centering and scaling](lean/UNormalized.lean) and [continuity at zero](lean/UContinuity.lean) give the standardized laws. Adding independent [Gaussian noise](lean/VHIdentity.lean) preserves equality and yields the [total variation estimate](lean/VTLower.lean).
+
+### Finite identification
+
+The low-signal argument turns flat agreement into a [contour identity](lean/ZPContour.lean). A [circle](lean/ZGCircle.lean) enclosing a selected zero permits continuation to negative values of the parameter. The [pole test](lean/ZCPole.lean) recovers the extreme sites. [Distinct pole orders](lean/ZEqual.lean) prevent a cancellation when two rates coincide. The [high-signal expansion](lean/HFinite.lean) excludes infinitely many crossings escaping to infinity.
+
+For bounded laws, a [maximum principle](lean/NFMaximum.lean) and a [truncation argument](lean/NFIdentity.lean) give equality of the full curves. [Compactness and separation](lean/NCompact.lean) reduce a compact competitor of a finite law to the finite case. For [mixtures](lean/NRMixture.lean), removing a common Gaussian component brings the smallest variance to zero. The weight of the remaining atoms is visible in the high-signal limit. The [integral I–MMSE formula](lean/VEEquality.lean) transfers the negative and positive results to heat-flow entropy.
+
+In the three-site problem an open family of ambiguous eight-tuples proves that nine observations are necessary for **almost every design** to identify every law in the class. Whether some particular eight-tuple identifies every law in the class remains open here.
+
+## Reproduction
+
+With Python 3, Git and [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
+
+```sh
+python3 verification/three-atoms-check.py
+python3 verify.py --cache
+```
+
+The first command checks the rational certificates in the appendix. The second builds the project, checks principal signatures and transitive axioms, and performs a fresh Lean kernel replay. The complete root is [NConjecture](lean/NConjecture.lean). The combined clean build and a separate audit passed locally. The replay and independent verification records will be archived in a follow-up commit.
+
 ## AI assistance
 
 The manuscript describes extensive use of OpenAI’s Astra and Anthropic’s Claude Fable in developing and checking the mathematics. OpenAI Codex assisted with the research, Lean formalization, verification scripts and writing.

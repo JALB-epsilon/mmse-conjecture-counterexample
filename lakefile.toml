@@ -1,0 +1,1389 @@
+name = "mmseConjecture"
+version = "0.1.0"
+defaultTargets = ["NConjecture"]
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ACConvolution"
+
+[[lean_lib]]
+name = "ACCost"
+
+[[lean_lib]]
+name = "ACDensity"
+
+[[lean_lib]]
+name = "ACDeriv"
+
+[[lean_lib]]
+name = "ACExpansion"
+
+[[lean_lib]]
+name = "ACExtract"
+
+[[lean_lib]]
+name = "ACGaussian"
+
+[[lean_lib]]
+name = "ACMixed"
+
+[[lean_lib]]
+name = "ACOrder"
+
+[[lean_lib]]
+name = "ACPolynomial"
+
+[[lean_lib]]
+name = "ACRemainder"
+
+[[lean_lib]]
+name = "ADAsymptotic"
+
+[[lean_lib]]
+name = "ADBase"
+
+[[lean_lib]]
+name = "ADChart"
+
+[[lean_lib]]
+name = "ADConstruct"
+
+[[lean_lib]]
+name = "ADContract"
+
+[[lean_lib]]
+name = "ADDivide"
+
+[[lean_lib]]
+name = "ADEval"
+
+[[lean_lib]]
+name = "ADIntegral"
+
+[[lean_lib]]
+name = "ADInverse"
+
+[[lean_lib]]
+name = "ADKernel"
+
+[[lean_lib]]
+name = "ADLocal"
+
+[[lean_lib]]
+name = "ADPowers"
+
+[[lean_lib]]
+name = "ADRegular"
+
+[[lean_lib]]
+name = "ADSystem"
+
+[[lean_lib]]
+name = "AJLaw"
+
+[[lean_lib]]
+name = "AJMoments"
+
+[[lean_lib]]
+name = "AJNodes"
+
+[[lean_lib]]
+name = "AKArithmetic"
+
+[[lean_lib]]
+name = "AKChecks"
+
+[[lean_lib]]
+name = "AKContract"
+
+[[lean_lib]]
+name = "AKCore"
+
+[[lean_lib]]
+name = "AKFirst"
+
+[[lean_lib]]
+name = "AKRecurrence"
+
+[[lean_lib]]
+name = "AKRoot"
+
+[[lean_lib]]
+name = "AKRows"
+
+[[lean_lib]]
+name = "AKSolution"
+
+[[lean_lib]]
+name = "AKStamp"
+
+[[lean_lib]]
+name = "AKTransfer"
+
+[[lean_lib]]
+name = "AKWitness"
+
+[[lean_lib]]
+name = "ASeven"
+
+[[lean_lib]]
+name = "AThree"
+
+[[lean_lib]]
+name = "AXEight"
+
+[[lean_lib]]
+name = "AXGap"
+
+[[lean_lib]]
+name = "AXGrid"
+
+[[lean_lib]]
+name = "AXNine"
+
+[[lean_lib]]
+name = "AXRealize"
+
+[[lean_lib]]
+name = "AXRectangle"
+
+[[lean_lib]]
+name = "AXSites"
+
+[[lean_lib]]
+name = "AXStable"
+
+[[lean_lib]]
+name = "AYBounds"
+
+[[lean_lib]]
+name = "AYChecks"
+
+[[lean_lib]]
+name = "AYContract"
+
+[[lean_lib]]
+name = "AYEntry"
+
+[[lean_lib]]
+name = "AYIdentify"
+
+[[lean_lib]]
+name = "AYKernel"
+
+[[lean_lib]]
+name = "AYProduct"
+
+[[lean_lib]]
+name = "AYRows"
+
+[[lean_lib]]
+name = "AYTransfer"
+
+[[lean_lib]]
+name = "AYWitness"
+
+[[lean_lib]]
+name = "AZBranch"
+
+[[lean_lib]]
+name = "AZCoords"
+
+[[lean_lib]]
+name = "AZDesign"
+
+[[lean_lib]]
+name = "AZEdges"
+
+[[lean_lib]]
+name = "AZExpansion"
+
+[[lean_lib]]
+name = "AZKernel"
+
+[[lean_lib]]
+name = "AZLaw"
+
+[[lean_lib]]
+name = "AZOpen"
+
+[[lean_lib]]
+name = "AZPowers"
+
+[[lean_lib]]
+name = "AZRectangle"
+
+[[lean_lib]]
+name = "AZRegular"
+
+[[lean_lib]]
+name = "AZSigns"
+
+[[lean_lib]]
+name = "AZSystem"
+
+[[lean_lib]]
+name = "HBAffine"
+
+[[lean_lib]]
+name = "HBCuts"
+
+[[lean_lib]]
+name = "HBFinite"
+
+[[lean_lib]]
+name = "HBFlux"
+
+[[lean_lib]]
+name = "HBPartition"
+
+[[lean_lib]]
+name = "HBSetup"
+
+[[lean_lib]]
+name = "HCAAnalytic"
+
+[[lean_lib]]
+name = "HCABound"
+
+[[lean_lib]]
+name = "HCAIntegral"
+
+[[lean_lib]]
+name = "HCTConclusion"
+
+[[lean_lib]]
+name = "HCTDecay"
+
+[[lean_lib]]
+name = "HCTFirst"
+
+[[lean_lib]]
+name = "HCTScale"
+
+[[lean_lib]]
+name = "HCTWatson"
+
+[[lean_lib]]
+name = "HFinite"
+
+[[lean_lib]]
+name = "HKTransform"
+
+[[lean_lib]]
+name = "HKWave"
+
+[[lean_lib]]
+name = "HPLGaussian"
+
+[[lean_lib]]
+name = "HPLLeading"
+
+[[lean_lib]]
+name = "HPLResidual"
+
+[[lean_lib]]
+name = "HUBasis"
+
+[[lean_lib]]
+name = "HUDiscrepancy"
+
+[[lean_lib]]
+name = "HUExpression"
+
+[[lean_lib]]
+name = "HUSites"
+
+[[lean_lib]]
+name = "HUniform"
+
+[[lean_lib]]
+name = "HXApprox"
+
+[[lean_lib]]
+name = "HXEdge"
+
+[[lean_lib]]
+name = "HXIntervals"
+
+[[lean_lib]]
+name = "HXLeading"
+
+[[lean_lib]]
+name = "HXQuad"
+
+[[lean_lib]]
+name = "HXRemote"
+
+[[lean_lib]]
+name = "HXWave"
+
+[[lean_lib]]
+name = "MAccuracy"
+
+[[lean_lib]]
+name = "MAction"
+
+[[lean_lib]]
+name = "MAggregate"
+
+[[lean_lib]]
+name = "MAnnihilate"
+
+[[lean_lib]]
+name = "MApprox"
+
+[[lean_lib]]
+name = "MBase"
+
+[[lean_lib]]
+name = "MBernstein"
+
+[[lean_lib]]
+name = "MBinary"
+
+[[lean_lib]]
+name = "MBinaryID"
+
+[[lean_lib]]
+name = "MBlock"
+
+[[lean_lib]]
+name = "MBlockMotion"
+
+[[lean_lib]]
+name = "MBlockRisk"
+
+[[lean_lib]]
+name = "MBoundaryB"
+
+[[lean_lib]]
+name = "MCancel"
+
+[[lean_lib]]
+name = "MCanonical"
+
+[[lean_lib]]
+name = "MCenter"
+
+[[lean_lib]]
+name = "MChains"
+
+[[lean_lib]]
+name = "MCommon"
+
+[[lean_lib]]
+name = "MConvex"
+
+[[lean_lib]]
+name = "MCosine"
+
+[[lean_lib]]
+name = "MCut"
+
+[[lean_lib]]
+name = "MDelta"
+
+[[lean_lib]]
+name = "MDistance"
+
+[[lean_lib]]
+name = "MDoubling"
+
+[[lean_lib]]
+name = "MEdgeData"
+
+[[lean_lib]]
+name = "MEdges"
+
+[[lean_lib]]
+name = "MEndpoint"
+
+[[lean_lib]]
+name = "MEstimate"
+
+[[lean_lib]]
+name = "MExponent"
+
+[[lean_lib]]
+name = "MExtend"
+
+[[lean_lib]]
+name = "MExtremal"
+
+[[lean_lib]]
+name = "MFiniteLaw"
+
+[[lean_lib]]
+name = "MFiniteSpectrum"
+
+[[lean_lib]]
+name = "MFirstMismatch"
+
+[[lean_lib]]
+name = "MFirstScale"
+
+[[lean_lib]]
+name = "MFrequency"
+
+[[lean_lib]]
+name = "MGaussMoments"
+
+[[lean_lib]]
+name = "MGeneric"
+
+[[lean_lib]]
+name = "MGrid"
+
+[[lean_lib]]
+name = "MGuard"
+
+[[lean_lib]]
+name = "MHarmonic"
+
+[[lean_lib]]
+name = "MHeatSum"
+
+[[lean_lib]]
+name = "MHeatTest"
+
+[[lean_lib]]
+name = "MIdentification"
+
+[[lean_lib]]
+name = "MIdentificationB"
+
+[[lean_lib]]
+name = "MIncrement"
+
+[[lean_lib]]
+name = "MInterior"
+
+[[lean_lib]]
+name = "MIntervals"
+
+[[lean_lib]]
+name = "MIsolated"
+
+[[lean_lib]]
+name = "MIsolatedA"
+
+[[lean_lib]]
+name = "MJensen"
+
+[[lean_lib]]
+name = "MJoint"
+
+[[lean_lib]]
+name = "MJump"
+
+[[lean_lib]]
+name = "MKernel"
+
+[[lean_lib]]
+name = "MLabels"
+
+[[lean_lib]]
+name = "MLeading"
+
+[[lean_lib]]
+name = "MLinkMatch"
+
+[[lean_lib]]
+name = "MLinks"
+
+[[lean_lib]]
+name = "MLocal"
+
+[[lean_lib]]
+name = "MLocalHeat"
+
+[[lean_lib]]
+name = "MLogMoments"
+
+[[lean_lib]]
+name = "MLower"
+
+[[lean_lib]]
+name = "MMinimum"
+
+[[lean_lib]]
+name = "MOneSided"
+
+[[lean_lib]]
+name = "MPartition"
+
+[[lean_lib]]
+name = "MPeano"
+
+[[lean_lib]]
+name = "MPolynomial"
+
+[[lean_lib]]
+name = "MPolynomialWindow"
+
+[[lean_lib]]
+name = "MPosterior"
+
+[[lean_lib]]
+name = "MPrecision"
+
+[[lean_lib]]
+name = "MPrimitive"
+
+[[lean_lib]]
+name = "MProduct"
+
+[[lean_lib]]
+name = "MProgression"
+
+[[lean_lib]]
+name = "MRate"
+
+[[lean_lib]]
+name = "MRatios"
+
+[[lean_lib]]
+name = "MReconstruction"
+
+[[lean_lib]]
+name = "MRemote"
+
+[[lean_lib]]
+name = "MReposition"
+
+[[lean_lib]]
+name = "MResidual"
+
+[[lean_lib]]
+name = "MResolution"
+
+[[lean_lib]]
+name = "MResolutionA"
+
+[[lean_lib]]
+name = "MRunRisk"
+
+[[lean_lib]]
+name = "MRuns"
+
+[[lean_lib]]
+name = "MSamples"
+
+[[lean_lib]]
+name = "MSeparated"
+
+[[lean_lib]]
+name = "MSeparatedBlocks"
+
+[[lean_lib]]
+name = "MSharp"
+
+[[lean_lib]]
+name = "MShift"
+
+[[lean_lib]]
+name = "MShort"
+
+[[lean_lib]]
+name = "MSites"
+
+[[lean_lib]]
+name = "MSix"
+
+[[lean_lib]]
+name = "MSpectrum"
+
+[[lean_lib]]
+name = "MStrip"
+
+[[lean_lib]]
+name = "MTelescope"
+
+[[lean_lib]]
+name = "MTest"
+
+[[lean_lib]]
+name = "MThreshold"
+
+[[lean_lib]]
+name = "MTransform"
+
+[[lean_lib]]
+name = "MTransport"
+
+[[lean_lib]]
+name = "MTrim"
+
+[[lean_lib]]
+name = "MTriple"
+
+[[lean_lib]]
+name = "MTwo"
+
+[[lean_lib]]
+name = "MUnboundedA"
+
+[[lean_lib]]
+name = "MWarmLimit"
+
+[[lean_lib]]
+name = "MWaveDelta"
+
+[[lean_lib]]
+name = "MWiden"
+
+[[lean_lib]]
+name = "MWindow"
+
+[[lean_lib]]
+name = "MZero"
+
+[[lean_lib]]
+name = "NBase"
+
+[[lean_lib]]
+name = "NCControl"
+
+[[lean_lib]]
+name = "NCFormula"
+
+[[lean_lib]]
+name = "NCFunctional"
+
+[[lean_lib]]
+name = "NCRepresentation"
+
+[[lean_lib]]
+name = "NClass"
+
+[[lean_lib]]
+name = "NCompact"
+
+[[lean_lib]]
+name = "NConjecture"
+
+[[lean_lib]]
+name = "NDDecoder"
+
+[[lean_lib]]
+name = "NDDimension"
+
+[[lean_lib]]
+name = "NDLower"
+
+[[lean_lib]]
+name = "NDUpper"
+
+[[lean_lib]]
+name = "NFBound"
+
+[[lean_lib]]
+name = "NFHolomorphic"
+
+[[lean_lib]]
+name = "NFIdentity"
+
+[[lean_lib]]
+name = "NFMaximum"
+
+[[lean_lib]]
+name = "NFTruncated"
+
+[[lean_lib]]
+name = "NHeatFailure"
+
+[[lean_lib]]
+name = "NHeatPublic"
+
+[[lean_lib]]
+name = "NMBase"
+
+[[lean_lib]]
+name = "NMBounds"
+
+[[lean_lib]]
+name = "NMCoefficients"
+
+[[lean_lib]]
+name = "NMComparison"
+
+[[lean_lib]]
+name = "NMFormula"
+
+[[lean_lib]]
+name = "NMGuard"
+
+[[lean_lib]]
+name = "NMKernel"
+
+[[lean_lib]]
+name = "NMLead"
+
+[[lean_lib]]
+name = "NMPosterior"
+
+[[lean_lib]]
+name = "NMRepresentation"
+
+[[lean_lib]]
+name = "NMixturePublic"
+
+[[lean_lib]]
+name = "NNegation"
+
+[[lean_lib]]
+name = "NPublic"
+
+[[lean_lib]]
+name = "NRIdentification"
+
+[[lean_lib]]
+name = "NRMinimum"
+
+[[lean_lib]]
+name = "NRMixture"
+
+[[lean_lib]]
+name = "NRResidual"
+
+[[lean_lib]]
+name = "NRVariance"
+
+[[lean_lib]]
+name = "NTransfer"
+
+[[lean_lib]]
+name = "NWAnalytic"
+
+[[lean_lib]]
+name = "NWEq"
+
+[[lean_lib]]
+name = "NWSymmetric"
+
+[[lean_lib]]
+name = "NWTail"
+
+[[lean_lib]]
+name = "SCProjection"
+
+[[lean_lib]]
+name = "SPAlgebra"
+
+[[lean_lib]]
+name = "SPControl"
+
+[[lean_lib]]
+name = "SPIntegral"
+
+[[lean_lib]]
+name = "SPSetup"
+
+[[lean_lib]]
+name = "SPSmooth"
+
+[[lean_lib]]
+name = "SSChart"
+
+[[lean_lib]]
+name = "SSDimension"
+
+[[lean_lib]]
+name = "SSDiscrete"
+
+[[lean_lib]]
+name = "SSSamples"
+
+[[lean_lib]]
+name = "UACompare"
+
+[[lean_lib]]
+name = "UALogistic"
+
+[[lean_lib]]
+name = "UAModel"
+
+[[lean_lib]]
+name = "UAOrigin"
+
+[[lean_lib]]
+name = "UASites"
+
+[[lean_lib]]
+name = "UAWindow"
+
+[[lean_lib]]
+name = "UBContour"
+
+[[lean_lib]]
+name = "UBHigh"
+
+[[lean_lib]]
+name = "UBJunction"
+
+[[lean_lib]]
+name = "UBLocal"
+
+[[lean_lib]]
+name = "UBLower"
+
+[[lean_lib]]
+name = "UBModel"
+
+[[lean_lib]]
+name = "UBScore"
+
+[[lean_lib]]
+name = "UBTilt"
+
+[[lean_lib]]
+name = "UBWeight"
+
+[[lean_lib]]
+name = "UCLimit"
+
+[[lean_lib]]
+name = "UCLogistic"
+
+[[lean_lib]]
+name = "UCMajorant"
+
+[[lean_lib]]
+name = "UCMellin"
+
+[[lean_lib]]
+name = "UCNonzero"
+
+[[lean_lib]]
+name = "UCPacket"
+
+[[lean_lib]]
+name = "UCScaling"
+
+[[lean_lib]]
+name = "UCSmall"
+
+[[lean_lib]]
+name = "UCWeight"
+
+[[lean_lib]]
+name = "UCenter"
+
+[[lean_lib]]
+name = "UContinuity"
+
+[[lean_lib]]
+name = "UCounterexample"
+
+[[lean_lib]]
+name = "UDAnalytic"
+
+[[lean_lib]]
+name = "UDBasic"
+
+[[lean_lib]]
+name = "UDGuard"
+
+[[lean_lib]]
+name = "UDMean"
+
+[[lean_lib]]
+name = "UDReal"
+
+[[lean_lib]]
+name = "UDRisk"
+
+[[lean_lib]]
+name = "UDSetup"
+
+[[lean_lib]]
+name = "UDStrip"
+
+[[lean_lib]]
+name = "UDTail"
+
+[[lean_lib]]
+name = "UDisproof"
+
+[[lean_lib]]
+name = "UECancel"
+
+[[lean_lib]]
+name = "UECauchy"
+
+[[lean_lib]]
+name = "UEEstimate"
+
+[[lean_lib]]
+name = "UEGauss"
+
+[[lean_lib]]
+name = "UEMatch"
+
+[[lean_lib]]
+name = "UESetup"
+
+[[lean_lib]]
+name = "UEVariation"
+
+[[lean_lib]]
+name = "UFAngle"
+
+[[lean_lib]]
+name = "UFConversion"
+
+[[lean_lib]]
+name = "UFInversion"
+
+[[lean_lib]]
+name = "UFSetup"
+
+[[lean_lib]]
+name = "UFStrip"
+
+[[lean_lib]]
+name = "UFTransform"
+
+[[lean_lib]]
+name = "UGAffine"
+
+[[lean_lib]]
+name = "UGAggregate"
+
+[[lean_lib]]
+name = "UGIteration"
+
+[[lean_lib]]
+name = "UGProfile"
+
+[[lean_lib]]
+name = "UGRates"
+
+[[lean_lib]]
+name = "UGRows"
+
+[[lean_lib]]
+name = "UGSetup"
+
+[[lean_lib]]
+name = "UGStage"
+
+[[lean_lib]]
+name = "UGStep"
+
+[[lean_lib]]
+name = "UHeat"
+
+[[lean_lib]]
+name = "UICounterexample"
+
+[[lean_lib]]
+name = "UIInteraction"
+
+[[lean_lib]]
+name = "UIPoint"
+
+[[lean_lib]]
+name = "UIRates"
+
+[[lean_lib]]
+name = "UISeed"
+
+[[lean_lib]]
+name = "UJApprox"
+
+[[lean_lib]]
+name = "UJBox"
+
+[[lean_lib]]
+name = "UJContour"
+
+[[lean_lib]]
+name = "UJDecay"
+
+[[lean_lib]]
+name = "UJDiff"
+
+[[lean_lib]]
+name = "UJDisk"
+
+[[lean_lib]]
+name = "UJExpo"
+
+[[lean_lib]]
+name = "UJFar"
+
+[[lean_lib]]
+name = "UJJets"
+
+[[lean_lib]]
+name = "UJLimit"
+
+[[lean_lib]]
+name = "UJLog"
+
+[[lean_lib]]
+name = "UJLoss"
+
+[[lean_lib]]
+name = "UJMove"
+
+[[lean_lib]]
+name = "UJNormal"
+
+[[lean_lib]]
+name = "UJPath"
+
+[[lean_lib]]
+name = "UJPhase"
+
+[[lean_lib]]
+name = "UJPole"
+
+[[lean_lib]]
+name = "UJRay"
+
+[[lean_lib]]
+name = "UJScale"
+
+[[lean_lib]]
+name = "UJSegment"
+
+[[lean_lib]]
+name = "UJSetup"
+
+[[lean_lib]]
+name = "UJShape"
+
+[[lean_lib]]
+name = "UJWeights"
+
+[[lean_lib]]
+name = "ULMeasure"
+
+[[lean_lib]]
+name = "ULRisk"
+
+[[lean_lib]]
+name = "ULSequence"
+
+[[lean_lib]]
+name = "ULWeights"
+
+[[lean_lib]]
+name = "UMAsymptotic"
+
+[[lean_lib]]
+name = "UMBase"
+
+[[lean_lib]]
+name = "UMBounds"
+
+[[lean_lib]]
+name = "UMCost"
+
+[[lean_lib]]
+name = "UMFrame"
+
+[[lean_lib]]
+name = "UMFubini"
+
+[[lean_lib]]
+name = "UMHorizontal"
+
+[[lean_lib]]
+name = "UMKernel"
+
+[[lean_lib]]
+name = "UMLower"
+
+[[lean_lib]]
+name = "UMRect"
+
+[[lean_lib]]
+name = "UMResidue"
+
+[[lean_lib]]
+name = "UMSetup"
+
+[[lean_lib]]
+name = "UMShift"
+
+[[lean_lib]]
+name = "UNormalized"
+
+[[lean_lib]]
+name = "UPProfile"
+
+[[lean_lib]]
+name = "UPRegular"
+
+[[lean_lib]]
+name = "UPScale"
+
+[[lean_lib]]
+name = "UPSetup"
+
+[[lean_lib]]
+name = "UPUniform"
+
+[[lean_lib]]
+name = "UQMoment"
+
+[[lean_lib]]
+name = "UQSeries"
+
+[[lean_lib]]
+name = "UQuadrature"
+
+[[lean_lib]]
+name = "UScale"
+
+[[lean_lib]]
+name = "USetup"
+
+[[lean_lib]]
+name = "UTCompact"
+
+[[lean_lib]]
+name = "UTGaussian"
+
+[[lean_lib]]
+name = "UTGrid"
+
+[[lean_lib]]
+name = "UTInverse"
+
+[[lean_lib]]
+name = "UTKernel"
+
+[[lean_lib]]
+name = "UTMoving"
+
+[[lean_lib]]
+name = "UTSetup"
+
+[[lean_lib]]
+name = "UTTail"
+
+[[lean_lib]]
+name = "UTWindow"
+
+[[lean_lib]]
+name = "UVAdjust"
+
+[[lean_lib]]
+name = "UVNodes"
+
+[[lean_lib]]
+name = "UVOrdinary"
+
+[[lean_lib]]
+name = "UVPattern"
+
+[[lean_lib]]
+name = "UWDecay"
+
+[[lean_lib]]
+name = "UWEnvelope"
+
+[[lean_lib]]
+name = "UWPrepared"
+
+[[lean_lib]]
+name = "UYBatch"
+
+[[lean_lib]]
+name = "UYFit"
+
+[[lean_lib]]
+name = "UYLocal"
+
+[[lean_lib]]
+name = "UYPair"
+
+[[lean_lib]]
+name = "UYSetup"
+
+[[lean_lib]]
+name = "UYSingle"
+
+[[lean_lib]]
+name = "UYSum"
+
+[[lean_lib]]
+name = "UZBatch"
+
+[[lean_lib]]
+name = "UZCloud"
+
+[[lean_lib]]
+name = "UZCut"
+
+[[lean_lib]]
+name = "UZSetup"
+
+[[lean_lib]]
+name = "UZSpectrum"
+
+[[lean_lib]]
+name = "UZSynthesis"
+
+[[lean_lib]]
+name = "VABase"
+
+[[lean_lib]]
+name = "VADensity"
+
+[[lean_lib]]
+name = "VAInvariant"
+
+[[lean_lib]]
+name = "VAKernel"
+
+[[lean_lib]]
+name = "VARegular"
+
+[[lean_lib]]
+name = "VEConversion"
+
+[[lean_lib]]
+name = "VEEnergy"
+
+[[lean_lib]]
+name = "VEEntropy"
+
+[[lean_lib]]
+name = "VEEquality"
+
+[[lean_lib]]
+name = "VEInformation"
+
+[[lean_lib]]
+name = "VEPath"
+
+[[lean_lib]]
+name = "VEResidual"
+
+[[lean_lib]]
+name = "VESetup"
+
+[[lean_lib]]
+name = "VESlope"
+
+[[lean_lib]]
+name = "VHChannel"
+
+[[lean_lib]]
+name = "VHFactor"
+
+[[lean_lib]]
+name = "VHIdentity"
+
+[[lean_lib]]
+name = "VTLower"
+
+[[lean_lib]]
+name = "ZCContour"
+
+[[lean_lib]]
+name = "ZCDetect"
+
+[[lean_lib]]
+name = "ZCMoments"
+
+[[lean_lib]]
+name = "ZCOuter"
+
+[[lean_lib]]
+name = "ZCPole"
+
+[[lean_lib]]
+name = "ZCTaylor"
+
+[[lean_lib]]
+name = "ZCompact"
+
+[[lean_lib]]
+name = "ZData"
+
+[[lean_lib]]
+name = "ZEqual"
+
+[[lean_lib]]
+name = "ZFast"
+
+[[lean_lib]]
+name = "ZFinite"
+
+[[lean_lib]]
+name = "ZGCenter"
+
+[[lean_lib]]
+name = "ZGCircle"
+
+[[lean_lib]]
+name = "ZGCost"
+
+[[lean_lib]]
+name = "ZGEndpoints"
+
+[[lean_lib]]
+name = "ZGLimit"
+
+[[lean_lib]]
+name = "ZGPole"
+
+[[lean_lib]]
+name = "ZGReduction"
+
+[[lean_lib]]
+name = "ZMixed"
+
+[[lean_lib]]
+name = "ZOrient"
+
+[[lean_lib]]
+name = "ZOutside"
+
+[[lean_lib]]
+name = "ZPCoeff"
+
+[[lean_lib]]
+name = "ZPContour"
+
+[[lean_lib]]
+name = "ZPFlat"
+
+[[lean_lib]]
+name = "ZPLeading"
+
+[[lean_lib]]
+name = "ZPPropagation"
+
+[[lean_lib]]
+name = "ZPRecurrence"
+
+[[lean_lib]]
+name = "ZPRows"
+
+[[lean_lib]]
+name = "ZPShell"
+
+[[lean_lib]]
+name = "ZPTaylor"
+
+[[lean_lib]]
+name = "ZQuotient"
+
+[[lean_lib]]
+name = "ZRigidity"
+
+[[lean_lib]]
+name = "ZSetup"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "e8ea1afc32790ce1d4e1a4e45cc412ba9388716b"
