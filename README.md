@@ -2,7 +2,7 @@
 
 **Jose Antonio Lara Benitez**
 
-[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Disproof](lean/NNegation.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md)
+[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](lean/RQuestion.lean) · [Disproof](lean/RConjecture.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md)
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -18,12 +18,14 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 ## Reading the proofs
 
-The [root module](lean/NConjecture.lean) and its dependencies comprise 460 project modules. Lean audited 6,381 project declarations, with only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The independent Lean4Lean run checked 6,377 declarations. It skips four compiler-generated runtime helpers. The export contains all 3,505 public theorem names and their dependencies.
+The [root module](lean/RConjecture.lean) and its dependencies comprise 465 project modules. Lean audited 6,395 project declarations, with only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The independent Lean4Lean run checked 6,391 declarations. It skips four compiler-generated runtime helpers. The export contains all 3,514 public theorem names and their dependencies.
 
-The 22 principal statements in [Audit.lean](Audit.lean) use only Lean's Init library and Mathlib in their types. The printed statements in the [build record](verification/clean-build.txt) expose the conditional expectations, measures, quantifiers and limits. The Lean namespace is `MMSE`.
+The 24 principal statements in [Audit.lean](Audit.lean) use only Lean's Init library and Mathlib in their types. The printed statements in the [build record](verification/clean-build.txt) expose the conditional expectations, measures, quantifiers and limits. The Lean namespace is `MMSE`.
 
 | Result | Principal declarations | Source |
 |---|---|---|
+| Conjecture on a single probability space | `Audit.disproof` | [Question](lean/RQuestion.lean) · [Proof](lean/RConjecture.lean) |
+| Common noise and attained minimum error | `Audit.common_noise_counterexample` | [RCommon](lean/RCommon.lean) · [RDecision](lean/RDecision.lean) |
 | Original question restricted to standardized laws | `conjecture_one_false` | [NNegation](lean/NNegation.lean) |
 | Countable, analytic and local counterexamples | `countable_counterexample`, `analytic_counterexample`, `local_counterexample` | [UCounterexample](lean/UCounterexample.lean) |
 | Same pairs with equal heat-flow entropy | `countable_counterexample_entropy`, `analytic_counterexample_entropy` | [NHeatFailure](lean/NHeatFailure.lean) |
@@ -37,10 +39,10 @@ The 22 principal statements in [Audit.lean](Audit.lean) use only Lean's Init lib
 | Simultaneous and fixed-reference designs | `generic_design`, `fixed_design` | [SSSamples](lean/SSSamples.lean) |
 | Three-site sharp almost-everywhere count and open family of ambiguous eight-tuples | `three_site_generic_channel`, `three_site_bad_eight_example` | [AXNine](lean/AXNine.lean) |
 | Every seven-tuple can fail | `three_site_sample_example` | [ASeven](lean/ASeven.lean) |
-| First unequal coefficient at order eight | `three_site_example` | [AThree](lean/AThree.lean) |
+| Standardized pair with first unequal coefficient at order eight and rescaling of ambiguous designs | `Audit.normalized_three_site_example`, `Audit.rescale_ambiguous` | [RThree](lean/RThree.lean) |
 | Risk formula on arbitrary probability spaces | `posterior_integral` | [MCanonical](lean/MCanonical.lean) |
 
-The negation is stated on a smaller class than the original conjecture. A universal characterization for centered inputs would in particular hold for centered inputs of variance one. The two laws use canonical product spaces with independent standard Gaussian noise. The stronger statements explicitly exclude every translation and reflection.
+The [question](lean/RQuestion.lean) imports only Mathlib. A characterization for all centered inputs would apply to square-integrable inputs of variance one. The [witness](lean/RCommon.lean) fixes both inputs and one Gaussian noise variable independent of the pair before quantifying over the signal level. It proves equality of attained minimum errors and excludes both distributional conclusions. The [statement audit](verification/ADVERSARIAL.md) explains the checks of the quantifiers, conditioning and integrability.
 
 ### Counterexample
 
@@ -54,23 +56,36 @@ The low-signal argument turns flat agreement into a [contour identity](lean/ZPCo
 
 For bounded laws, a [maximum principle](lean/NFMaximum.lean) and a [truncation argument](lean/NFIdentity.lean) give equality of the full curves. [Compactness and separation](lean/NCompact.lean) reduce a compact competitor of a finite law to the finite case. For [mixtures](lean/NRMixture.lean), removing a common Gaussian component brings the smallest variance to zero. The weight of the remaining atoms is visible in the high-signal limit. The [integral I–MMSE formula](lean/VEEquality.lean) transfers the negative and positive results to heat-flow entropy.
 
-In the three-site problem an open family of ambiguous eight-tuples proves that nine observations are necessary for **almost every design** to identify every law in the class. Whether some particular eight-tuple identifies every law in the class remains open here.
+Almost every positive $q$-tuple identifies all laws on at most three sites exactly when $q\ge 9$. An open family of eight-tuples fails. Whether some particular eight-tuple identifies every law in the class remains open here.
+
+## Connection to the Gaussian counterexample
+
+The [earlier paper on absolute moments of partial sums](https://arxiv.org/abs/2612.20988) uses geometric scales indexed by powers of five. Its normalized sum is periodic in the logarithm of the scale. Conjugate complex rates cancel the nonconstant Fourier modes while keeping the atom masses positive.
+
+For MMSE, set $F_X(x)=e^x M_X(e^x)$. The [scaling identity](lean/UScale.lean) gives
+
+$$F_{aX}(x)=F_X(x+2\log a),\qquad a>0.$$
+
+Here the Fourier transform of the difference between two finite-stage profiles is defined on the whole real line. Swapping two groups of atoms reverses the sign of their contribution. Both measures gain positive mass. The proof controls the interaction between groups as it repeats this correction.
+
+The MMSE proofs in this repository use Lean and Mathlib. The [earlier formalization](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b) supplies the design of several verification tools, as detailed in [NOTICE](NOTICE). The two constructions share the log-scale cancellation idea. The MMSE construction is independent of the earlier theorem and its $5$-adic arithmetic.
 
 ## Reproduction
 
-Use Python 3, Git and [elan](https://github.com/leanprover/elan). Run these commands from the repository root.
+Use Python 3.9 or later, Git and [elan](https://github.com/leanprover/elan). Run these commands from the repository root.
 
 ```sh
 python3 verification/check.py
 python3 verification/three-atoms-check.py
 python3 verify.py --cache
+python3 verification/statements.py
 ```
 
-The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The last command builds Lean, audits all declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`.
+The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The third command builds Lean, audits the project declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`. The last command compiles the three separate statement checks and verifies the reported axioms.
 
 The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
 
-An [independent restatement](verification/Restatement.lean) proves the negation of the conjecture for three random variables on one probability space. After building, run `lake env lean verification/Restatement.lean`.
+The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. These checks use the formal construction. They are separate from the 465 project modules.
 
 ## License
 

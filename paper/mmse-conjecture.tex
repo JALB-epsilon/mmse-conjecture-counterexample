@@ -1,4 +1,7 @@
+\ifdefined\XeTeXversion\else
 \pdfoutput=1
+\fi
+\RequirePackage{fix-cm}
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,textwidth=6.3in,textheight=9in,centering]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
@@ -100,9 +103,12 @@ carried by a countable subset of $\R$, such that
 \[
                             M_X(s)=M_Y(s)\qquad(0\le s<\infty).
 \]
-For each $0<t<1$ a second pair is obtained by convolving
-two countably carried laws with $N(0,t)$. The resulting densities
-are strictly positive, bounded by $(2\pi t)^{-1/2}$ and extend to
+For each $0<t<1$ there is also an incongruent pair with
+strictly positive densities. We use $\sqrt{1-t}\,X+\sqrt t\,G$ and
+$\sqrt{1-t}\,Y+\sqrt t\,G$, where $G$ is standard Gaussian and
+independent of the countably carried pair. The resulting laws are
+centered with variance one and have the same MMSE at every $s\ge0$.
+Their densities are bounded by $(2\pi t)^{-1/2}$ and extend to
 entire functions. For $t\ge1/2$ their laws are each within $1-t$
 of $N(0,1)$ in total variation distance $\sup_E |P(E)-Q(E)|$.
 \end{theorem}
@@ -225,7 +231,9 @@ The MMSE is the integral of the conditional variance against the
 observation law. The conditional moments are quotients of
 Gaussian-weighted integrals. The denominator depends on the input
 and plays a central role in both proofs.
-Mansanarez, Poly and Swan \cite{mps} express derivatives of entropy
+Ledoux \cite[Corollary~8]{ledoux} obtains identification within
+the class of centered, moment-determinate laws with nonnegative
+cumulants. Mansanarez, Poly and Swan \cite{mps} express derivatives of entropy
 in terms of cumulants and give identification results under moment
 determinacy and additional cumulant conditions. Zhang \cite{zhang}
 studies analyticity of a single MMSE at zero under a square-exponential
@@ -258,6 +266,16 @@ proves Theorem~\ref{propagation} without assuming convergence of the
 MMSE Taylor series at zero.
 
 \subsection{The construction}
+In the absolute-moment problem for partial sums \cite{bmsgauss},
+geometric scales give a normalized sum periodic in the logarithm
+of the scale. Complex conjugate rates allow cancellation of its
+nonconstant Fourier modes while the atom masses stay positive.
+Here $sM_{aX}(s)=(a^2s)M_X(a^2s)$ for $a>0$ gives translations on
+the full logarithmic line. We correct the Fourier transform of
+the difference of two finite-law profiles. Exchanging the two
+groups of atoms reverses the sign of a correction while both
+laws gain positive mass before normalization.
+
 Start from two finite laws having slightly different largest atom
 masses and many equal moments. We add small groups of atoms to both
 laws. Three features of the error determine the construction.
@@ -439,9 +457,17 @@ Integrate the remainder in $v$ and sum over the groups.
 \subsection{The strip estimate}
 Put $\theta_A=\pi/(A+10\log A+4)$, so that
 $\e^{x+\ii v}\in\mathcal S_A$ when $|v|\le\theta_A$.
-If $f$ is holomorphic there in the logarithmic coordinate and
-$|f(x+\ii v)|\e^{\eta x}\le b\e^{-|x|}$, moving the integration
-line to $v=-\theta_A\operatorname{sgn}u$ gives
+Suppose $f$ is holomorphic on a neighborhood of this strip and
+$\e^{\eta x}f(x+\ii v)$ tends to zero uniformly in $v$ at both ends.
+Assume absolute integrability on the real and boundary lines with
+weight $\e^{\eta x}$. Moving the integration line to the boundary
+with $v=-\theta_A$ for $u\ge0$ and $v=\theta_A$ for $u<0$ gives
+\[
+ |\wt f(u+\ii\eta)|\le \e^{-\theta_A|u|}
+ \max_{v=\pm\theta_A}\int_\R \e^{\eta x}|f(x+\ii v)|\,\dd x .
+\]
+Indeed the two vertical integrals vanish by uniform decay.
+In particular, if $|f(x+\ii v)|\e^{\eta x}\le b\e^{-|x|}$, then
 \begin{equation}\label{horizontal}
  |\wt f(u+\ii\eta)|\le 2b\e^{-\theta_A|u|},\qquad
  \sup_u W(u)\e^{-\theta_A|u|}=\e^{\pi/\theta_A}.
@@ -534,7 +560,9 @@ over $x=\log|s|\le-L/3$ is bounded by
 \]
 For $|s|\ge\e^{-L/3}$ use \eqref{groups} separately for the two
 enlarged laws. The bound after integration is at most
-$2(n+1)^2\poly(L)\exp(-c'\e^{L/6})$. By \eqref{horizontal},
+$2(n+1)^2\poly(L)\exp(-c'\e^{L/6})$. The same pointwise estimates
+give uniform decay at both ends of the strip. Applying the
+boundary integral bound preceding \eqref{horizontal} gives
 $\|H\|_{\G}\le\e^{-2000L}$. Together with \eqref{batch} this proves
 admissibility at $1000L$.
 
@@ -1765,27 +1793,40 @@ preserves congruence.
 
 \section{Formal verification}\label{formal}
 
-We formalized the results in Lean~4 with Mathlib. The development is
+We formalized the main results in Lean~4 with Mathlib. The development is
 in the repository
 \href{https://github.com/JALB-epsilon/mmse_conjecture}{\texttt{JALB-epsilon/mmse\_conjecture}}.
+The audit and replay tools adapt those of the
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Gaussian counterexample repository}~\cite{bmsgauss}.
+The MMSE proofs import only this project's modules and Mathlib.
 The proofs use the axioms \id{propext}, \id{Classical.choice} and
 \id{Quot.sound} and no others. The public statements use
 conditional expectation given the noisy observation. In the
-counterexamples each observation is defined on the product of the
+counterexamples of Theorem~\ref{main} each observation is defined on the product of the
 input law and the standard Gaussian law. The statements include
 independence, integrability of the squared losses, mean zero and
 unit variance. Theorem \id{posterior\_integral} proves the Gaussian
 integral formula on arbitrary probability spaces.
 
+A separate statement, \id{Referee.GaussianChannelConjecture},
+imports only Mathlib. It asks for the characterization on a single
+probability space with square-integrable inputs and one standard
+normal variable independent of the pair. The counterexample attains
+the same minimum over measurable estimators for both inputs, with
+$0<M_X(s)=M_Y(s)\le (1+s)^{-1}$ for $s\ge0$ and $M_X(0)=1$.
+
 The following declarations are in the namespace \id{MMSE}.
 The proof guide gives the source modules and verification records.
+\smallskip
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
 \hline
 Result & Lean declaration\\
 \hline
-Negation of Conjecture~1 & \id{conjecture\_one\_false}\\
+Negation on a common space & \id{Audit.disproof}\\
+Common noise and minimum risk & \id{Audit.common\_noise\_counterexample}\\
+Negation for standardized laws & \id{conjecture\_one\_false}\\
 Theorem~\ref{main}, countable carriers & \id{countable\_counterexample}\\
 Theorem~\ref{main}, smoothing and distance & \id{analytic\_counterexample}\\
 Theorem~\ref{finite} & \id{finite\_compact\_iff}\\
@@ -1795,19 +1836,26 @@ Identity~\eqref{immse} & \id{entropy\_area}\\
 Corollary~\ref{entropy}, countable laws & \id{countable\_counterexample\_entropy}\\
 Corollary~\ref{entropy}, analytic densities & \id{analytic\_counterexample\_entropy}\\
 Corollary~\ref{entropy}, finite reference & \id{finite\_compact\_entropy}\\
+Corollary~\ref{entropy}, mixtures & \id{gaussian\_mixture\_recovery}\\
 Theorem~\ref{rates} & \id{finite\_two\_limits}, \id{bounded\_power}\\
 Theorem~\ref{design} & \id{generic\_design}, \id{fixed\_design}\\
-Theorem~\ref{three-sharp} & \id{three\_site\_generic\_channel}\\
-Proposition~\ref{three-order} & \id{three\_site\_example}\\
+Theorem~\ref{three-sharp}, part 1 & \id{three\_site\_sample\_example}\\
+Theorem~\ref{three-sharp}, part 2 & \id{three\_site\_bad\_eight\_example}\\
+Rescaling the design & \id{Audit.rescale\_ambiguous}\\
+Almost-everywhere threshold & \id{three\_site\_generic\_channel}\\
+Proposition~\ref{three-order} & \id{Audit.normalized\_three\_site\_example}\\
 \hline
 \end{tabular}
 \end{center}
+\smallskip
 
 The contour argument uses \id{Low.flat\_contour} and
 \id{Low.pole\_test}. The transfer argument uses
-\id{Low.flat\_identity}. The proof of the entropy identity includes
-differentiation of the Gaussian-smoothed entropy and the limit of
-the entropy difference at infinite heat time.
+\id{Low.flat\_identity}. The proof of the entropy identity
+differentiates the entropy of the standardized output and uses
+continuity at zero signal strength. The library also gives the
+heat-time derivative and the limit of the entropy difference at
+infinite heat time.
 The rational certificates in Appendix~\ref{three-atoms} use exact
 arithmetic. The Lean proofs check the signs on smaller boxes
 inside the displayed ones.
@@ -2268,8 +2316,8 @@ I used OpenAI's Astra and Anthropic's Claude Fable extensively in
 developing and checking the mathematical arguments. OpenAI Codex
 assisted with the research, the Lean formalization, the verification
 scripts and the writing and revision of the manuscript. Claude
-Fable~5.2 rebuilt the Lean development from its sources and restated
-the negation of the conjecture independently. I take
+Fable~5.2 rebuilt the original Lean development from source and
+independently restated the negation of the conjecture. I take
 responsibility for the results and their presentation.
 
 \begin{thebibliography}{99}
@@ -2297,6 +2345,17 @@ A. Alvarado, F. Br\"annstr\"om, E. Agrell and T. Koch.
 \href{https://arxiv.org/abs/1212.6526}{High-SNR asymptotics of mutual
 information for discrete constellations with applications to BICM}.
 \emph{IEEE Trans.\ Inform.\ Theory} \textbf{60} (2014), 1061--1076.
+\bibitem{bmsgauss}
+J. A. Lara Benitez.
+\href{https://arxiv.org/abs/2612.20988}{First absolute moments of
+partial sums do not characterize the Gaussian law}.
+Preprint, arXiv:2612.20988 (2026).
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Lean formalization}.
+\bibitem{ledoux}
+M. Ledoux.
+\href{https://perso.math.univ-toulouse.fr/ledoux/files/2019/10/IEEE.pdf}{Heat
+flow derivatives and minimum mean-square error in Gaussian noise}.
+\emph{IEEE Trans.\ Inform.\ Theory} \textbf{62} (2016), 3401--3409.
 \bibitem{mps}
 P. Mansanarez, G. Poly and Y. Swan.
 \href{https://arxiv.org/abs/2311.04831}{Derivatives of entropy and the

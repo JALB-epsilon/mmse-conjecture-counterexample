@@ -1,6 +1,6 @@
 name = "mmseConjecture"
 version = "0.1.0"
-defaultTargets = ["NConjecture"]
+defaultTargets = ["RConjecture"]
 srcDir = "lean"
 
 [[lean_lib]]
@@ -764,6 +764,21 @@ name = "NWSymmetric"
 
 [[lean_lib]]
 name = "NWTail"
+
+[[lean_lib]]
+name = "RCommon"
+
+[[lean_lib]]
+name = "RConjecture"
+
+[[lean_lib]]
+name = "RDecision"
+
+[[lean_lib]]
+name = "RQuestion"
+
+[[lean_lib]]
+name = "RThree"
 
 [[lean_lib]]
 name = "SCProjection"

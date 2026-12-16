@@ -12,6 +12,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_COMMIT = "5d86aa4032284a5242470e95fbe25f1ff506763d"
 REQUIRED_ROOTS = {
+    "MMSE.Audit.common_noise_counterexample",
+    "MMSE.Audit.normalized_three_site_example",
     "MMSE.conjecture_one_false",
     "MMSE.countable_counterexample",
     "MMSE.analytic_counterexample",
@@ -34,6 +36,9 @@ REQUIRED_ROOTS = {
     "MMSE.three_site_sample_example",
     "MMSE.three_site_example",
     "MMSE.posterior_integral",
+    "MMSE.Audit.disproof",
+    "MMSE.Audit.decoder_minimum",
+    "MMSE.Audit.unit_variance",
     "MMSE.Inverse.normalized_failure",
     "MMSE.Inverse.centered_failure",
     "MMSE.Inverse.mmse_continuous",
@@ -180,7 +185,7 @@ def main():
             raise SystemExit(f"Missing executable {binary}")
     os.environ["PATH"] = str(Path.home() / ".elan/bin") + os.pathsep + os.environ.get("PATH", "")
     path.mkdir(parents=True, exist_ok=False)
-    run("lake", "build", "NConjecture")
+    run("lake", "build", "RConjecture")
     run("lake", "env", "lean", "Audit.lean", stdout=subprocess.DEVNULL)
     output = run("lake", "env", "lean", "verification/Roots.lean",
                  stdout=subprocess.PIPE, encoding="utf-8").stdout
@@ -190,7 +195,7 @@ def main():
     print(f"Exporting {len(names)} public theorems and dependencies.", flush=True)
     ndjson = path / "theorems.ndjson"
     with ndjson.open("wb") as out:
-        run("lake", "env", exporter, "NConjecture", "--", *names, stdout=out)
+        run("lake", "env", exporter, "RConjecture", "--", *names, stdout=out)
     report = check_export(ndjson, names)
     (path / "coverage.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Found {report['exported_roots']} requested theorem records. SHA-256 {report['sha256']}", flush=True)

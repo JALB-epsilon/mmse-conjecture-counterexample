@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,6 +43,38 @@ def check_centers():
     print("Both Lean witness cubes are inside the corresponding printed cubes.")
 
 
+def check_paper(names):
+    path = ROOT / "paper" / "mmse-conjecture.tex"
+    with zipfile.ZipFile(path.with_name("mmse-conjecture-arxiv.zip")) as z:
+        require(z.namelist() == [path.name] and z.read(path.name) == path.read_bytes(),
+                "The arXiv ZIP does not match the manuscript.")
+    ids = {s.replace(r"\_", "_") for s in re.findall(r"\\id\{([^}]+)\}", path.read_text())}
+    special = {"propext", "Classical.choice", "Quot.sound", "MMSE",
+               "Referee.GaussianChannelConjecture"}
+    cited = {"MMSE." + name for name in ids - special}
+    require("MMSE.Audit.disproof" in cited and cited <= set(names),
+            f"Check the Lean theorem names in the paper: {sorted(cited - set(names))}")
+    print(f"Matched the submission ZIP and {len(cited)} cited Lean theorem names.")
+
+
+def check_statements():
+    report = read("statements.txt")
+    for name in ("Restatement", "Direct", "AllDecoders"):
+        source = read(name + ".lean")
+        marker = f"Checking verification/{name}.lean\n"
+        require(report.count(marker) == 1, "Missing separate check for " + name)
+        block = report.split(marker, 1)[1].split("Checking verification/", 1)[0]
+        targets = re.findall(r"^#print axioms (\S+)$", source, re.M)
+        results = re.findall(r"^'([^']+)' depends on axioms: \[([^]]*)\]$", block, re.M)
+        require(targets and len(targets) == len(results), "Missing axiom results for " + name)
+        for target, (actual, axioms) in zip(targets, results):
+            require((actual == target or actual.endswith("." + target)) and
+                    set(axioms.split(", ")) == {"propext", "Classical.choice", "Quot.sound"},
+                    "Unexpected statement record for " + target)
+    require(report.endswith("All three statement checks passed.\n"),
+            "Incomplete statement record.")
+
+
 def main():
     check_centers()
     sources = sorted((ROOT / "lean").rglob("*.lean"))
@@ -78,6 +111,8 @@ def main():
             "Native and Lean4Lean coverage do not reconcile.")
     names = read("theorems.txt").splitlines()
     require(set(principal) <= set(names), "Missing a principal export.")
+    check_paper(names)
+    check_statements()
     coverage = json.loads(read("coverage.json"))
     require(len(names) == len(set(names)) == coverage["requested_roots"]
             == coverage["exported_roots"], "Public theorem inventory differs.")

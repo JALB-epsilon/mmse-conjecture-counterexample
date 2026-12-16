@@ -5,6 +5,15 @@ MMSE.Align.left
 MMSE.Align.right
 MMSE.Align.sign
 MMSE.Align.weights
+MMSE.Audit.common_noise_counterexample
+MMSE.Audit.decoder_minimum
+MMSE.Audit.direct_cond
+MMSE.Audit.disproof
+MMSE.Audit.normalized_three_site_example
+MMSE.Audit.posterior_strictly_positive
+MMSE.Audit.posterior_upper
+MMSE.Audit.rescale_ambiguous
+MMSE.Audit.unit_variance
 MMSE.BalancedGaps.eq_1
 MMSE.Before.bounds
 MMSE.Before.crossing

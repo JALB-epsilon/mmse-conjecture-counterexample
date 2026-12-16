@@ -1,0 +1,11 @@
+Checking verification/Restatement.lean
+'mmse_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/Direct.lean
+'SourceTest.guo_forward_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Audit.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.countable_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.analytic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.local_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/AllDecoders.lean
+'AllDecoders.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+All three statement checks passed.

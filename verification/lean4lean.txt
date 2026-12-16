@@ -2,7 +2,7 @@ Skipping compiler-generated unsafe runtime code MMSE.Three.Table.jac._unsafe_rec
 Skipping compiler-generated unsafe runtime code MMSE.Three.Table.total._unsafe_rec
 Skipping compiler-generated unsafe runtime code MMSE.Three.Table.fill._unsafe_rec
 Skipping compiler-generated unsafe runtime code MMSE.Low.Primitive.prim._unsafe_rec
-NConjecture 1
+RConjecture 1
 ACConvolution 12
 ACCost 38
 ACDensity 14
@@ -222,6 +222,7 @@ NCFunctional 15
 NCRepresentation 1
 NClass 1
 NCompact 4
+NConjecture 1
 NDDecoder 20
 NDDimension 2
 NDLower 4
@@ -256,6 +257,10 @@ NWAnalytic 9
 NWEq 3
 NWSymmetric 9
 NWTail 9
+RCommon 1
+RDecision 5
+RQuestion 2
+RThree 5
 SCProjection 11
 SPAlgebra 30
 SPControl 9
@@ -462,10 +467,10 @@ ZPTaylor 25
 ZQuotient 11
 ZRigidity 4
 ZSetup 35
-NConjecture:thmDecl MMSE.Three.Witness.eighth._proof_1_1: lean4lean took 3353
-NConjecture:thmDecl MMSE.Three.Witness.checked._proof_1_1: lean4lean took 22616
-NConjecture:thmDecl MMSE.Three.Sharp.Certificate.checked._proof_1_1: lean4lean took 10564
-NConjecture:thmDecl MMSE.Three.Sharp.Certificate.seventh._proof_1_1: lean4lean took 1922
-Lean4Lean replayed 6377 project declarations from an empty environment.
-Checked 63888 declarations including dependencies (counting inductive blocks once).
-All 460 modules replayed with Lean4Lean.
+RConjecture:thmDecl MMSE.Three.Witness.eighth._proof_1_1: lean4lean took 1776
+RConjecture:thmDecl MMSE.Three.Witness.checked._proof_1_1: lean4lean took 13363
+RConjecture:thmDecl MMSE.Three.Sharp.Certificate.checked._proof_1_1: lean4lean took 10269
+RConjecture:thmDecl MMSE.Three.Sharp.Certificate.seventh._proof_1_1: lean4lean took 1556
+Lean4Lean replayed 6391 project declarations from an empty environment.
+Checked 63932 declarations including dependencies (counting inductive blocks once).
+All 465 modules replayed with Lean4Lean.

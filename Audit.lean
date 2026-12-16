@@ -1,4 +1,4 @@
-import NConjecture
+import RConjecture
 import Lean.Util.CollectAxioms
 
 /-!
@@ -9,6 +9,8 @@ from bms-gaussian-counterexample. See NOTICE.
 -/
 open Lean Elab Command
 
+#check MMSE.Audit.common_noise_counterexample
+#check MMSE.Audit.normalized_three_site_example
 #check MMSE.conjecture_one_false
 #check MMSE.countable_counterexample
 #check MMSE.analytic_counterexample
@@ -32,6 +34,8 @@ open Lean Elab Command
 #check MMSE.three_site_example
 #check MMSE.posterior_integral
 
+#print axioms MMSE.Audit.common_noise_counterexample
+#print axioms MMSE.Audit.normalized_three_site_example
 #print axioms MMSE.conjecture_one_false
 #print axioms MMSE.countable_counterexample
 #print axioms MMSE.analytic_counterexample
@@ -54,6 +58,9 @@ open Lean Elab Command
 #print axioms MMSE.three_site_sample_example
 #print axioms MMSE.three_site_example
 #print axioms MMSE.posterior_integral
+#print axioms MMSE.Audit.disproof
+#print axioms MMSE.Audit.decoder_minimum
+#print axioms MMSE.Audit.unit_variance
 #print axioms MMSE.Inverse.normalized_failure
 #print axioms MMSE.Inverse.centered_failure
 #print axioms MMSE.Inverse.mmse_continuous
@@ -124,7 +131,7 @@ open Lean Elab Command
 
 run_cmd do
   let env ← getEnv
-  for thm in #[`MMSE.conjecture_one_false, `MMSE.countable_counterexample, `MMSE.analytic_counterexample, `MMSE.local_counterexample, `MMSE.countable_counterexample_entropy, `MMSE.analytic_counterexample_entropy, `MMSE.finite_reference, `MMSE.finite_compact_iff, `MMSE.bounded_transfer, `MMSE.gaussian_mixture_recovery, `MMSE.entropy_area, `MMSE.finite_compact_entropy, `MMSE.infinite_samples, `MMSE.finite_two_limits, `MMSE.bounded_power, `MMSE.generic_design, `MMSE.fixed_design, `MMSE.three_site_generic_channel, `MMSE.three_site_bad_eight_example, `MMSE.three_site_sample_example, `MMSE.three_site_example, `MMSE.posterior_integral] do
+  for thm in #[`MMSE.Audit.common_noise_counterexample, `MMSE.Audit.normalized_three_site_example, `MMSE.conjecture_one_false, `MMSE.countable_counterexample, `MMSE.analytic_counterexample, `MMSE.local_counterexample, `MMSE.countable_counterexample_entropy, `MMSE.analytic_counterexample_entropy, `MMSE.finite_reference, `MMSE.finite_compact_iff, `MMSE.bounded_transfer, `MMSE.gaussian_mixture_recovery, `MMSE.entropy_area, `MMSE.finite_compact_entropy, `MMSE.infinite_samples, `MMSE.finite_two_limits, `MMSE.bounded_power, `MMSE.generic_design, `MMSE.fixed_design, `MMSE.three_site_generic_channel, `MMSE.three_site_bad_eight_example, `MMSE.three_site_sample_example, `MMSE.three_site_example, `MMSE.posterior_integral] do
     let ci ← getConstInfo thm
     unless ci matches .thmInfo _ do throwError "{thm} is not a theorem"
     let refs := ci.type.getUsedConstants
@@ -176,41 +183,42 @@ run_cmd do
     `NMComparison, `NMFormula, `NMGuard, `NMKernel, `NMLead, `NMPosterior,
     `NMRepresentation, `NMixturePublic, `NNegation, `NPublic, `NRIdentification, `NRMinimum,
     `NRMixture, `NRResidual, `NRVariance, `NTransfer, `NWAnalytic, `NWEq,
-    `NWSymmetric, `NWTail, `SCProjection, `SPAlgebra, `SPControl, `SPIntegral,
-    `SPSetup, `SPSmooth, `SSChart, `SSDimension, `SSDiscrete, `SSSamples,
-    `UACompare, `UALogistic, `UAModel, `UAOrigin, `UASites, `UAWindow,
-    `UBContour, `UBHigh, `UBJunction, `UBLocal, `UBLower, `UBModel,
-    `UBScore, `UBTilt, `UBWeight, `UCLimit, `UCLogistic, `UCMajorant,
-    `UCMellin, `UCNonzero, `UCPacket, `UCScaling, `UCSmall, `UCWeight,
-    `UCenter, `UContinuity, `UCounterexample, `UDAnalytic, `UDBasic, `UDGuard,
-    `UDMean, `UDReal, `UDRisk, `UDSetup, `UDStrip, `UDTail,
-    `UDisproof, `UECancel, `UECauchy, `UEEstimate, `UEGauss, `UEMatch,
-    `UESetup, `UEVariation, `UFAngle, `UFConversion, `UFInversion, `UFSetup,
-    `UFStrip, `UFTransform, `UGAffine, `UGAggregate, `UGIteration, `UGProfile,
-    `UGRates, `UGRows, `UGSetup, `UGStage, `UGStep, `UHeat,
-    `UICounterexample, `UIInteraction, `UIPoint, `UIRates, `UISeed, `UJApprox,
-    `UJBox, `UJContour, `UJDecay, `UJDiff, `UJDisk, `UJExpo,
-    `UJFar, `UJJets, `UJLimit, `UJLog, `UJLoss, `UJMove,
-    `UJNormal, `UJPath, `UJPhase, `UJPole, `UJRay, `UJScale,
-    `UJSegment, `UJSetup, `UJShape, `UJWeights, `ULMeasure, `ULRisk,
-    `ULSequence, `ULWeights, `UMAsymptotic, `UMBase, `UMBounds, `UMCost,
-    `UMFrame, `UMFubini, `UMHorizontal, `UMKernel, `UMLower, `UMRect,
-    `UMResidue, `UMSetup, `UMShift, `UNormalized, `UPProfile, `UPRegular,
-    `UPScale, `UPSetup, `UPUniform, `UQMoment, `UQSeries, `UQuadrature,
-    `UScale, `USetup, `UTCompact, `UTGaussian, `UTGrid, `UTInverse,
-    `UTKernel, `UTMoving, `UTSetup, `UTTail, `UTWindow, `UVAdjust,
-    `UVNodes, `UVOrdinary, `UVPattern, `UWDecay, `UWEnvelope, `UWPrepared,
-    `UYBatch, `UYFit, `UYLocal, `UYPair, `UYSetup, `UYSingle,
-    `UYSum, `UZBatch, `UZCloud, `UZCut, `UZSetup, `UZSpectrum,
-    `UZSynthesis, `VABase, `VADensity, `VAInvariant, `VAKernel, `VARegular,
-    `VEConversion, `VEEnergy, `VEEntropy, `VEEquality, `VEInformation, `VEPath,
-    `VEResidual, `VESetup, `VESlope, `VHChannel, `VHFactor, `VHIdentity,
-    `VTLower, `ZCContour, `ZCDetect, `ZCMoments, `ZCOuter, `ZCPole,
-    `ZCTaylor, `ZCompact, `ZData, `ZEqual, `ZFast, `ZFinite,
-    `ZGCenter, `ZGCircle, `ZGCost, `ZGEndpoints, `ZGLimit, `ZGPole,
-    `ZGReduction, `ZMixed, `ZOrient, `ZOutside, `ZPCoeff, `ZPContour,
-    `ZPFlat, `ZPLeading, `ZPPropagation, `ZPRecurrence, `ZPRows, `ZPShell,
-    `ZPTaylor, `ZQuotient, `ZRigidity, `ZSetup]
+    `NWSymmetric, `NWTail, `RCommon, `RConjecture, `RDecision, `RQuestion,
+    `RThree, `SCProjection, `SPAlgebra, `SPControl, `SPIntegral, `SPSetup,
+    `SPSmooth, `SSChart, `SSDimension, `SSDiscrete, `SSSamples, `UACompare,
+    `UALogistic, `UAModel, `UAOrigin, `UASites, `UAWindow, `UBContour,
+    `UBHigh, `UBJunction, `UBLocal, `UBLower, `UBModel, `UBScore,
+    `UBTilt, `UBWeight, `UCLimit, `UCLogistic, `UCMajorant, `UCMellin,
+    `UCNonzero, `UCPacket, `UCScaling, `UCSmall, `UCWeight, `UCenter,
+    `UContinuity, `UCounterexample, `UDAnalytic, `UDBasic, `UDGuard, `UDMean,
+    `UDReal, `UDRisk, `UDSetup, `UDStrip, `UDTail, `UDisproof,
+    `UECancel, `UECauchy, `UEEstimate, `UEGauss, `UEMatch, `UESetup,
+    `UEVariation, `UFAngle, `UFConversion, `UFInversion, `UFSetup, `UFStrip,
+    `UFTransform, `UGAffine, `UGAggregate, `UGIteration, `UGProfile, `UGRates,
+    `UGRows, `UGSetup, `UGStage, `UGStep, `UHeat, `UICounterexample,
+    `UIInteraction, `UIPoint, `UIRates, `UISeed, `UJApprox, `UJBox,
+    `UJContour, `UJDecay, `UJDiff, `UJDisk, `UJExpo, `UJFar,
+    `UJJets, `UJLimit, `UJLog, `UJLoss, `UJMove, `UJNormal,
+    `UJPath, `UJPhase, `UJPole, `UJRay, `UJScale, `UJSegment,
+    `UJSetup, `UJShape, `UJWeights, `ULMeasure, `ULRisk, `ULSequence,
+    `ULWeights, `UMAsymptotic, `UMBase, `UMBounds, `UMCost, `UMFrame,
+    `UMFubini, `UMHorizontal, `UMKernel, `UMLower, `UMRect, `UMResidue,
+    `UMSetup, `UMShift, `UNormalized, `UPProfile, `UPRegular, `UPScale,
+    `UPSetup, `UPUniform, `UQMoment, `UQSeries, `UQuadrature, `UScale,
+    `USetup, `UTCompact, `UTGaussian, `UTGrid, `UTInverse, `UTKernel,
+    `UTMoving, `UTSetup, `UTTail, `UTWindow, `UVAdjust, `UVNodes,
+    `UVOrdinary, `UVPattern, `UWDecay, `UWEnvelope, `UWPrepared, `UYBatch,
+    `UYFit, `UYLocal, `UYPair, `UYSetup, `UYSingle, `UYSum,
+    `UZBatch, `UZCloud, `UZCut, `UZSetup, `UZSpectrum, `UZSynthesis,
+    `VABase, `VADensity, `VAInvariant, `VAKernel, `VARegular, `VEConversion,
+    `VEEnergy, `VEEntropy, `VEEquality, `VEInformation, `VEPath, `VEResidual,
+    `VESetup, `VESlope, `VHChannel, `VHFactor, `VHIdentity, `VTLower,
+    `ZCContour, `ZCDetect, `ZCMoments, `ZCOuter, `ZCPole, `ZCTaylor,
+    `ZCompact, `ZData, `ZEqual, `ZFast, `ZFinite, `ZGCenter,
+    `ZGCircle, `ZGCost, `ZGEndpoints, `ZGLimit, `ZGPole, `ZGReduction,
+    `ZMixed, `ZOrient, `ZOutside, `ZPCoeff, `ZPContour, `ZPFlat,
+    `ZPLeading, `ZPPropagation, `ZPRecurrence, `ZPRows, `ZPShell, `ZPTaylor,
+    `ZQuotient, `ZRigidity, `ZSetup]
   let modules := env.allImportedModuleNames.filter (fun m => localModules.contains m)
   let mut decls := #[]
   let mut thms := 0

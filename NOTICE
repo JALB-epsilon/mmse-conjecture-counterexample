@@ -9,9 +9,16 @@ The project incorporates the author's earlier formalizations of
 finite-alphabet MMSE identification and the general counterexample.
 The finite-input project contributes 182 modules. The counterexample
 project contributes 194, of which 40 are common to both. The combined
-project preserves those 336 modules and adds 124 for the joint
+project preserves those 336 modules and adds 129 for the joint
 statements, bounded-input transfer, heat-flow entropy, Gaussian
-mixtures and the sharp three-site results.
+mixtures, the sharp three-site results and a statement of the
+conjecture on one probability space.
+
+Both this MMSE construction and the author's earlier Gaussian
+counterexample use Fourier cancellation on a logarithmic scale
+under a positivity constraint. The MMSE theorem has a standalone
+Lean proof. The earlier paper is available at
+https://arxiv.org/abs/2612.20988.
 
 Audit.lean, verification/Roots.lean, verification/prepare_replay.py
 and verification/external.py adapt verification tools from the author's

@@ -43,7 +43,7 @@ def main():
     run("lean", "--version")
     if options.cache:
         run("lake", "exe", "cache", "get")
-    run("lake", "build", "NConjecture")
+    run("lake", "build", "RConjecture")
     report = run("lake", "env", "lean", "Audit.lean", capture=True)
     modules = set(re.findall(r"^Module (\S+) \d+$", report, re.MULTILINE))
     sources = project_sources()
@@ -54,7 +54,7 @@ def main():
         sys.exit("Audit did not finish")
     print("All", len(modules), "source modules audited.", flush=True)
     if not options.skip_replay:
-        run("lake", "env", "leanchecker", "-v", "--fresh", "NConjecture")
+        run("lake", "env", "leanchecker", "-v", "--fresh", "RConjecture")
         print("Fresh-environment kernel replay passed.", flush=True)
     sha = sha256()
     for path in sorted(sources + [Path(n) for n in

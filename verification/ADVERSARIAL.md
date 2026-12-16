@@ -1,0 +1,38 @@
+# Statement audit
+
+[Guo, Wu, Shamai and Verdú](https://arxiv.org/pdf/1004.3332#page=19) ask in Conjecture 1 whether two centered real inputs have the same MMSE curve on the entire nonnegative real axis exactly when their laws agree up to reflection. [Equations (3)–(5)](https://arxiv.org/pdf/1004.3332#page=2) specify the channel and the squared-error criterion.
+
+## Logical implication
+
+[The proposed characterization](../lean/RQuestion.lean) imports only Mathlib. It restricts the assertion to square-integrable inputs on a common probability space with noise independent of the pair. Any universal characterization in the original question applies to this subclass. [The disproof](../lean/RConjecture.lean) invokes the forward implication for the witnesses in [RCommon.lean](../lean/RCommon.lean). Equal curves would force one of the two excluded conclusions in distribution.
+
+## Checks on the witnesses
+
+| Point checked | Formal evidence |
+|---|---|
+| One fixed pair at all signal levels | The measure and coordinates in [the witness](../lean/RCommon.lean) precede the quantifier over all real $s\ge 0$. Both inputs have mean zero and variance one. |
+| Noise law and independence | The third coordinate has law `gaussianReal 0 1`. It is independent of the ordered pair. Each observation uses the same noise and its own input. |
+| Conditioning | [`direct_cond`](../lean/RDecision.lean) checks the observation sigma algebra, finiteness conditions, measurability and the conditional-expectation integral identity on every measurable event in that sigma algebra. |
+| Squared error | Both squared losses are integrable. Their common expectation is positive, at most $1/(1+s)$, and equals one at zero. [`decoder_minimum`](../lean/RDecision.lean) proves that a measurable decoder attains the minimum. |
+| Distributional conclusions | The two pushforward laws differ, as do one law and the reflection of the other. The [countable and analytic examples](../lean/UCounterexample.lean) exclude even translation followed by either sign. |
+| Gaussian smoothing | The [smoothing identity](../lean/VHIdentity.lean) propagates equality. The [density and distance theorem](../lean/UCounterexample.lean) quantifies over every $0<t<1$ and gives the total variation estimate for $t\ge 1/2$. |
+
+## Three further formulations
+
+After building the library, run `python3 verification/statements.py`. The [record](statements.txt) gives each checked name and its axioms. The three files below import the formal construction. They provide separate checks of the statement, outside the project module count and theorem export.
+
+1. [Restatement.lean](Restatement.lean) puts two inputs and a shared noise variable on one probability space and compares the conditional losses.
+2. [Direct.lean](Direct.lean) negates the forward implication in the original order of the two laws. The signal level has type `ℝ≥0`. Conditioning uses the Borel sigma algebra explicitly.
+3. [AllDecoders.lean](AllDecoders.lean) minimizes the nonnegative integral over **all** Borel estimators, allowing infinite loss. The two sets of attainable risks have the same strictly positive finite least element for each signal level. This formulation avoids conditional expectation in its conclusion.
+
+## Scope of verification
+
+The [build record](clean-build.txt) prints the 24 principal types. Their signatures use only Lean's Init library and Mathlib. The separate negation `MMSE.Audit.disproof` refers to the named proposition `Referee.GaussianChannelConjecture`. The audit includes both declarations.
+
+The paper and the formal proofs establish the same main results. Some intermediate estimates differ. For example, [the uniform estimate](../lean/UPUniform.lean) uses an exponential bound that suffices for the iteration, while the manuscript derives a polynomial bound there. Kernel checking covers the formal declarations. The translation between the article and those declarations requires mathematical review.
+
+The [finite reference theorem](../lean/NPublic.lean) assumes a finite reference and a compact competitor. For two arbitrary compact inputs, the [transfer theorem](../lean/NClass.lean) proves equality of curves from flat agreement. Identification of the two laws in that generality remains open here. The three-site results give an open family of ambiguous eight-tuples and almost-everywhere identification at nine samples. Whether an exceptional eight-tuple works for all three-site laws remains open here.
+
+## Relation to the Gaussian work
+
+The [absolute-moment counterexample](https://arxiv.org/abs/2612.20988) and the MMSE construction both use translations in a logarithmic scale and Fourier cancellation subject to positivity. The first uses periodicity from geometric scales. MMSE uses [dilation](../lean/UScale.lean), [local inversion](../lean/UTInverse.lean) and [positive corrections](../lean/UZSynthesis.lean) on the real line. The earlier mathematical proof is independent of the Lean imports in this project. [NOTICE](../NOTICE) records the verification tools adapted from the [Gaussian repository](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b).

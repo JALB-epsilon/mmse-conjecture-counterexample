@@ -1,10 +1,10 @@
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: parse done: 63112 fold records — 63104 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.020s (parse 1.020s)
-con-ron: install 0/63112 basis t=1.020s
-con-ron: install 40000/63112 def LinearPMap.sSup t=4.888s
-con-ron: install done: 63112/63112 declarations installed, 62056 checks pending t=8.113s (install 7.093s)
-con-ron: check 40000/62056 theorem OrderIso.isCoatomic_iff t=15.592s
-con-ron: check done: 62056/62056 t=34.355s (check 26.242s)
-con-ron: done: parse 1.020s, install 7.093s, check 26.242s, 3 workers t=34.355s
-con-ron: accepted 63082 declarations (--verified)
-con-ron: environment: 66292 constants from 63112 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+con-ron: parse done: 63156 fold records — 63148 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.658s (parse 1.658s)
+con-ron: install 0/63156 basis t=1.658s
+con-ron: install 40000/63156 thm _private.Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory.0.MeasureTheory.exists_lt_lowerSemicontinuous_integral_lt._simp_1_9 t=8.511s
+con-ron: install done: 63156/63156 declarations installed, 62099 checks pending t=13.891s (install 12.233s)
+con-ron: check 40000/62099 theorem HasDerivAt.neg t=25.967s
+con-ron: check done: 62099/62099 t=54.450s (check 40.559s)
+con-ron: done: parse 1.658s, install 12.233s, check 40.559s, 3 workers t=54.450s
+con-ron: accepted 63126 declarations (--verified)
+con-ron: environment: 66339 constants from 63156 fold records (8 built-in prelude records, 8 stream copies of them dropped)
