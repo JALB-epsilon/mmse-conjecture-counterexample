@@ -8,4 +8,7 @@ Checking verification/Direct.lean
 'MMSE.local_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking verification/AllDecoders.lean
 'AllDecoders.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-All three statement checks passed.
+Checking verification/TheoremOne.lean
+'Paper.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+All four statement checks passed.

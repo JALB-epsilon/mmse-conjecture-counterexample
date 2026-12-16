@@ -59,7 +59,7 @@ def check_paper(names):
 
 def check_statements():
     report = read("statements.txt")
-    for name in ("Restatement", "Direct", "AllDecoders"):
+    for name in ("Restatement", "Direct", "AllDecoders", "TheoremOne"):
         source = read(name + ".lean")
         marker = f"Checking verification/{name}.lean\n"
         require(report.count(marker) == 1, "Missing separate check for " + name)
@@ -71,7 +71,7 @@ def check_statements():
             require((actual == target or actual.endswith("." + target)) and
                     set(axioms.split(", ")) == {"propext", "Classical.choice", "Quot.sound"},
                     "Unexpected statement record for " + target)
-    require(report.endswith("All three statement checks passed.\n"),
+    require(report.endswith("All four statement checks passed.\n"),
             "Incomplete statement record.")
 
 

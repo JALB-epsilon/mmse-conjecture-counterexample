@@ -1,6 +1,6 @@
 # Statement audit
 
-[Guo, Wu, Shamai and Verdú](https://arxiv.org/pdf/1004.3332#page=19) ask in Conjecture 1 whether two centered real inputs have the same MMSE curve on the entire nonnegative real axis exactly when their laws agree up to reflection. [Equations (3)–(5)](https://arxiv.org/pdf/1004.3332#page=2) specify the channel and the squared-error criterion.
+[Guo, Wu, Shamai and Verdú](https://arxiv.org/pdf/1004.3332#page=19) state in Conjecture 1 that two centered real inputs have the same MMSE curve on the entire nonnegative real axis exactly when their laws agree up to reflection. [Equations (3)–(5)](https://arxiv.org/pdf/1004.3332#page=2) specify the channel and the squared-error criterion.
 
 ## Logical implication
 
@@ -17,13 +17,14 @@
 | Distributional conclusions | The two pushforward laws differ, as do one law and the reflection of the other. The [countable and analytic examples](../lean/UCounterexample.lean) exclude even translation followed by either sign. |
 | Gaussian smoothing | The [smoothing identity](../lean/VHIdentity.lean) propagates equality. The [density and distance theorem](../lean/UCounterexample.lean) quantifies over every $0<t<1$ and gives the total variation estimate for $t\ge 1/2$. |
 
-## Three further formulations
+## Four further formulations
 
-After building the library, run `python3 verification/statements.py`. The [record](statements.txt) gives each checked name and its axioms. The three files below import the formal construction. They provide separate checks of the statement, outside the project module count and theorem export.
+After building the library, run `python3 verification/statements.py`. The [record](statements.txt) gives each checked name and its axioms. The four files below import the formal construction. They provide separate checks of the statement, outside the project module count and theorem export.
 
 1. [Restatement.lean](Restatement.lean) puts two inputs and a shared noise variable on one probability space and compares the conditional losses.
 2. [Direct.lean](Direct.lean) negates the forward implication in the original order of the two laws. The signal level has type `ℝ≥0`. Conditioning uses the Borel sigma algebra explicitly.
 3. [AllDecoders.lean](AllDecoders.lean) minimizes the nonnegative integral over **all** Borel estimators, allowing infinite loss. The two sets of attainable risks have the same strictly positive finite least element for each signal level. This formulation avoids conditional expectation in its conclusion.
+4. [TheoremOne.lean](TheoremOne.lean) states Theorem 1 of the paper as printed. The two countably carried inputs, the Gaussian variable used for smoothing and the noise live on one probability space and are fixed before the smoothing parameter. The file also states the rescaling of ambiguous three-site tuples with conditional expectations.
 
 ## Scope of verification
 

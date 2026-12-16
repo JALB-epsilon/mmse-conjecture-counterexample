@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Typecheck three statement-level tests after building the MMSE library."""
+"""Typecheck four statement-level tests after building the MMSE library."""
 from pathlib import Path
 import os
 import re
@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("Restatement", "Direct", "AllDecoders")
+FILES = ("Restatement", "Direct", "AllDecoders", "TheoremOne")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -32,7 +32,7 @@ def main():
                 sys.exit(f"Unexpected theorem {theorem}")
             if set(axioms.split(", ")) != AXIOMS:
                 sys.exit(f"Unexpected axioms for {theorem}")
-    print("All three statement checks passed.")
+    print("All four statement checks passed.")
 
 
 if __name__ == "__main__":

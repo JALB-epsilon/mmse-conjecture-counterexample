@@ -8,7 +8,7 @@ Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
 $$M_X(s)=\mathbb E[(X-\mathbb E[X\mid \sqrt{s}X+Z])^2]$$
 
-is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai and Verdú, Conjecture 1](https://arxiv.org/pdf/1004.3332#page=19) asks whether the whole curve determines a centered law up to reflection.
+is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai and Verdú, Conjecture 1](https://arxiv.org/pdf/1004.3332#page=19) states that the whole curve determines a centered law up to reflection.
 
 **General inputs.** Two centered, unit-variance laws can agree for every $s\ge 0$ and remain distinct up to reflection. One construction uses countably many atoms. A second gives strictly positive densities with entire extensions in any total variation neighborhood of the standard Gaussian.
 
@@ -40,7 +40,7 @@ The 24 principal statements in [Audit.lean](Audit.lean) use only Lean's Init lib
 | Uniform order at zero | `bounded_power` | [HUniform](lean/HUniform.lean) |
 | Simultaneous and fixed-reference designs | `generic_design`, `fixed_design` | [SSSamples](lean/SSSamples.lean) |
 | Three-site sharp almost-everywhere count and open family of ambiguous eight-tuples | `three_site_generic_channel`, `three_site_bad_eight_example` | [AXNine](lean/AXNine.lean) |
-| Every seven-tuple can fail | `three_site_sample_example` | [ASeven](lean/ASeven.lean) |
+| Every seven-tuple fails for some pair | `three_site_sample_example` | [ASeven](lean/ASeven.lean) |
 | Standardized pair with first unequal coefficient at order eight and rescaling of ambiguous designs | `Audit.normalized_three_site_example`, `Audit.rescale_ambiguous` | [RThree](lean/RThree.lean) |
 | Risk formula on arbitrary probability spaces | `posterior_integral` | [MCanonical](lean/MCanonical.lean) |
 
@@ -50,7 +50,7 @@ The [question](lean/RQuestion.lean) imports only Mathlib. A characterization for
 
 Multiplying the risk by the signal-to-noise ratio turns spatial dilation into translation of a profile in the logarithm of that ratio. A [sector estimate](lean/UDRisk.lean) controls the interaction of distant groups. [Moment cancellation](lean/UEVariation.lean) controls the low-signal tail. A rare central atom supplies a profile with a [uniformly nonzero transform](lean/UBLower.lean) at frequencies selected by its mass. The [residue asymptotic](lean/UMAsymptotic.lean) is the key lower bound.
 
-[Local inversion](lean/UTInverse.lean), [quadrature](lean/UQuadrature.lean) and [finite approximation](lean/UJApprox.lean) give translates that cancel a prescribed difference of profiles. The [positive correction](lean/UZSynthesis.lean) adds a small group to each law. The [iteration](lean/UGIteration.lean) preserves the discrepancy of the largest atom masses and makes the profile error tend to zero. [Passage to the limit](lean/ULSequence.lean), [centering and scaling](lean/UNormalized.lean) and [continuity at zero](lean/UContinuity.lean) give the standardized laws. Adding independent [Gaussian noise](lean/VHIdentity.lean) preserves equality and yields the [total variation estimate](lean/VTLower.lean).
+[Local inversion](lean/UTInverse.lean), [quadrature](lean/UQuadrature.lean) and [finite approximation](lean/UJApprox.lean) give translates that cancel a prescribed difference of profiles. The [correction step](lean/UGStep.lean) adds a small group to each law. The [iteration](lean/UGIteration.lean) preserves the discrepancy of the largest atom masses and makes the profile error tend to zero. [Passage to the limit](lean/ULSequence.lean), [centering and scaling](lean/UNormalized.lean) and [continuity at zero](lean/UContinuity.lean) give the standardized laws. Adding independent [Gaussian noise](lean/VHIdentity.lean) preserves equality and yields the [total variation estimate](lean/VTLower.lean).
 
 ### Finite identification
 
@@ -96,11 +96,11 @@ python3 verify.py --cache
 python3 verification/statements.py
 ```
 
-The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The third command builds Lean, audits the project declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`. The last command compiles the three separate statement checks and verifies the reported axioms.
+The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The third command builds Lean, audits the project declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`. The last command compiles the four separate statement checks and verifies the reported axioms.
 
 The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
 
-The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. These checks use the formal construction. They are separate from the 465 project modules.
+The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. [Theorem 1 as printed](verification/TheoremOne.lean) fixes one countably carried pair for every smoothing parameter. The same file states the rescaling of ambiguous tuples with conditional expectations. These checks use the formal construction. They are separate from the 465 project modules.
 
 ## Citation
 

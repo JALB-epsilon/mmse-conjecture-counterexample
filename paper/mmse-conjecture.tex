@@ -38,7 +38,7 @@
 \newcommand{\F}{\mathcal F}
 \newcommand{\loss}{\mathcal Q}
 \newcommand{\e}{\mathrm e}
-\newcommand{\sym}{\mathcal S}
+\newcommand{\sym}{\mathcal Q^{+}}
 \newcommand{\ox}{\widetilde}
 \newcommand{\G}{\mathcal G}
 \newcommand{\TV}{\mathrm{TV}}
@@ -94,7 +94,7 @@ standard Gaussian. The minimum mean-square error (MMSE) for $X$ is
 The curve is invariant under $X\mapsto b+\eta X$ for $b\in\R$ and
 $\eta\in\{-1,1\}$ by symmetry of the noise. Call laws related by
 such a map \emph{congruent}. Guo, Wu, Shamai and Verd\'u
-\cite[Conjecture~1]{guo} asked whether equality of the curves for
+\cite[Conjecture~1]{guo} conjectured that equality of the curves for
 centered inputs forces equality in law up to reflection.
 
 \begin{theorem}\label{main}
@@ -131,8 +131,8 @@ are equivalent.
 We call \eqref{flatcurve} \emph{flat agreement} at zero. One sequence
 must work for all orders. In particular, two incongruent finite
 laws have only finitely many positive levels of agreement.
-For arbitrary bounded inputs, flat agreement determines the entire
-MMSE curve.
+For arbitrary bounded inputs, flat agreement forces the two MMSE
+curves to coincide.
 
 \begin{theorem}[Transfer from zero]\label{propagation}
 Suppose each input is either compactly supported or a finite mixture
@@ -179,14 +179,15 @@ and $Y$ is any finite Gaussian mixture.
 For the first assertion use \eqref{immse}. For the others take a
 strictly monotone sequence of times of equality. Rolle's theorem
 between successive times gives infinitely many distinct positive
-ratios with equal MMSE, since
+ratios with equal MMSE. Indeed both curves are continuous
+(Section~\ref{iteration}), so
 $(h_X-h_Y)'(u)=-(M_X(1/u)-M_Y(1/u))/(2u^2)$.
 Apply Theorem~\ref{finite} or Theorem~\ref{mixture}.
 \end{proof}
 
 Two papers of 2026 settle other conjectures about this flow. Gu and
-Sellke \cite{gs} give a law on $\R$ for which the fifth time
-derivative of the entropy is positive at some time. Zou, Fan, Gao
+Sellke \cite{gs} give a law on $\R$ for which the fifth derivative
+of $h_X$ is negative at some time. Zou, Fan, Gao
 and Wang \cite{hex} give a density on $\R^2$ whose Fisher information
 along the flow is not log-convex. Both concern the shape of one
 curve. Corollary~\ref{entropy} concerns whether the curve determines
@@ -234,8 +235,8 @@ and plays a central role in both proofs.
 Ledoux \cite[Corollary~8]{ledoux} obtains identification within
 the class of centered, moment-determinate laws with nonnegative
 cumulants. Mansanarez, Poly and Swan \cite{mps} express derivatives of entropy
-in terms of cumulants and give identification results under moment
-determinacy and additional cumulant conditions. Zhang \cite{zhang}
+in terms of cumulants and give identification results for symmetric
+moment-determinate laws under additional cumulant conditions. Zhang \cite{zhang}
 studies analyticity of a single MMSE at zero under a square-exponential
 moment assumption using complex zeros of the moment generating
 function. The comparison problem requires controlling cancellation
@@ -444,7 +445,8 @@ over the pairs and using the symmetric estimate on the other region.
 \end{proof}
 
 \begin{lemma}[Local moment cancellation]\label{moments}
-Let $P,Q$ satisfy Lemma~\ref{sector} and decompose them into
+Let $P,Q$ satisfy the hypotheses of Lemma~\ref{sector} with the
+same $A$ and decompose them into
 corresponding pairs of positive groups. Suppose the two measures
 in each pair lie within distance $D$ of a common center and have
 equal moments of degrees $0,\ldots,m-1$. For $s\in\mathcal S_A$
@@ -580,8 +582,9 @@ over $x=\log|s|\le-L/3$ is bounded by
 For $|s|\ge\e^{-L/3}$ use \eqref{groups} separately for the two
 enlarged laws. The bound after integration is at most
 $2(n+1)^2\poly(L)\exp(-c'\e^{L/6})$. The same pointwise estimates
-give uniform decay at both ends of the strip. Applying the
-boundary integral bound preceding \eqref{horizontal} gives
+give uniform decay at both ends of the strip. By \eqref{horizontal}
+the weight $W$ costs a factor at most $\e^{5000L}\poly(L)$. The
+boundary integral bound preceding \eqref{horizontal} therefore gives
 $\|H\|_{\G}\le\e^{-2000L}$. Together with \eqref{batch} this proves
 admissibility at $1000L$.
 
@@ -601,7 +604,7 @@ the discrepancy at every $x$ by $C\e^{-L_j}$, so the limiting
 curves agree. Divide both measures by the common final mass.
 
 \emph{Standardization and smoothing.}
-For every finite second moment, $M_X$ is continuous at zero.
+If $\E X^2<\infty$, then $M_X$ is continuous on $[0,\infty)$.
 In the coordinates of the observation $\sqrt{s}X+Z$ the three
 Gaussian-weighted moments depend continuously on $s$ at fixed
 observation, by domination. The minimized risk density and its
@@ -647,8 +650,8 @@ total variation bound.
 
 \section{The effect of a rare central atom}\label{packets}
 We now prove Lemma~\ref{synthesis}. Use the sites $j-1$,
-$0\le j\le m$. Let $P_0$ be uniform on the $m$ nonzero sites,
-and put
+$0\le j\le m$. Call the $m$ nonzero sites \emph{ordinary}. Let
+$P_0$ be uniform on them, and put
 \[
  \Delta=\sum_{j=0}^m(-1)^{m-j}\binom mj\delta_{j-1},\qquad
  V=\delta_0-\Delta/\Delta(\{0\}).
@@ -737,15 +740,15 @@ For a fixed $N$, abbreviate $q=q_N$ and write
 \]
 For $s>0$ set $z=sy$ and
 \[
-                 D(z)=\int\e^{uz-su^2/2}\,\dd P_0(u).
+                 \Phi(z)=\int\e^{uz-su^2/2}\,\dd P_0(u).
 \]
 Completing the square after adding the atom gives
 \begin{equation}\label{G}
  G_N(s)=\frac{q\sqrt s}{\sqrt{2\pi}}\int_\R
- \e^{-z^2/(2s)}\left(\frac{D'(z)}{D(z)}\right)^2
-                      \frac{D(z)}{D(z)+q}\,\dd z .
+ \e^{-z^2/(2s)}\left(\frac{\Phi'(z)}{\Phi(z)}\right)^2
+                      \frac{\Phi(z)}{\Phi(z)+q}\,\dd z .
 \end{equation}
-Keeping only the sites $\pm1$ in $D$ gives $a\e^{-s/2}\cosh z$.
+Keeping only the sites $\pm1$ in $\Phi$ gives $a\e^{-s/2}\cosh z$.
 Denote the corresponding expression by
 \begin{equation}\label{model}
  G^*_N(s)=\frac{q\sqrt s}{\sqrt{2\pi}}\int_\R
@@ -760,7 +763,7 @@ $|T|\le c_0 S$ for a sufficiently small fixed $c_0$, one has
 \end{equation}
 Here and below the constants in these bounds may depend on the
 fixed set of ordinary sites. To prove this use the original coordinate
-$y$, so $D$ is evaluated at $sy$. The two unperturbed denominators
+$y$, so $\Phi$ is evaluated at $sy$. The two unperturbed denominators
 satisfy \eqref{guard} with a fixed $A$ and, after factoring out the
 Gaussian in $y$, have modulus at least $c a\e^{-S/2+S|y|}$.
 In particular, we can work in the truncated sector of fixed
@@ -771,15 +774,15 @@ the nearer of the two unit sites gives
  \le 2\e^{-N+S/2-S|y|}D_{P_0}(S,y)
  \le 2\e^{-N/4}D_{P_0}(S,y).
 \]
-Choose $c_0$ strictly inside the common sector for the ordinary
-sites, the adjusted ordinary sites and the pair $\{-1,1\}$. By
+Choose $c_0$ smaller than the slope of a common sector for the
+ordinary sites, the adjusted ordinary sites and the pair $\{-1,1\}$. By
 \eqref{guard} and the triangle inequality,
 \[
  |D_{P_N}(s,y)|\ge(c-2\e^{-N/4})D_{P_0}(S,y).
 \]
 This also holds with only the two unit sites retained in $P_0$.
-Thus $|q/D(sy)|=O(\e^{-N/4})$ in both cases, and the integrals in
-the physical coordinate are holomorphic near this truncated sector.
+Thus $|q/\Phi(sy)|=O(\e^{-N/4})$ in both cases, and the integrals in
+the original coordinate are holomorphic near this truncated sector.
 On the entire positive ray use positivity instead. The squared means and the last factor in \eqref{G} are
 uniformly bounded. For $|y|\le3/2$, the ordinary sites with
 $|u|\ge2$ have total modulus at most
@@ -787,14 +790,17 @@ $C\e^{S(|y|-3/2)}$ times the larger unit-site modulus, since
 \[
               (|u|-1)|y|-(u^2-1)/2\le |y|-3/2 .
 \]
-This bounds the change in the product of the two factors in
-\eqref{G}. The same bound holds trivially for $|y|>3/2$. Finally
+This bounds the change in the product of the last two factors in
+\eqref{G}. Indeed let $\Phi_*$ be the sum over $\pm1$ and
+$R=\Phi-\Phi_*$. The quotient $\Phi'/\Phi$ changes by
+$(R'\Phi_*-\Phi_*'R)/(\Phi\Phi_*)$ and the last factor by
+$qR/((\Phi+q)(\Phi_*+q))$. The same bound holds trivially for $|y|>3/2$. Finally
 \[
    \int_\R\e^{-Sy^2/2+S|y|}\,\dd y
                \le 2\sqrt{2\pi/S}\,\e^{S/2},
 \]
 which proves \eqref{replacement}. The real-$z$ integral in
-\eqref{model} agrees with the physical-coordinate expression on
+\eqref{model} agrees with the expression in the original coordinate on
 the truncated sector by holomorphy and equality on the real interval.
 Indeed the logistic denominator there is bounded away from zero.
 
@@ -820,9 +826,9 @@ pointwise limit follows off $2,2h$.
 Here are bounds justifying uniform convergence. From \eqref{two},
 $U_N$ is bounded uniformly on the whole positive ray by the fixed
 support and the total variation of $\delta_0-V$. For $s\le N$ the
-posterior means of the inserted and adjusted measures differ from
-the unperturbed mean by at most $C\e^{-N/2}$. For the inserted
-measure this uses $D(sy)\ge a\e^{-s/2}$, and for the other it
+posterior means of $P_N$ and $Q_N$ differ from
+the unperturbed mean by at most $C\e^{-N/2}$. For $P_N$
+this uses $\Phi(sy)\ge a\e^{-s/2}$, and for $Q_N$ it
 uses the relative change of weights. Dividing \eqref{two} by the
 perturbation size leaves the same signed measure $\delta_0-V$ for
 both $N$ and $hN$, so
@@ -831,8 +837,9 @@ bound is $Cs^{m/2-1}$ by \eqref{cancel}. Here the real denominators
 satisfy \eqref{guard} with constant one and the proof of
 \eqref{cancel} uses only bounded support. The bound extends from
 $s\le d^{-2}$ to $s\le1$ by adjusting $C$. Combining these last
-two bounds with exponents $1/3$ and $2/3$ makes the integral on
-$s\le1$ tend to zero even after multiplication by
+two bounds with exponents $1/3$ and $2/3$ respectively gives
+$|U_N(s)-U_{hN}(s)|\le C\e^{-N/6}s^{(m-2)/3}$. Since $(m-2)/3>K$,
+this makes the integral on $s\le1$ tend to zero even after multiplication by
 $\max(v^K,v^{-K})$. The interval $1\le s\le N$ costs only a
 polynomial in $N$ times $\e^{-N/2}$. On $v\ge 256h$,
 \eqref{spacing} for the individual measures gives an integrable
@@ -884,14 +891,15 @@ there, by \eqref{spacing}. Its integral on $\Gamma$ can be rotated
 to the continuation of the sloping line from $r=b$ to infinity,
 and obeys the same exponential estimate. For $G_N$ on $\Gamma$,
 \eqref{replacement} gives an integrated error at most
-$q_N\poly(N)\e^{-3N/2}$. This proves \eqref{reduction}.
+$q_N\poly(N)\e^{-3N/2}$. All three errors are $O(\e^{-9N/4})$,
+which proves \eqref{reduction}.
 
 \subsection{The first pole}
 For real $z$ let $A_z=N+\log\cosh z$ and let
 $p(z)=2(A_z-\pi\ii)$. Move $\Gamma$ to $s=x-5\pi\ii$, $x\ge b$,
-for each $z$. The logistic factor has exactly one pole inside the
-rectangle in the limit, at $p(z)$. The next lower pole has imaginary
-part $-6\pi$. The derivative of the denominator at $p(z)$ is
+for each $z$. In the half-strip $\re s>b$, $-5\pi<\im s<0$ the
+logistic factor has exactly one pole, at $p(z)$, since
+$2A_z\ge2N>b$. The next lower pole has imaginary part $-6\pi$. The derivative of the denominator at $p(z)$ is
 $-1/2$. Clockwise orientation therefore gives
 \begin{equation}\label{firstpole}
  I_N(\zeta)=4\pi\ii\int_\R
@@ -899,8 +907,9 @@ $-1/2$. Clockwise orientation therefore gives
                                      +O(\e^{-1.06N}).
 \end{equation}
 
-For completeness, the interchange on $\Gamma$ is absolutely
-convergent. On its bounded part, the denominator stays away from
+For completeness, the double integral over $\Gamma\times\R$ converges
+absolutely, so the order of integration may be interchanged. On the
+bounded part of $\Gamma$, the denominator stays away from
 zero and the Gaussian dominates in $z$. For large positive $s$ the
 logistic factor gives exponential decay where $|z|\le s/4$, and
 the Gaussian supplies exponential decay on the complement. For
@@ -923,8 +932,9 @@ mean inequality in $x$. This bounds the shifted integral absolutely
 and gives the remainder in \eqref{firstpole}.
 
 \subsection{The residue integral}
-It remains to exclude cancellation within the integral in
-\eqref{firstpole}. The integrand is even on the real axis.
+It remains to bound the integral in \eqref{firstpole} from below.
+On the real axis the integrand is exponentially larger than the
+integral, so we first deform the path. The integrand is even there.
 On the positive half-line continue $\log\cosh z$ by
 \[
         L(z)=z+\log\big((1+\e^{-2z})/2\big),\qquad
@@ -961,12 +971,12 @@ $r\ge\pi/2$. For $0<r<\pi/2$ use
 $\im\cosh((1-\ii)r)=-\sinh r\sin r<0$ and continuity from zero.
 Furthermore $L((1-\ii)r)=-\ii r^2+O(r^4)$.
 
-Put $p_0=2(N-\pi\ii)$ and $J(r)=L((1-\ii)r)/r^2$ with $J(0)=-\ii$.
+Put $p_0=2(N-\pi\ii)$ and $\kappa(r)=L((1-\ii)r)/r^2$ with $\kappa(0)=-\ii$.
 Uniformly on the segment,
 \[
  \frac{\lambda}{Nr^2}\log\frac{p((1-\ii)r)}{p_0}
-  =\frac{\lambda}{N(N-\pi\ii)}J(r)
-           \frac{\log(1+w)}w\longrightarrow -\frac{\ii}{\pi}J(r),
+  =\frac{\lambda}{N(N-\pi\ii)}\kappa(r)
+           \frac{\log(1+w)}w\longrightarrow -\frac{\ii}{\pi}\kappa(r),
  \quad w=\frac{L((1-\ii)r)}{N-\pi\ii}.
 \]
 The quotient at zero is taken by continuity. The real part of the
@@ -978,7 +988,8 @@ frequency rectangles, gives
 \begin{equation}\label{limit}
        \frac{N^{3/2}}{p_0^\lambda}I_N(\zeta)
         \longrightarrow
-    8\pi\ii(1-\ii)^3\int_0^\infty v^2\e^{-v^2/\pi}\,\dd v\ne0.
+    8\pi\ii(1-\ii)^3\int_0^\infty v^2\e^{-v^2/\pi}\,\dd v
+    =4\pi^3(1-\ii).
 \end{equation}
 Indeed
 $|p_0^\lambda|=|p_0|^{\eta-1/2}\exp(-\omega\arctan(\pi/N))$
@@ -1018,7 +1029,7 @@ of two transforms with fixed parameters at least $N_0$ never vanishes
 on this compact set. Divide both coefficients by that combination.
 The resulting bound is independent of $L$.
 
-Two tail estimates follow from Lemma~\ref{upper}. For $L$ large,
+Three estimates follow from Lemma~\ref{upper}. For $L$ large,
 \begin{align}
  W(u)|\wt f(u)|&\le\e^{-4000L}
                             &&(|u|\ge 30000 L^2),\label{farf}\\
@@ -1028,8 +1039,8 @@ Two tail estimates follow from Lemma~\ref{upper}. For $L$ large,
                             &&(|u|\ge4\cdot10^6 L^2),\label{fart}
 \end{align}
 where $N_0\le N\le500L$. For instance in \eqref{farf} bound the
-logarithm by $100L+2\sqrt{\pi|u|}-\pi |u|/(6L)$ and evaluate at
-the left endpoint of the decreasing range. In \eqref{fart} use
+logarithm by $100L+2\sqrt{\pi|u|}-\pi |u|/(6L)$. This decreases
+for $|u|\ge36L^2/\pi$ and is below $-14000L$ at $|u|=30000L^2$. In \eqref{fart} use
 $N+C\log N\le520L$.
 
 \subsection{A finite partition}
@@ -1101,7 +1112,7 @@ nodes, since the normalized vector of moments is in the compact
 convex hull of $(v,\ldots,v^k)$ and Carath\'eodory's theorem applies.
 For $|u|\le4\cdot10^6 L^2$ we have $|z-u|\le10^7 L^2$ on both
 edges. The Taylor tail of the exponential on the quadrature interval
-is bounded by $\sum_{r>k}(10^6 L^3)^r/r!$. Since $r!\ge(r/\e)^r$,
+is bounded by $\sum_{n>k}(10^6 L^3)^n/n!$. Since $n!\ge(n/\e)^n$,
 the quadrature error, at most $2Y$ times this tail, is below
 $\e^{-10000L}$ for large $L$. Multiplication by the bound
 \eqref{bigg} and integration over the two edges preserve the desired
@@ -1118,8 +1129,8 @@ cardinality bounds.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{synthesis}]
-For each $j$ apply Lemma~\ref{cauchy} to the two products in
-\eqref{tinyg}. Multiply the resulting sums by the corresponding
+For each $j$ apply Lemma~\ref{cauchy} to the two functions
+$\chi_j\wt f a_\ell$, $\ell=1,2$. Multiply the resulting sums by the corresponding
 $t_{N_\ell}(u)$ and add. We claim that the error in approximating
 $\chi_j(u)\wt f(u)$, multiplied by $W(u)$, is at most $\e^{-2500L}$
 on the whole real line.
@@ -1136,16 +1147,16 @@ There are $O(L^2)$ windows. Sum over them, using the partition
 estimate on $|u|\le30000L^2$ and \eqref{farf} beyond it.
 After changing sign we have approximated $-\wt f$ with weighted
 error at most $\e^{-2200L}$ by terms $c\e^{-\ii vu}t_N(u)$.
-Project any resulting transform $p$ to
-$(p(u)+\overline{p(-u)})/2$. Since $f,T_N$ are real and $W$ is
+Project any resulting transform $\psi$ to
+$(\psi(u)+\overline{\psi(-u)})/2$. Since $f,T_N$ are real and $W$ is
 even, this takes real parts of the coefficients without increasing
 the error.
 
 Normalize $P_N,Q_N$ by dividing by $1+q_N$ and multiply the real
 coefficients by this same factor. These normalized measures have
 minimum weight at least $\e^{-1000L}$ since $N\le500L$, and all
-the required geometric and moment properties. The coefficient
-sum is at most $O(L^2)\e^{-.95L}$ in absolute mass. There are at
+the required geometric and moment properties. The absolute values of
+the coefficients sum to at most $O(L^2)\e^{-.95L}$. There are at
 most $\e^{L/100}$ terms. Discard coefficients smaller in absolute
 value than $\e^{-2000L}$. By \eqref{allt} this costs at most
 $\e^{-2000L+2L/100}$. We obtain \eqref{sizes} and \eqref{batch}
@@ -1187,7 +1198,8 @@ exponentially small in $1/s$. For a second law $B$ let
  \sym_A(s,z)=\loss(P_A(s,z))+\loss(P_A(s,-z)),\qquad
  F(s,z)=\sym_A(s,z)-\sym_B(s,z).
 \]
-Condition~4 gives, at $s=s_k$ and for every $n\ge0$,
+If $A$ and $B$ are the laws of $X$ and $Y$, condition~4 gives, at
+$s=s_k$ and for every $n\ge0$,
 \begin{equation}\label{flat}
  \int_{-r}^r \e^{-z^2/(2s)} F(s,z)\dd z=o(s^n).
 \end{equation}
@@ -1197,7 +1209,8 @@ The next step uses only the local analytic structure of $F$.
 Let $U\subset\C$ be a connected open set containing $0$ and a circle
 $\Gamma$ of positive radius. Suppose $F$ is jointly holomorphic near
 $\{0\}\times U$, even in $z$ near the origin, and satisfies
-\eqref{flat} for all sufficiently small fixed $r>0$.
+\eqref{flat} along some $s_k\downarrow0$, for every $n$ and all
+sufficiently small fixed $r>0$.
 Then for all sufficiently small complex $s\ne0$,
 \begin{equation}\label{periodzero}
  \oint_{\Gamma}\e^{-z^2/(2s)} F(s,z)\dd z=0 .
@@ -1241,7 +1254,8 @@ Since $A'_j=F_j+zA_{j+1}$, Cauchy's estimate in $z$ yields
 If $b_0$ is finite, this bounds all $b_k$ uniformly. Indeed each
 term is finite by induction and, for large $k$, the right side
 divided by $k+1$ is at most $\max(1,b_k,b_{k-1})$. Summing the
-Taylor series extends $|A_j|\le C'B^j$ to the half-disc. Start at
+Taylor series extends $|A_j|\le C'B^j$ to the disc $|u|\le\delta/2$.
+Start at
 zero, where all $A_j(0)$ vanish, and use finitely many such steps.
 We obtain a common geometric bound on $\Gamma$ for $A_j$ and hence
 for $A'_j$.
@@ -1295,7 +1309,8 @@ Write $R=R_A$ and $p=p_A(-R)$, $q=p_A(R)$. Define
 \]
 The zero $w$ of $E$ is simple. Write $E_B$ for the analogous
 function of the second law. Reflection of a law $A$ will be denoted
-by $A^*$, so $E_{A^*}(z)=E(-z)$.
+by $A^*$, so $E_{A^*}(z)=E(-z)$. Since $\loss$ is even in $v_1$,
+also $\loss(P_{A^*}(s,z))=\loss(P_A(s,-z))$.
 
 \begin{lemma}\label{circle}
 One can choose a circle $\Gamma$ as in Lemma~\ref{test} for this $w$,
@@ -1305,17 +1320,17 @@ $t\ge0$ and $J=A,A^*,B,B^*$.
 \end{lemma}
 
 \begin{proof}
-Outside a vertical strip $|\Re z|\le M$ one extreme atom dominates
+Outside a vertical strip $|\re z|\le M$ one extreme atom dominates
 the sum of the other terms in modulus, uniformly in $t\ge0$.
 Indeed on the right, after division by the rightmost term, each
-other term has modulus at most $(p_A(x)/q)\e^{-(R-x)\Re z}$.
+other term has modulus at most $(p_A(x)/q)\e^{-(R-x)\re z}$.
 The other side and the remaining sums give the same conclusion.
 
-Choose $\eta>0$ smaller than $\Im w$, sufficiently small that
+Choose $\eta>0$ smaller than $\im w$, sufficiently small that
 $|2\eta x|<1/4$ for every site of the four laws.
 There are arbitrarily large $H$ such that
 $\cos(2Hx)>1/2$ for all these sites. This follows by recurrence
-of the integer multiples of a point of a finite torus, or by taking
+of the integer multiples of a point of a finite-dimensional torus, or by taking
 large differences of indices along a convergent subsequence.
 Take the circle of center $\ii H$ and radius $H-\eta$. For
 sufficiently large such $H$ it contains $w$ in the interior and its
@@ -1387,14 +1402,14 @@ writing $L=E'$,
  D^2\loss_P[U,V]&=-2(EU_1-LU_0)(EV_1-LV_0)/E^3.\label{second}
 \end{align}
 If two vectors tend exponentially to $P$ and their difference is
-\eqref{shell}, their costs differ by
+\eqref{shell}, their values of $\loss$ differ by
 $\e^{-\gamma t}(D\loss_P[U]+O(\e^{-bt}))$. This follows by integrating
 the derivative along their difference. Uniform bounds hold since the
 first coordinates stay away from zero on the compact circle.
 
 Suppose first that $p\ne q$ and that the oriented laws differ.
-Apply \eqref{shell} to $A-B$. At scale $\e^{(\gamma-R^2/2)t}$ the
-leading term of $F(-t,z)$ is \eqref{first} plus its reflection in $z$.
+Apply \eqref{shell} to $A-B$. After multiplication by
+$\e^{(\gamma-R^2/2)t}$ the leading term of $F(-t,z)$ is \eqref{first} plus its reflection in $z$.
 The reflected term is regular at $w$. After multiplication by
 $E(z)^2E(-z)^2$ the numerator at $w$ is
 $E(-w)^2L(w)^2 U_0(w)\ne0$. This contradicts Lemma~\ref{test}.
@@ -1406,7 +1421,8 @@ $Y'=X_{B^*}$, where the primes on these four letters indicate
 reflection. Assume for a contradiction that $A$ differs from both
 $B$ and $B^*$. The two differences $X-Y$ and $X-Y'$ have the form
 \eqref{shell}, say with rates $\alpha,\beta$ and vectors $U,V$.
-Set $T=Y+Y'-X$. We have the exact decomposition
+Set $T=Y+Y'-X$. Its first coordinate tends to $E$ uniformly on
+$\Gamma$. For all large $t$ we therefore have the exact decomposition
 \begin{align}
  \e^{-tR^2/2}F(-t,z)
  &=\big[\loss(X)+\loss(T)-\loss(Y)-\loss(Y')\big]\notag\\
@@ -1428,8 +1444,9 @@ with rate $\gamma$ and vector $W$, and the bracket equals
 \]
 Use $\gamma=\infty$ for a vanishing second bracket.
 
-If $\gamma<\alpha+\beta$, the first term at the slower rate has
-denominator $E^2$ and numerator $L(w)^2W_0(w)\ne0$ at $w$.
+If $\gamma<\alpha+\beta$, the leading term comes from the second
+bracket. It has denominator $E^2$ and numerator $L(w)^2W_0(w)\ne0$
+at $w$.
 If $\gamma\ge\alpha+\beta$, multiply the leading expression by
 $E^3$. By \eqref{second} its value at $w$ is
 \[
@@ -1453,7 +1470,7 @@ without a vanishing assumption is
 \]
 On a sufficiently small real interval the residual for any fixed
 number of steps stays bounded as $s\downarrow0$. Integration and
-the exponential tail bound in \eqref{representation} therefore give
+the exponential tail bound after \eqref{representation} therefore give
 the asymptotic expansion
 \begin{equation}\label{jets}
  \Delta(s)=\tfrac12\sum_{j=0}^r d_j s^j+O(s^{r+1})\qquad(r\ge0).
@@ -1528,8 +1545,8 @@ each integral including the $\sqrt{s}$ becomes
  q(y)=H+a y+y^2/2,\quad
  E=1+r\e^{-sdy},\quad R=\sum_\ell w_\ell\e^{-s b_\ell(y)} .
 \end{equation}
-Here $q=D_i+D_j-D_h\ge0$, $r$ is the mass ratio of the two
-consecutive sites and $w_\ell>0$. Each other site gives an affine
+Here $q=D_i+D_j-D_h\ge0$, $r$ is the mass at the other end of the
+gap divided by $p_h$, and $w_\ell>0$. Each other site gives an affine
 function $b_\ell=D_\ell-D_h\ge\delta_0>0$ on the closed half-gap.
 On an exterior ray use distance from the extreme site, $L=\infty$,
 $r=0$, and $a\ge0$. The remaining affine functions are nondecreasing
@@ -1595,18 +1612,18 @@ intervals. The same conclusion holds for $\Delta$.
 
 \subsection{Completion of the infinite sampling theorem}
 For each $s_0>0$, \eqref{representation} is holomorphic in $s$ near
-$s_0$. For real $z$ the phases $-\Im(s)x^2/2$ of the denominator
-terms stay within $[-\pi/3,\pi/3]$. Its modulus therefore bounds
-half the sum of their moduli from below. Taking $\Re(1/s)$ bounded
+$s_0$. For real $z$ the phases $-\im(s)x^2/2$ of the denominator
+terms stay within $[-\pi/3,\pi/3]$. Its modulus is therefore at
+least half the sum of their moduli. Taking $\re(1/s)$ bounded
 away from zero gives an integrable majorant $C\e^{-c z^2+R_A|z|}$
 for the integrand including the prefactor. This proves real
 analyticity on $(0,\infty)$.
 
 If $\Delta$ vanishes on a ray, analyticity gives condition~2 and
 hence condition~4 of Theorem~\ref{finite}. For incongruent inputs
-\eqref{approx} thus gives the asserted leading term. The exponential
-upper bound for each finite law used in the proof of Theorem~\ref{finite} below
-implies $H>0$. This proves Theorem~\ref{rates}. The two asymptotics
+\eqref{approx} thus gives the asserted leading term. The nearest-site
+bound $M_X(s)=O(\e^{-sd^2/8})$ for finite laws, proved at the start of
+Section~\ref{compactsec}, implies $H>0$. This proves Theorem~\ref{rates}. The two asymptotics
 confine all positive zeros of a nontrivial difference to a compact
 subinterval of $(0,\infty)$. Analyticity makes this set finite,
 proving Theorem~\ref{finite} for two finite laws.
@@ -1616,7 +1633,7 @@ proving Theorem~\ref{finite} for two finite laws.
 Consider an open parameter domain $U\subset\R^D$ and a smooth
 function $F:U\times(0,\infty)\to\R$ analytic in its second variable.
 For a positive integer $q$ let $\mathcal B$ consist of the tuples
-$(s_1,\ldots,s_q)>0$ for which some $p\in U$ satisfies
+$(s_1,\ldots,s_q)\in(0,\infty)^q$ for which some $p\in U$ satisfies
 \[
  F(p,\cdot)\not\equiv0,\qquad F(p,s_i)=0\quad(1\le i\le q).
 \]
@@ -1657,19 +1674,19 @@ This proves Theorem~\ref{design}.
 We now prove Theorem~\ref{propagation}. For either law define the
 vector $P_A$ as in \eqref{representation}, using an integral for
 an infinite support. Abbreviate $Q_A(s,z)=\loss(P_A(s,z))$.
-The argument requires two bounds. Near each real $a\ge0$ there
+The argument uses a growth bound and joint holomorphy. Near each real $a\ge0$ there
 exist $d,C>0$ and $B\ge0$ with $2aB<1$ such that
 \begin{equation}\label{analyticcontrol}
  |Q_A(s,z)|\le C\e^{Bz^2}\qquad (|s-a|\le d,\ z\in\R),
 \end{equation}
 and $Q_A$ is jointly holomorphic near every point of this set.
 At $a>0$ this gives real analyticity of $M_A$. Shrink $d$ so
-$\Re(1/(2s))>B$ by a uniform positive amount, and integrate
+$\re(1/(2s))>B$ by a uniform positive amount, and integrate
 \eqref{representation}.
 
 For $|X|\le R$, the three coordinates are entire by local uniform
 domination. The terms in $P_{A,0}$ have phases within
-$[-\pi/3,\pi/3]$ for real $z$ and small $|\Im s|$.
+$[-\pi/3,\pi/3]$ for real $z$ and small $|\im s|$.
 Their real parts dominate half their moduli. The two higher
 coordinates are bounded by the integrals of these moduli times
 $R$ and $R^2$ respectively. Thus $|Q_A(s,z)|\le C\e^{R|z|}$ locally
@@ -1737,12 +1754,12 @@ $\int_{-R}^R E_s F\,\dd z\to0$ as $R\to\infty$.
 Therefore the MMSEs agree on an interval, hence everywhere on the
 positive axis by analyticity.
 
-Finally a bounded infinite set of positive observations has
+Finally a bounded infinite set of positive levels has
 a finite accumulation point. At a positive accumulation point
 apply analyticity directly. At zero use \eqref{flatcurve}.
 \end{proof}
 
-\subsection{Finite reference and compact competitor}
+\subsection{Finite reference and compact competitor}\label{compactsec}
 Assume $X$ has finite support. Take $d>0$ no larger than any gap
 between distinct sites. The nearest-site estimator makes an error
 only if $|Z|\ge\sqrt{s}\,d/2$, with squared loss bounded by the
@@ -1777,9 +1794,9 @@ of Wu and Verd\'u \cite{dim} gives
 We include a direct argument. Revealing the component label can
 only decrease the risk. A Gaussian component of variance $b$
 has risk $b/(1+sb)$, giving the lower bound.
-For the upper bound write $Y=\sqrt s U+Z$ and estimate the noise
+For the upper bound write $W=\sqrt s U+Z$ and estimate the noise
 $Z$. Its minimum squared loss equals $sM_U(s)$. For fixed $K>0$
-use $Y-\sqrt{s}a$ when $|Y-\sqrt{s}a|\le K$ for an atomic site
+use $W-\sqrt{s}a$ when $|W-\sqrt{s}a|\le K$ for an atomic site
 $a$, and zero elsewhere. The intervals for distinct atomic sites
 are disjoint for all large $s$. For a realization $(U,Z)$ with $U$ equal to an atomic
 site, the estimator eventually returns $Z\mathbf1_{\{|Z|\le K\}}$.
@@ -1819,7 +1836,7 @@ The audit and replay tools adapt those of the
 \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Gaussian counterexample repository}~\cite{bmsgauss}.
 The MMSE proofs import only this project's modules and Mathlib.
 The proofs use the axioms \id{propext}, \id{Classical.choice} and
-\id{Quot.sound} and no others. The public statements use
+\id{Quot.sound} and no others. The public statements about the MMSE use
 conditional expectation given the noisy observation. In the
 counterexamples of Theorem~\ref{main} each observation is defined on the product of the
 input law and the standard Gaussian law. The statements include
@@ -1834,8 +1851,11 @@ normal variable independent of the pair. The counterexample attains
 the same minimum over measurable estimators for both inputs, with
 $0<M_X(s)=M_Y(s)\le (1+s)^{-1}$ for $s\ge0$ and $M_X(0)=1$.
 
-The following declarations are in the namespace \id{MMSE}.
-The proof guide gives the source modules and verification records.
+The file \texttt{verification/TheoremOne.lean} states Theorem~\ref{main}
+as printed, with one countably carried pair for every $t$. It also
+states the rescaling assertion of Theorem~\ref{three-sharp} with
+conditional expectations. The declarations below are in the
+namespace \id{MMSE}. The README gives their source modules.
 \smallskip
 \begin{center}
 \small
@@ -1860,7 +1880,6 @@ Theorem~\ref{rates} & \id{finite\_two\_limits}, \id{bounded\_power}\\
 Theorem~\ref{design} & \id{generic\_design}, \id{fixed\_design}\\
 Theorem~\ref{three-sharp}, part 1 & \id{three\_site\_sample\_example}\\
 Theorem~\ref{three-sharp}, part 2 & \id{three\_site\_bad\_eight\_example}\\
-Rescaling the design & \id{Audit.rescale\_ambiguous}\\
 Almost-everywhere threshold & \id{three\_site\_generic\_channel}\\
 Proposition~\ref{three-order} & \id{Audit.normalized\_three\_site\_example}\\
 \hline
@@ -2320,7 +2339,7 @@ division by the four positive denominators.
 
 Finally, on the nine-dimensional cube $v-u>1$, $y-x>1$,
 $a+c-3v>0.3$ and $a+e-3y>0.06$ by the table. At the zero of $F_9$
-the left third root is $a+c-u-v$ by the trace. Its distance to the
+the third root of $G_L$ is $a+c-u-v$ by the trace. Its distance to the
 right of $v$ exceeds $v-u$ by $a+c-3v$. The corresponding excess
 for the other law is $a+e-3y$. This proves the strict closest-pair
 assertions, and the last row of $F_9$ gives equal spacings.
@@ -2335,8 +2354,8 @@ I used OpenAI's Astra and Anthropic's Claude Fable extensively in
 developing and checking the mathematical arguments. OpenAI Codex
 assisted with the research, the Lean formalization, the verification
 scripts and the writing and revision of the manuscript. Claude
-Fable~5.2 rebuilt the original Lean development from source and
-independently restated the negation of the conjecture. I take
+Fable~5.2 rebuilt the Lean development from source and independently
+restated the negation of the conjecture. I take
 responsibility for the results and their presentation.
 
 \begin{thebibliography}{99}
@@ -2357,7 +2376,7 @@ minimum mean-square error in Gaussian channels}.
 \emph{IEEE Trans.\ Inform.\ Theory} \textbf{51} (2005), 1261--1282.
 \bibitem{dim}
 Y. Wu and S. Verd\'u.
-\href{https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf}{MMSE dimension}.
+\href{https://doi.org/10.1109/TIT.2011.2158905}{MMSE dimension}.
 \emph{IEEE Trans.\ Inform.\ Theory} \textbf{57} (2011), 4857--4879.
 \bibitem{alv}
 A. Alvarado, F. Br\"annstr\"om, E. Agrell and T. Koch.
