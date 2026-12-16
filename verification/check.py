@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import zipfile
 
+from statements import FILES, source_digest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -59,7 +61,9 @@ def check_paper(names):
 
 def check_statements():
     report = read("statements.txt")
-    for name in ("Restatement", "Direct", "AllDecoders", "TheoremOne"):
+    require(report.count("Checking verification/") == len(FILES),
+            "Unexpected number of supplemental checks.")
+    for name in FILES:
         source = read(name + ".lean")
         marker = f"Checking verification/{name}.lean\n"
         require(report.count(marker) == 1, "Missing separate check for " + name)
@@ -71,8 +75,12 @@ def check_statements():
             require((actual == target or actual.endswith("." + target)) and
                     set(axioms.split(", ")) == {"propext", "Classical.choice", "Quot.sound"},
                     "Unexpected statement record for " + target)
-    require(report.endswith("All four statement checks passed.\n"),
-            "Incomplete statement record.")
+    require("Fresh kernel replay passed for the library and all six supplemental files." in report,
+            "Missing supplemental replay.")
+    require(report.endswith("Supplemental source SHA-256 " + source_digest() +
+                            "\nAll six supplemental checks passed.\n"),
+            "Incomplete statement record or altered supplemental sources.")
+    print(f"Matched {len(FILES)} supplemental sources, axiom reports and fresh kernel replay.")
 
 
 def main():

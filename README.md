@@ -93,14 +93,16 @@ Use Python 3.9 or later, Git and [elan](https://github.com/leanprover/elan). Run
 python3 verification/check.py
 python3 verification/three-atoms-check.py
 python3 verify.py --cache
-python3 verification/statements.py
+python3 verification/statements.py --replay
 ```
 
-The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The third command builds Lean, audits the project declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`. The last command compiles the four separate statement checks and verifies the reported axioms.
+The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The third command builds Lean, audits the project declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`. The last command compiles six supplemental Lean files, checks their axiom reports and replays the library together with these files in a fresh kernel.
 
 The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
 
-The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. [Theorem 1 as printed](verification/TheoremOne.lean) fixes one countably carried pair for every smoothing parameter. The same file states the rescaling of ambiguous tuples with conditional expectations. These checks use the formal construction. They are separate from the 465 project modules.
+The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. [Theorem 1](verification/TheoremOne.lean) fixes one countably carried pair before quantifying over the smoothing parameter. The same file verifies the rescaling of ambiguous tuples with conditional expectations.
+
+Two further checks cover the [Gaussian equality case at one positive SNR](verification/GaussianExtremality.lean) in Section 1.4 and the [pointwise and integrated residue estimates](verification/ResidueCheck.lean) in Section 5.3. All six files use the library and are separate from the 465 project modules.
 
 ## Citation
 

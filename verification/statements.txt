@@ -11,4 +11,17 @@ Checking verification/AllDecoders.lean
 Checking verification/TheoremOne.lean
 'Paper.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paper.rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
-All four statement checks passed.
+Checking verification/GaussianExtremality.lean
+'MMSE.GaussianCheck.posterior_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.GaussianCheck.gaussian_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.GaussianCheck.distinct_equal_risks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/ResidueCheck.lean
+'MMSE.Inverse.Mellin.ResidueCheck.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.ResidueCheck.point_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.ResidueCheck.integral_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.ResidueCheck.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.ResidueCheck.eventual_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MMSEStatementChecks with --fresh
+Fresh kernel replay passed for the library and all six supplemental files.
+Supplemental source SHA-256 9c360cf6554e59a23c8937031abcf6d29195b78c6626e1ab1801ce905173d573
+All six supplemental checks passed.

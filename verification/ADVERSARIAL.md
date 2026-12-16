@@ -19,12 +19,18 @@
 
 ## Four further formulations
 
-After building the library, run `python3 verification/statements.py`. The [record](statements.txt) gives each checked name and its axioms. The four files below import the formal construction. They provide separate checks of the statement, outside the project module count and theorem export.
+After building the library, run `python3 verification/statements.py --replay`. The [record](statements.txt) gives each checked name and its axioms. The four formulations below and the two analytic checks that follow import the library. They are separate from the project module count and theorem export.
 
 1. [Restatement.lean](Restatement.lean) puts two inputs and a shared noise variable on one probability space and compares the conditional losses.
 2. [Direct.lean](Direct.lean) negates the forward implication in the original order of the two laws. The signal level has type `ℝ≥0`. Conditioning uses the Borel sigma algebra explicitly.
 3. [AllDecoders.lean](AllDecoders.lean) minimizes the nonnegative integral over **all** Borel estimators, allowing infinite loss. The two sets of attainable risks have the same strictly positive finite least element for each signal level. This formulation avoids conditional expectation in its conclusion.
 4. [TheoremOne.lean](TheoremOne.lean) states Theorem 1 of the paper as printed. The two countably carried inputs, the Gaussian variable used for smoothing and the noise live on one probability space and are fixed before the smoothing parameter. The file also states the rescaling of ambiguous three-site tuples with conditional expectations.
+
+## Two analytic checks
+
+[GaussianExtremality.lean](GaussianExtremality.lean) verifies the equality case of [Guo et al., Proposition 15](https://arxiv.org/pdf/1004.3332#page=13) used in Section 1.4. At any fixed positive signal level, two distinct centered laws of variance one with equal risks must both have risk strictly between zero and $1/(1+s)$. At zero every such law has risk one.
+
+[ResidueCheck.lean](ResidueCheck.lean) uses the residue integrand in equation (5.2). It vanishes at zero. On the moving frequency rectangles of Section 5.3, the log magnitude divided by $N$ tends to $-5/8$ at $z=N$ and to $-1$ for the integral. For every $c<3/8$ and all sufficiently large $N$, the integral has positive magnitude and the point value exceeds it in magnitude by a factor greater than $\exp(cN)$.
 
 ## Scope of verification
 
