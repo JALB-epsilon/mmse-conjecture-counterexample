@@ -68,7 +68,13 @@ python3 verify.py --cache
 
 The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The last command builds Lean, audits all declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`.
 
-The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography.
+The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
+
+An [independent restatement](verification/Restatement.lean) proves the negation of the conjecture for three random variables on one probability space. After building, run `lake env lean verification/Restatement.lean`.
+
+## License
+
+The Lean and Python files are licensed under the [Apache License, Version 2.0](LICENSE). The license excludes the paper and its source.
 
 ## AI assistance
 

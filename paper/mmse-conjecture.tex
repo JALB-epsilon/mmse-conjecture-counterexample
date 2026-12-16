@@ -1,8 +1,11 @@
+\pdfoutput=1
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,textwidth=6.3in,textheight=9in,centering]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{22,65,97}
+% Tectonic uses the XeTeX driver for hyperlinks.
+\ifdefined\XeTeXversion\PassOptionsToPackage{xetex}{hyperref}\fi
 \usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,
  pdfauthor={Jose Antonio Lara Benitez},
  pdftitle={The MMSE conjecture: false in general, true for finite laws}]{hyperref}
@@ -45,8 +48,22 @@
 \begin{document}
 \title[The MMSE conjecture]{The MMSE conjecture:\\false in general, true for finite laws}
 \author{Jose Antonio Lara Benitez}
-\thanks{Lawrence Berkeley National Laboratory, Department of Statistics at the
-University of California, Berkeley, and International Computer Science Institute.}
+\thanks{Lawrence Berkeley National Laboratory (LBL), Department of Statistics at the
+University of California, Berkeley, and International Computer Science Institute (ICSI).
+\href{mailto:jlarabenitez@lbl.gov}{\texttt{jlarabenitez@lbl.gov}}.}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begingroup\centering\normalfont\fontsize{19}{22}\selectfont
+  \bfseries\@title\par\endgroup}
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\normalfont
+  \vspace{12pt}{\large\authors\par}
+  \vspace{3pt}{\small\itshape LBL \enspace\(\cdot\)\enspace
+     UC Berkeley \enspace\(\cdot\)\enspace ICSI\par}
+  \endgroup}
+\makeatother
+\subjclass[2020]{Primary 94A15, 60E10. Secondary 62B10, 94A17.}
+\keywords{Minimum mean-square error, Gaussian channel, heat flow, differential entropy, identifiability}
 \date{}
 \begin{abstract}
 We disprove the MMSE conjecture of Guo, Wu, Shamai and Verd\'u.
@@ -160,6 +177,14 @@ ratios with equal MMSE, since
 $(h_X-h_Y)'(u)=-(M_X(1/u)-M_Y(1/u))/(2u^2)$.
 Apply Theorem~\ref{finite} or Theorem~\ref{mixture}.
 \end{proof}
+
+Two papers of 2026 settle other conjectures about this flow. Gu and
+Sellke \cite{gs} give a law on $\R$ for which the fifth time
+derivative of the entropy is positive at some time. Zou, Fan, Gao
+and Wang \cite{hex} give a density on $\R^2$ whose Fisher information
+along the flow is not log-convex. Both concern the shape of one
+curve. Corollary~\ref{entropy} concerns whether the curve determines
+the law.
 
 \subsection{Resolution and sampling for finite laws}
 Write $\Delta(s)=M_X(s)-M_Y(s)$. In this subsection \emph{both}
@@ -1740,7 +1765,11 @@ preserves congruence.
 
 \section{Formal verification}\label{formal}
 
-We formalized the results in Lean. The public statements use
+We formalized the results in Lean~4 with Mathlib. The development is
+in the repository
+\href{https://github.com/JALB-epsilon/mmse_conjecture}{\texttt{JALB-epsilon/mmse\_conjecture}}.
+The proofs use the axioms \id{propext}, \id{Classical.choice} and
+\id{Quot.sound} and no others. The public statements use
 conditional expectation given the noisy observation. In the
 counterexamples each observation is defined on the product of the
 input law and the standard Gaussian law. The statements include
@@ -2230,19 +2259,30 @@ for the other law is $a+e-3y$. This proves the strict closest-pair
 assertions, and the last row of $F_9$ gives equal spacings.
 \end{proof}
 
+\section*{Acknowledgments}
+I am grateful to Lawrence Berkeley National Laboratory for its
+research environment.
+
 \section*{Statement on AI use}
 I used OpenAI's Astra and Anthropic's Claude Fable extensively in
 developing and checking the mathematical arguments. OpenAI Codex
 assisted with the research, the Lean formalization, the verification
-scripts and the writing and revision of the manuscript. I take
+scripts and the writing and revision of the manuscript. Claude
+Fable~5.2 rebuilt the Lean development from its sources and restated
+the negation of the conjecture independently. I take
 responsibility for the results and their presentation.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{guo}
 D. Guo, Y. Wu, S. Shamai (Shitz) and S. Verd\'u.
 \href{https://arxiv.org/abs/1004.3332}{Estimation in Gaussian noise:
 properties of the minimum mean-square error}.
 \emph{IEEE Trans.\ Inform.\ Theory} \textbf{57} (2011), 2371--2385.
+\bibitem{gs}
+Y. Gu and M. Sellke.
+\href{https://arxiv.org/abs/2605.11656}{A counterexample to the
+Gaussian completely monotone conjecture}.
+Preprint, arXiv:2605.11656 (2026).
 \bibitem{immse}
 D. Guo, S. Shamai (Shitz) and S. Verd\'u.
 \href{https://arxiv.org/abs/cs/0412108}{Mutual information and
@@ -2273,5 +2313,10 @@ Y. Zhang.
 \href{https://arxiv.org/abs/2609.15048}{Zero-SNR analyticity of the
 scalar MMSE is equivalent to Gaussianity}.
 Preprint, arXiv:2609.15048 (2026).
+\bibitem{hex}
+J. Zou, L. Fan, J. Gao and J. Wang.
+\href{https://arxiv.org/abs/2605.18081}{A hexagonal counterexample to
+log-convexity of Fisher information along the heat flow}.
+Preprint, arXiv:2605.18081 (2026).
 \end{thebibliography}
 \end{document}
