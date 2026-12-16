@@ -1,0 +1,18 @@
+{
+  "requested_roots": 3505,
+  "exported_roots": 3505,
+  "sha256": "b9345be7ae178f96c7c49d092d8aff83746e8beaab65451a147f9c955bc9f509",
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5d86aa4032284a5242470e95fbe25f1ff506763d",
+      "version": "4.29.0-rc3"
+    }
+  }
+}

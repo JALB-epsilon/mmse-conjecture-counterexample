@@ -1,0 +1,67 @@
+# Formal verification
+
+## Results
+
+The project uses [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.29.0-rc3), commit `5d86aa4032284a5242470e95fbe25f1ff506763d`, and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/e8ea1afc32790ce1d4e1a4e45cc412ba9388716b) at `e8ea1afc32790ce1d4e1a4e45cc412ba9388716b`. All verification runs below succeeded on the sources in this package.
+
+| Check | Scope and result | Evidence |
+|---|---|---|
+| Clean build and Lean kernel replay | All 460 project modules rebuilt from source using cached pinned dependencies. The complete root `NConjecture` passed `leanchecker -v --fresh`. | [Build, public statements and replay](clean-build.txt) |
+| Axioms and signatures | 6,381 project declarations, including generated constants. The transitive axiom set is exactly `propext`, `Classical.choice`, `Quot.sound`. All 22 principal theorem statements use only constants from Init and Mathlib. | [Audit source](../Audit.lean) |
+| Lean4Lean | 6,377 safe project declarations checked in an empty environment. The checker processed 63,888 declarations including dependencies. | [Driver log](lean4lean.txt) |
+| Export coverage | Every one of 3,505 public, non-internal theorem names had a theorem record with a type and proof. | [Names](theorems.txt) · [Counts and export hash](coverage.json) |
+| Nanoda | 65,275 declarations checked using a three-axiom allowlist. | [Log](nanoda_bin.txt) |
+| con-ron and con-leche | Each accepted 63,082 declarations in verified mode. | [con-ron](con-ron.txt) · [con-leche](con-leche.txt) |
+
+Lean4Lean skips 4 compiler-generated runtime helpers named `_unsafe_rec`. The full Lean audit counts these declarations. Their names appear at the top of the [driver log](lean4lean.txt). The driver rejects any other unsafe or partial project declaration. The export includes the dependencies of the public theorems, including private lemmas. The numerical counts differ across formats because the readers count inductive blocks, generated declarations and prelude records differently. The two comparator implementations share a design. These checks verify formal proof terms. Evaluating the correspondence between a mathematical question and the statement remains a separate task.
+
+## Clean check
+
+From the package root with Python 3, Git and elan installed, use
+
+```sh
+python3 verify.py --cache
+```
+
+With a populated dependency cache, omit `--cache`. The recorded run used the local project sources with a pinned dependency cache and an empty project build directory. The script fails if a module in `lean/` is missing from the imported environment, or if the audit encounters an additional axiom. It prints a deterministic digest of the Lean sources, the audit script, the toolchain and Lake configuration, and `verify.py`. The recorded digest is `cba358e982192c7857e0e78fe280a314f19e86e3731a97750331a38b530749a3`.
+
+For individual checks run
+
+```sh
+lake build NConjecture
+lake env lean Audit.lean
+lake env leanchecker -v --fresh NConjecture
+```
+
+The audit prints the full types of the 22 principal statements in the [proof guide](../README.md) and checks that their types contain no project constants. It collects the axioms of every declaration in the 460 modules, including private declarations and generated helpers. The fresh replay loads the full transitive dependency closure of the single root `NConjecture`.
+
+## Lean4Lean
+
+Use a disposable directory. The preparation program checks the hash of the upstream driver, pins its Lean and Batteries versions and adds a new entry point to enumerate the project declarations. It preserves the [Lean4Lean kernel](https://github.com/digama0/lean4lean/tree/9e068dc21e6bebb8642e00c91305d03794355c46).
+
+```sh
+work="$(mktemp -d)"
+git clone https://github.com/digama0/lean4lean.git "$work/lean4lean"
+git -C "$work/lean4lean" checkout --detach 9e068dc21e6bebb8642e00c91305d03794355c46
+python3 verification/prepare_replay.py "$work/lean4lean"
+(cd "$work/lean4lean" && lake build project_replay)
+python3 verification/lean4lean.py "$work/lean4lean/.lake/build/bin/project_replay"
+```
+
+## External proof export
+
+The [exporter](https://github.com/leanprover/lean4export/tree/cb4cd708e90f35252735c662bc97b55980d780a4) uses the project toolchain. The external readers in this run came from the [Lean 4.36.0 release](https://github.com/leanprover/lean4/releases/tag/v4.36.0). The macOS arm64 ZIP was checked against the release SHA-256 `35ea8a8eba3d014feb16414610454322f6aad7679f8f0d9f09fb63754bb16e39` before extracting the three binaries.
+
+Use the directory containing `nanoda_bin`, `con-ron` and `con-leche` as `readers`. The generated export requires approximately 513 MiB plus logs.
+
+```sh
+work="$(mktemp -d)"
+git clone https://github.com/leanprover/lean4export.git "$work/export"
+git -C "$work/export" checkout --detach cb4cd708e90f35252735c662bc97b55980d780a4
+(cd "$work/export" && lake build lean4export)
+readers="/path/to/lean-4.36.0/bin"
+python3 verification/external.py --exporter "$work/export/.lake/build/bin/lean4export" \
+  --bin-dir "$readers" --out "$work/checked"
+```
+
+[Roots.lean](Roots.lean) selects all public theorem declarations of the project. [external.py](external.py) checks the output format and Lean commit, decodes the name table, requires exactly one proof record per requested name, then runs all three external readers. The [recorded run](external.txt) summarizes the result.

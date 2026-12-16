@@ -2,7 +2,7 @@
 
 **Jose Antonio Lara Benitez**
 
-[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex)
+[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Disproof](lean/NNegation.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md)
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -18,7 +18,9 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 ## Reading the proofs
 
-The 22 principal statements in [Audit.lean](Audit.lean) use only Lean's Init library and Mathlib in their types. The statements expose the conditional expectations, measures, quantifiers and limits. The Lean namespace is `MMSE`.
+The [root module](lean/NConjecture.lean) and its dependencies comprise 460 project modules. Lean audited 6,381 project declarations, with only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The independent Lean4Lean run checked 6,377 declarations. It skips four compiler-generated runtime helpers. The export contains all 3,505 public theorem names and their dependencies.
+
+The 22 principal statements in [Audit.lean](Audit.lean) use only Lean's Init library and Mathlib in their types. The printed statements in the [build record](verification/clean-build.txt) expose the conditional expectations, measures, quantifiers and limits. The Lean namespace is `MMSE`.
 
 | Result | Principal declarations | Source |
 |---|---|---|
@@ -56,14 +58,17 @@ In the three-site problem an open family of ambiguous eight-tuples proves that n
 
 ## Reproduction
 
-With Python 3, Git and [elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
+Use Python 3, Git and [elan](https://github.com/leanprover/elan). Run these commands from the repository root.
 
 ```sh
+python3 verification/check.py
 python3 verification/three-atoms-check.py
 python3 verify.py --cache
 ```
 
-The first command checks the rational certificates in the appendix. The second builds the project, checks principal signatures and transitive axioms, and performs a fresh Lean kernel replay. The complete root is [NConjecture](lean/NConjecture.lean). The combined clean build and a separate audit passed locally. The replay and independent verification records will be archived in a follow-up commit.
+The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The last command builds Lean, audits all declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`.
+
+The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography.
 
 ## AI assistance
 

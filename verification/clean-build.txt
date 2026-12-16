@@ -1,0 +1,1685 @@
+Toolchain leanprover/lean4:v4.29.0-rc3
+Mathlib revision e8ea1afc32790ce1d4e1a4e45cc412ba9388716b
+$ lean --version
+Lean (version 4.29.0-rc3, arm64-apple-darwin24.6.0, commit 5d86aa4032284a5242470e95fbe25f1ff506763d, Release)
+$ lake build NConjecture
+✔ [3333/3793] Built MBase (4.4s)
+✔ [3334/3793] Built MShift (4.7s)
+✔ [3335/3793] Built MBernstein (4.9s)
+✔ [3336/3793] Built MKernel (5.1s)
+✔ [3337/3793] Built MJoint (5.1s)
+✔ [3338/3793] Built MPosterior (4.3s)
+✔ [3339/3793] Built MCanonical (4.5s)
+✔ [3340/3793] Built VABase (4.6s)
+✔ [3341/3793] Built MWindow (5.0s)
+✔ [3342/3793] Built VADensity (4.3s)
+✔ [3343/3793] Built VHFactor (4.5s)
+✔ [3344/3793] Built MExponent (4.7s)
+✔ [3345/3793] Built VHChannel (4.2s)
+✔ [3346/3793] Built VAKernel (4.3s)
+✔ [3347/3793] Built MSeparated (4.3s)
+✔ [3348/3793] Built VHIdentity (3.5s)
+✔ [3349/3793] Built MMinimum (3.6s)
+✔ [3350/3793] Built UContinuity (3.0s)
+✔ [3351/3793] Built NDDecoder (4.1s)
+✔ [3352/3793] Built MGuard (4.2s)
+✔ [3353/3793] Built NDUpper (4.1s)
+✔ [3354/3793] Built MEstimate (4.5s)
+✔ [3355/3793] Built MRate (3.4s)
+✔ [3356/3793] Built MSites (3.5s)
+✔ [3357/3793] Built MEdges (3.7s)
+✔ [3358/3793] Built MBinary (3.7s)
+✔ [3359/3793] Built MLower (3.7s)
+✔ [3360/3793] Built MLocal (4.3s)
+✔ [3361/3793] Built MShort (3.4s)
+✔ [3362/3793] Built MCosine (3.2s)
+✔ [3363/3793] Built MTransform (2.8s)
+✔ [3364/3793] Built MCenter (3.2s)
+✔ [3365/3793] Built MSpectrum (3.7s)
+✔ [3366/3793] Built MTest (3.8s)
+✔ [3367/3793] Built MAction (3.3s)
+✔ [3368/3793] Built MCut (2.9s)
+✔ [3369/3793] Built MPrimitive (3.9s)
+✔ [3370/3793] Built MJump (3.4s)
+✔ [3371/3793] Built MThreshold (5.5s)
+✔ [3372/3793] Built MFrequency (5.5s)
+✔ [3373/3793] Built MRatios (4.9s)
+✔ [3374/3793] Built MCommon (4.6s)
+✔ [3375/3793] Built MSamples (6.6s)
+✔ [3376/3793] Built MStrip (6.7s)
+✔ [3377/3793] Built MTransport (6.2s)
+✔ [3378/3793] Built MLabels (6.3s)
+✔ [3379/3793] Built UCenter (6.3s)
+✔ [3380/3793] Built VAInvariant (6.5s)
+✔ [3381/3793] Built MTwo (6.8s)
+✔ [3382/3793] Built VARegular (6.6s)
+✔ [3383/3793] Built UScale (6.8s)
+✔ [3384/3793] Built MBinaryID (6.8s)
+✔ [3385/3793] Built VESetup (5.4s)
+✔ [3386/3793] Built MBlock (5.8s)
+✔ [3387/3793] Built VTLower (6.1s)
+✔ [3388/3793] Built VEResidual (4.9s)
+✔ [3389/3793] Built MEndpoint (5.7s)
+✔ [3390/3793] Built VEEnergy (4.8s)
+✔ [3391/3793] Built MBlockRisk (4.7s)
+✔ [3392/3793] Built VESlope (5.1s)
+✔ [3393/3793] Built USetup (4.9s)
+✔ [3394/3793] Built MBlockMotion (5.1s)
+✔ [3395/3793] Built VEPath (5.5s)
+✔ [3396/3793] Built UMSetup (6.8s)
+✔ [3397/3793] Built UDSetup (6.9s)
+✔ [3398/3793] Built UJSetup (6.9s)
+✔ [3399/3793] Built ULWeights (7.1s)
+✔ [3400/3793] Built MGrid (7.7s)
+✔ [3401/3793] Built VEInformation (6.4s)
+✔ [3402/3793] Built UESetup (7.5s)
+✔ [3403/3793] Built ULMeasure (7.5s)
+✔ [3404/3793] Built UFSetup (8.0s)
+✔ [3405/3793] Built UMBase (8.3s)
+✔ [3406/3793] Built UQMoment (8.3s)
+✔ [3407/3793] Built UDBasic (8.3s)
+✔ [3408/3793] Built MConvex (7.6s)
+✔ [3409/3793] Built VEConversion (6.8s)
+✔ [3410/3793] Built UGSetup (7.2s)
+✔ [3411/3793] Built UEMatch (7.5s)
+✔ [3412/3793] Built ULRisk (7.5s)
+✔ [3413/3793] Built UQSeries (8.5s)
+✔ [3414/3793] Built UFStrip (8.6s)
+✔ [3415/3793] Built MRuns (8.8s)
+✔ [3416/3793] Built UDGuard (9.0s)
+✔ [3417/3793] Built UMBounds (9.2s)
+✔ [3418/3793] Built VEEntropy (8.2s)
+✔ [3419/3793] Built UPSetup (8.3s)
+✔ [3420/3793] Built UGAffine (8.6s)
+✔ [3421/3793] Built UGAggregate (8.6s)
+✔ [3422/3793] Built UVNodes (8.8s)
+✔ [3423/3793] Built UFInversion (8.9s)
+✔ [3424/3793] Built ULSequence (8.5s)
+✔ [3425/3793] Built UECauchy (8.8s)
+✔ [3426/3793] Built UQuadrature (8.7s)
+✔ [3427/3793] Built UDReal (8.3s)
+✔ [3428/3793] Built MPartition (8.5s)
+✔ [3429/3793] Built UDMean (8.9s)
+✔ [3430/3793] Built VEEquality (8.3s)
+✔ [3431/3793] Built UEVariation (9.9s)
+✔ [3432/3793] Built UMKernel (9.0s)
+✔ [3433/3793] Built UZSetup (6.9s)
+✔ [3434/3793] Built UTSetup (7.0s)
+✔ [3435/3793] Built UGProfile (7.0s)
+✔ [3436/3793] Built UPRegular (7.3s)
+✔ [3437/3793] Built UVAdjust (7.1s)
+✔ [3438/3793] Built UEGauss (7.9s)
+✔ [3439/3793] Built MRunRisk (6.3s)
+✔ [3440/3793] Built UDStrip (7.0s)
+✔ [3441/3793] Built UMFubini (6.2s)
+✔ [3442/3793] Built UYFit (6.4s)
+✔ [3443/3793] Built UZSpectrum (6.5s)
+✔ [3444/3793] Built UZCloud (6.8s)
+✔ [3445/3793] Built UVOrdinary (6.9s)
+✔ [3446/3793] Built UGRates (7.5s)
+✔ [3447/3793] Built MJensen (6.7s)
+✔ [3448/3793] Built UEEstimate (7.0s)
+✔ [3449/3793] Built UMRect (6.4s)
+✔ [3450/3793] Built UDTail (7.1s)
+✔ [3451/3793] Built UZCut (5.2s)
+✔ [3452/3793] Built UVPattern (5.3s)
+✔ [3453/3793] Built UGRows (5.7s)
+✔ [3454/3793] Built UECancel (5.7s)
+✔ [3455/3793] Built MProgression (5.8s)
+✔ [3456/3793] Built UMShift (5.8s)
+✔ [3457/3793] Built UJBox (5.9s)
+✔ [3458/3793] Built UDRisk (5.8s)
+✔ [3459/3793] Built UZBatch (5.1s)
+✔ [3460/3793] Built UGStage (5.2s)
+✔ [3461/3793] Built MIdentification (4.7s)
+✔ [3462/3793] Built UJPath (4.0s)
+✔ [3463/3793] Built UDAnalytic (5.1s)
+✔ [3464/3793] Built UMResidue (5.7s)
+✔ [3465/3793] Built UZSynthesis (4.9s)
+✔ [3466/3793] Built UGStep (4.7s)
+✔ [3467/3793] Built MPrecision (4.9s)
+✔ [3468/3793] Built UJPole (5.5s)
+✔ [3469/3793] Built UAOrigin (6.1s)
+✔ [3470/3793] Built UFAngle (6.2s)
+✔ [3471/3793] Built UTKernel (6.2s)
+✔ [3472/3793] Built UMHorizontal (6.0s)
+✔ [3473/3793] Built UGIteration (6.0s)
+✔ [3474/3793] Built MZero (5.6s)
+✔ [3475/3793] Built UISeed (6.6s)
+✔ [3476/3793] Built UIRates (6.6s)
+✔ [3477/3793] Built UJExpo (5.8s)
+✔ [3478/3793] Built UJLog (6.2s)
+✔ [3479/3793] Built UTWindow (6.4s)
+✔ [3480/3793] Built UASites (6.5s)
+✔ [3481/3793] Built UFTransform (6.5s)
+✔ [3482/3793] Built MApprox (5.6s)
+✔ [3483/3793] Built UIPoint (5.7s)
+✔ [3484/3793] Built UJMove (5.1s)
+✔ [3485/3793] Built UTTail (5.6s)
+✔ [3486/3793] Built UJDiff (5.8s)
+✔ [3487/3793] Built UFConversion (5.9s)
+✔ [3488/3793] Built UAWindow (6.1s)
+✔ [3489/3793] Built MOneSided (5.3s)
+✔ [3490/3793] Built UIInteraction (5.7s)
+✔ [3491/3793] Built UJContour (4.6s)
+✔ [3492/3793] Built UTGrid (6.1s)
+✔ [3493/3793] Built UJFar (6.4s)
+✔ [3494/3793] Built UWDecay (6.3s)
+✔ [3495/3793] Built UWEnvelope (6.8s)
+✔ [3496/3793] Built UICounterexample (5.6s)
+✔ [3497/3793] Built MExtremal (6.3s)
+✔ [3498/3793] Built UACompare (7.4s)
+✔ [3499/3793] Built UJWeights (5.4s)
+✔ [3500/3793] Built UJLoss (5.1s)
+✔ [3501/3793] Built UWPrepared (5.0s)
+✔ [3502/3793] Built MSharp (4.0s)
+✔ [3503/3793] Built UJApprox (5.0s)
+✔ [3504/3793] Built UAModel (5.3s)
+✔ [3505/3793] Built UJDecay (4.6s)
+✔ [3506/3793] Built MDelta (4.6s)
+✔ [3507/3793] Built UALogistic (4.7s)
+✔ [3508/3793] Built UJRay (3.0s)
+✔ [3509/3793] Built MIncrement (4.7s)
+✔ [3510/3793] Built UCPacket (5.0s)
+✔ [3511/3793] Built UJDisk (4.6s)
+✔ [3512/3793] Built MIntervals (4.5s)
+✔ [3513/3793] Built UPScale (4.0s)
+✔ [3514/3793] Built UCLogistic (5.2s)
+✔ [3515/3793] Built UJSegment (4.5s)
+✔ [3516/3793] Built MTelescope (3.9s)
+✔ [3517/3793] Built UPProfile (5.7s)
+✔ [3518/3793] Built UCSmall (5.7s)
+✔ [3519/3793] Built UJJets (5.2s)
+✔ [3520/3793] Built MRemote (5.0s)
+✔ [3521/3793] Built UPUniform (4.6s)
+✔ [3522/3793] Built UJPhase (5.1s)
+✔ [3523/3793] Built UCMajorant (5.7s)
+✔ [3524/3793] Built MFiniteLaw (5.0s)
+✔ [3525/3793] Built UJNormal (5.1s)
+✔ [3526/3793] Built UCWeight (5.2s)
+✔ [3527/3793] Built MSeparatedBlocks (4.9s)
+✔ [3528/3793] Built UJScale (4.6s)
+✔ [3529/3793] Built UCLimit (4.6s)
+✔ [3530/3793] Built MDoubling (4.5s)
+✔ [3531/3793] Built UJShape (4.6s)
+✔ [3532/3793] Built UCMellin (4.4s)
+✔ [3533/3793] Built MAccuracy (4.1s)
+✔ [3534/3793] Built UJLimit (3.9s)
+✔ [3535/3793] Built UCScaling (4.7s)
+✔ [3536/3793] Built MLocalHeat (4.8s)
+✔ [3537/3793] Built UMFrame (4.3s)
+✔ [3538/3793] Built UCNonzero (4.5s)
+✔ [3539/3793] Built MHeatTest (4.4s)
+✔ [3540/3793] Built UMCost (4.3s)
+✔ [3541/3793] Built MHarmonic (4.7s)
+✔ [3542/3793] Built UTCompact (4.8s)
+✔ [3543/3793] Built UBContour (4.0s)
+✔ [3544/3793] Built UMAsymptotic (4.0s)
+✔ [3545/3793] Built MFiniteSpectrum (4.2s)
+✔ [3546/3793] Built UBTilt (4.9s)
+✔ [3547/3793] Built UMLower (3.9s)
+✔ [3548/3793] Built MHeatSum (4.2s)
+✔ [3549/3793] Built MLinks (4.2s)
+✔ [3550/3793] Built UBWeight (4.2s)
+✔ [3551/3793] Built MLinkMatch (3.6s)
+✔ [3552/3793] Built UBLocal (4.7s)
+✔ [3553/3793] Built MChains (4.1s)
+✔ [3554/3793] Built UBHigh (3.9s)
+✔ [3555/3793] Built MExtend (3.8s)
+✔ [3556/3793] Built UBJunction (3.8s)
+✔ [3557/3793] Built MCancel (3.8s)
+✔ [3558/3793] Built UBModel (4.5s)
+✔ [3559/3793] Built MTrim (4.8s)
+✔ [3560/3793] Built UBScore (4.0s)
+✔ [3561/3793] Built MReconstruction (4.1s)
+✔ [3562/3793] Built UBLower (3.9s)
+✔ [3563/3793] Built MGeneric (3.8s)
+✔ [3564/3793] Built UTMoving (3.5s)
+✔ [3565/3793] Built MIdentificationB (3.5s)
+✔ [3566/3793] Built UTInverse (3.5s)
+✔ [3567/3793] Built MEdgeData (3.6s)
+✔ [3568/3793] Built UTGaussian (3.5s)
+✔ [3569/3793] Built MFirstMismatch (3.8s)
+✔ [3570/3793] Built UYSetup (3.7s)
+✔ [3571/3793] Built MDistance (3.6s)
+✔ [3572/3793] Built UYLocal (3.8s)
+✔ [3573/3793] Built MResolution (3.9s)
+✔ [3574/3793] Built UYSingle (4.2s)
+✔ [3575/3793] Built MWiden (4.4s)
+✔ [3576/3793] Built UYPair (4.5s)
+✔ [3577/3793] Built MReposition (3.0s)
+✔ [3578/3793] Built UYSum (4.3s)
+✔ [3579/3793] Built MBoundaryB (4.6s)
+✔ [3580/3793] Built UYBatch (4.6s)
+✔ [3581/3793] Built MIsolated (4.5s)
+✔ [3582/3793] Built UDisproof (3.9s)
+✔ [3583/3793] Built MAggregate (4.6s)
+✔ [3584/3793] Built UNormalized (4.6s)
+✔ [3585/3793] Built MIsolatedA (4.5s)
+✔ [3586/3793] Built UHeat (4.8s)
+✔ [3587/3793] Built MUnboundedA (4.3s)
+✔ [3588/3793] Built UCounterexample (5.2s)
+✔ [3589/3793] Built MResolutionA (4.5s)
+✔ [3590/3793] Built MLogMoments (4.6s)
+✔ [3591/3793] Built MGaussMoments (4.7s)
+✔ [3592/3793] Built MPeano (3.9s)
+✔ [3593/3793] Built MWarmLimit (4.2s)
+✔ [3594/3793] Built MWaveDelta (4.1s)
+✔ [3595/3793] Built MLeading (3.3s)
+✔ [3596/3793] Built MFirstScale (3.8s)
+✔ [3597/3793] Built MInterior (3.6s)
+✔ [3598/3793] Built MProduct (3.5s)
+✔ [3599/3793] Built MTriple (4.0s)
+✔ [3600/3793] Built MResidual (3.5s)
+✔ [3601/3793] Built MSix (6.0s)
+✔ [3602/3793] Built MAnnihilate (3.7s)
+✔ [3603/3793] Built MPolynomialWindow (3.6s)
+✔ [3604/3793] Built MPolynomial (3.9s)
+✔ [3605/3793] Built ZSetup (3.6s)
+✔ [3606/3793] Built NBase (6.8s)
+✔ [3607/3793] Built ZData (6.9s)
+✔ [3608/3793] Built ZGCost (7.1s)
+✔ [3609/3793] Built ZCOuter (7.4s)
+✔ [3610/3793] Built ZGCenter (7.4s)
+✔ [3611/3793] Built ZPCoeff (7.6s)
+✔ [3612/3793] Built ZGLimit (7.5s)
+✔ [3613/3793] Built ZCContour (7.7s)
+✔ [3614/3793] Built ZGCircle (7.7s)
+✔ [3615/3793] Built NMBase (6.3s)
+✔ [3616/3793] Built ZGEndpoints (6.4s)
+✔ [3617/3793] Built ZPRows (6.7s)
+✔ [3618/3793] Built ZPRecurrence (6.5s)
+✔ [3619/3793] Built ZFast (7.2s)
+✔ [3620/3793] Built ZGReduction (6.7s)
+✔ [3621/3793] Built NCFunctional (7.7s)
+✔ [3622/3793] Built ZCMoments (6.8s)
+✔ [3623/3793] Built NDLower (7.3s)
+✔ [3624/3793] Built NRResidual (7.5s)
+✔ [3625/3793] Built NMKernel (7.0s)
+✔ [3626/3793] Built ZGPole (8.0s)
+✔ [3627/3793] Built ZPShell (8.0s)
+✔ [3628/3793] Built ZQuotient (8.3s)
+✔ [3629/3793] Built ZPTaylor (8.6s)
+✔ [3630/3793] Built ZPLeading (8.8s)
+✔ [3631/3793] Built ZCTaylor (8.4s)
+✔ [3632/3793] Built NCFormula (8.6s)
+✔ [3633/3793] Built NCControl (9.2s)
+✔ [3634/3793] Built NDDimension (6.3s)
+✔ [3635/3793] Built NMPosterior (6.9s)
+✔ [3636/3793] Built NMComparison (6.9s)
+✔ [3637/3793] Built ZMixed (6.6s)
+✔ [3638/3793] Built ZPFlat (6.4s)
+✔ [3639/3793] Built ZPPropagation (6.5s)
+✔ [3640/3793] Built ZCPole (6.2s)
+✔ [3641/3793] Built NCRepresentation (5.6s)
+✔ [3642/3793] Built NRVariance (4.2s)
+✔ [3643/3793] Built NMFormula (5.4s)
+✔ [3644/3793] Built NMLead (5.4s)
+✔ [3645/3793] Built ZOrient (5.1s)
+✔ [3646/3793] Built ZPContour (4.0s)
+✔ [3647/3793] Built NMGuard (4.3s)
+✔ [3648/3793] Built ZOutside (4.7s)
+✔ [3649/3793] Built NFTruncated (4.8s)
+✔ [3650/3793] Built ZCDetect (4.7s)
+✔ [3651/3793] Built NMCoefficients (4.3s)
+✔ [3652/3793] Built ZEqual (4.3s)
+✔ [3653/3793] Built NFBound (4.3s)
+✔ [3654/3793] Built NMBounds (4.3s)
+✔ [3655/3793] Built ZRigidity (4.2s)
+✔ [3656/3793] Built NFHolomorphic (4.4s)
+✔ [3657/3793] Built NMRepresentation (4.4s)
+✔ [3658/3793] Built ZCompact (5.2s)
+✔ [3659/3793] Built HCAIntegral (5.4s)
+✔ [3660/3793] Built HPLGaussian (5.5s)
+✔ [3661/3793] Built NFMaximum (5.4s)
+✔ [3662/3793] Built ZFinite (5.3s)
+✔ [3663/3793] Built HPLResidual (5.3s)
+✔ [3664/3793] Built HCABound (5.4s)
+✔ [3665/3793] Built NFIdentity (5.2s)
+✔ [3666/3793] Built HXWave (5.7s)
+✔ [3667/3793] Built HPLLeading (5.4s)
+✔ [3668/3793] Built HCAAnalytic (5.5s)
+✔ [3669/3793] Built NWTail (6.0s)
+✔ [3670/3793] Built NWAnalytic (6.1s)
+✔ [3671/3793] Built HKTransform (5.8s)
+✔ [3672/3793] Built HUExpression (5.8s)
+✔ [3673/3793] Built HCTDecay (5.7s)
+✔ [3674/3793] Built HXApprox (5.0s)
+✔ [3675/3793] Built NWSymmetric (5.9s)
+✔ [3676/3793] Built HUDiscrepancy (5.5s)
+✔ [3677/3793] Built HBSetup (5.5s)
+✔ [3678/3793] Built HCTFirst (5.9s)
+✔ [3679/3793] Built HKWave (5.0s)
+✔ [3680/3793] Built HXLeading (5.0s)
+✔ [3681/3793] Built NWEq (5.4s)
+✔ [3682/3793] Built HUSites (5.6s)
+✔ [3683/3793] Built HBPartition (5.7s)
+✔ [3684/3793] Built HBFlux (5.8s)
+✔ [3685/3793] Built NTransfer (5.6s)
+✔ [3686/3793] Built HXQuad (5.0s)
+✔ [3687/3793] Built HCTScale (6.4s)
+✔ [3688/3793] Built HUBasis (5.0s)
+✔ [3689/3793] Built HBAffine (5.4s)
+✔ [3690/3793] Built NRMinimum (5.7s)
+✔ [3691/3793] Built HCTWatson (5.8s)
+✔ [3692/3793] Built HXEdge (6.2s)
+✔ [3693/3793] Built HBCuts (4.8s)
+✔ [3694/3793] Built HCTConclusion (5.8s)
+✔ [3695/3793] Built HXRemote (6.5s)
+✔ [3696/3793] Built HBFinite (4.2s)
+✔ [3697/3793] Built HXIntervals (5.0s)
+✔ [3698/3793] Built HFinite (6.3s)
+✔ [3699/3793] Built NRIdentification (8.8s)
+✔ [3700/3793] Built SPSetup (8.8s)
+✔ [3701/3793] Built HUniform (9.1s)
+✔ [3702/3793] Built SCProjection (9.9s)
+✔ [3703/3793] Built NRMixture (7.4s)
+✔ [3704/3793] Built SPControl (7.6s)
+✔ [3705/3793] Built NCompact (7.5s)
+✔ [3706/3793] Built SSDiscrete (7.0s)
+✔ [3707/3793] Built SPAlgebra (7.4s)
+✔ [3708/3793] Built NPublic (7.3s)
+✔ [3709/3793] Built SSChart (7.5s)
+✔ [3710/3793] Built NClass (7.1s)
+✔ [3711/3793] Built NHeatPublic (7.2s)
+✔ [3712/3793] Built SPIntegral (8.1s)
+✔ [3713/3793] Built NNegation (7.4s)
+✔ [3714/3793] Built NMixturePublic (7.5s)
+✔ [3715/3793] Built SPSmooth (7.6s)
+✔ [3716/3793] Built NHeatFailure (6.4s)
+✔ [3717/3793] Built SSDimension (7.3s)
+✔ [3718/3793] Built SSSamples (5.8s)
+✔ [3719/3793] Built AKCore (5.4s)
+✔ [3720/3793] Built AKTransfer (6.3s)
+✔ [3721/3793] Built AKRecurrence (6.2s)
+✔ [3722/3793] Built AKWitness (5.6s)
+✔ [3723/3793] Built AKFirst (6.7s)
+✔ [3724/3793] Built AKChecks (35s)
+✔ [3725/3793] Built AKStamp (4.2s)
+✔ [3726/3793] Built AKArithmetic (4.9s)
+✔ [3727/3793] Built AKRows (10s)
+✔ [3728/3793] Built AKContract (4.5s)
+✔ [3729/3793] Built AKRoot (4.7s)
+✔ [3730/3793] Built AKSolution (4.5s)
+✔ [3731/3793] Built AJNodes (5.6s)
+✔ [3732/3793] Built AJLaw (4.0s)
+✔ [3733/3793] Built AJMoments (4.4s)
+✔ [3734/3793] Built ACCost (3.7s)
+✔ [3735/3793] Built ACOrder (4.1s)
+✔ [3736/3793] Built ACDeriv (3.9s)
+✔ [3737/3793] Built ACMixed (3.6s)
+✔ [3738/3793] Built ACConvolution (3.3s)
+✔ [3739/3793] Built ACGaussian (4.6s)
+✔ [3740/3793] Built ACExtract (3.6s)
+✔ [3741/3793] Built AThree (3.5s)
+✔ [3742/3793] Built ACPolynomial (4.0s)
+✔ [3743/3793] Built ADPowers (5.2s)
+✔ [3744/3793] Built ADIntegral (5.3s)
+✔ [3745/3793] Built ADInverse (5.4s)
+✔ [3746/3793] Built ACRemainder (4.9s)
+✔ [3747/3793] Built ADDivide (5.2s)
+✔ [3748/3793] Built ADChart (5.5s)
+✔ [3749/3793] Built ACDensity (4.3s)
+✔ [3750/3793] Built ADEval (4.0s)
+✔ [3751/3793] Built ACExpansion (4.4s)
+✔ [3752/3793] Built ADAsymptotic (4.4s)
+✔ [3753/3793] Built ADSystem (3.9s)
+✔ [3754/3793] Built ADBase (3.6s)
+✔ [3755/3793] Built ADContract (3.9s)
+✔ [3756/3793] Built ADKernel (3.3s)
+✔ [3757/3793] Built ADRegular (3.0s)
+✔ [3758/3793] Built ADLocal (2.8s)
+✔ [3759/3793] Built ADConstruct (2.7s)
+✔ [3760/3793] Built ASeven (2.7s)
+✔ [3761/3793] Built AYWitness (4.3s)
+✔ [3762/3793] Built AXGrid (4.2s)
+✔ [3763/3793] Built AXGap (4.6s)
+✔ [3764/3793] Built AXRectangle (3.0s)
+✔ [3765/3793] Built AXStable (2.0s)
+✔ [3766/3793] Built AYChecks (12s)
+✔ [3767/3793] Built AYEntry (3.0s)
+✔ [3768/3793] Built AYTransfer (3.5s)
+✔ [3769/3793] Built AYRows (3.3s)
+✔ [3770/3793] Built AYContract (3.1s)
+✔ [3771/3793] Built AYKernel (8.4s)
+✔ [3772/3793] Built AYIdentify (5.6s)
+✔ [3773/3793] Built AYBounds (6.9s)
+✔ [3774/3793] Built AYProduct (5.6s)
+✔ [3775/3793] Built AXSites (4.2s)
+✔ [3776/3793] Built AZCoords (5.1s)
+✔ [3777/3793] Built AZSigns (4.8s)
+✔ [3778/3793] Built AZPowers (4.0s)
+✔ [3779/3793] Built AZExpansion (4.2s)
+✔ [3780/3793] Built AZSystem (4.7s)
+✔ [3781/3793] Built AZKernel (4.2s)
+✔ [3782/3793] Built AZRegular (6.3s)
+✔ [3783/3793] Built AZBranch (5.1s)
+✔ [3784/3793] Built AZEdges (4.7s)
+✔ [3785/3793] Built AZRectangle (4.5s)
+✔ [3786/3793] Built AZOpen (4.3s)
+✔ [3787/3793] Built AZLaw (3.1s)
+✔ [3788/3793] Built AZDesign (2.7s)
+✔ [3789/3793] Built AXEight (3.6s)
+✔ [3790/3793] Built AXRealize (3.6s)
+✔ [3791/3793] Built AXNine (3.6s)
+✔ [3792/3793] Built NConjecture (3.6s)
+Build completed successfully (3793 jobs).
+$ lake env lean Audit.lean
+MMSE.conjecture_one_false :
+  ¬∀ (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+      MeasureTheory.Integrable (fun x => x ^ 2) μ →
+        MeasureTheory.Integrable (fun x => x ^ 2) ν →
+          ∫ (x : ℝ), x ∂μ = 0 →
+            ∫ (x : ℝ), x ∂ν = 0 →
+              ∫ (x : ℝ), x ^ 2 ∂μ = 1 →
+                ∫ (x : ℝ), x ^ 2 ∂ν = 1 →
+                  have P := μ.prod (ProbabilityTheory.gaussianReal 0 1);
+                  have Q := ν.prod (ProbabilityTheory.gaussianReal 0 1);
+                  have X := fun w => w.1;
+                  have Z := fun w => w.2;
+                  (∀ (s : ℝ),
+                      0 ≤ s →
+                        have Y := fun w => √s * X w + Z w;
+                        ∫ (w : ℝ × ℝ), (X w - P[X | MeasurableSpace.comap Y inferInstance] w) ^ 2 ∂P =
+                          ∫ (w : ℝ × ℝ), (X w - Q[X | MeasurableSpace.comap Y inferInstance] w) ^ 2 ∂Q) ↔
+                    ν = μ ∨ ν = MeasureTheory.Measure.map (fun x => -x) μ
+MMSE.countable_counterexample :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+          MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+            ∫ (x : ℝ), x ∂μ = 0 ∧
+              ∫ (x : ℝ), x ∂ν = 0 ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      (∃ A B, A.Countable ∧ B.Countable ∧ μ Aᶜ = 0 ∧ ν Bᶜ = 0) ∧
+                        have P := μ.prod (ProbabilityTheory.gaussianReal 0 1);
+                        have Q := ν.prod (ProbabilityTheory.gaussianReal 0 1);
+                        have X := fun w => w.1;
+                        have Z := fun w => w.2;
+                        ProbabilityTheory.HasLaw X μ P ∧
+                          ProbabilityTheory.HasLaw X ν Q ∧
+                            ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P ∧
+                              ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) Q ∧
+                                ProbabilityTheory.IndepFun X Z P ∧
+                                  ProbabilityTheory.IndepFun X Z Q ∧
+                                    ∀ (s : ℝ),
+                                      0 ≤ s →
+                                        have Y := fun w => √s * X w + Z w;
+                                        have f := fun w => (X w - P[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                        have g := fun w => (X w - Q[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                        MeasureTheory.Integrable f P ∧
+                                          MeasureTheory.Integrable g Q ∧ ∫ (w : ℝ × ℝ), f w ∂P = ∫ (w : ℝ × ℝ), g w ∂Q
+MMSE.analytic_counterexample (t : NNReal) (ht : 0 < t) (ht' : t < 1) :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+          MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+            ∫ (x : ℝ), x ∂μ = 0 ∧
+              ∫ (x : ℝ), x ∂ν = 0 ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      (1 / 2 ≤ ↑t →
+                          ∀ ρ ∈ {μ, ν},
+                            ∀ (A : Set ℝ),
+                              MeasurableSet A → |ρ.real A - (ProbabilityTheory.gaussianReal 0 1).real A| ≤ 1 - ↑t) ∧
+                        (∃ A B,
+                            MeasureTheory.IsProbabilityMeasure A ∧
+                              MeasureTheory.IsProbabilityMeasure B ∧
+                                μ = A.conv (ProbabilityTheory.gaussianReal 0 t) ∧
+                                  ν = B.conv (ProbabilityTheory.gaussianReal 0 t) ∧
+                                    ∃ S T, S.Countable ∧ T.Countable ∧ A Sᶜ = 0 ∧ B Tᶜ = 0) ∧
+                          (∀ ρ ∈ {μ, ν},
+                              ∃ f F,
+                                (ρ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) ∧
+                                  (∀ (x : ℝ), 0 < f x) ∧
+                                    (∀ (x : ℝ), f x ≤ (√(2 * Real.pi * ↑t))⁻¹) ∧
+                                      (∀ (z : ℂ), AnalyticAt ℂ F z) ∧ ∀ (x : ℝ), F ↑x = ↑(f x)) ∧
+                            have P := μ.prod (ProbabilityTheory.gaussianReal 0 1);
+                            have Q := ν.prod (ProbabilityTheory.gaussianReal 0 1);
+                            have X := fun w => w.1;
+                            have Z := fun w => w.2;
+                            ProbabilityTheory.HasLaw X μ P ∧
+                              ProbabilityTheory.HasLaw X ν Q ∧
+                                ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P ∧
+                                  ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) Q ∧
+                                    ProbabilityTheory.IndepFun X Z P ∧
+                                      ProbabilityTheory.IndepFun X Z Q ∧
+                                        ∀ (s : ℝ),
+                                          0 ≤ s →
+                                            have Y := fun w => √s * X w + Z w;
+                                            have f := fun w =>
+                                              (X w - P[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                            have g := fun w =>
+                                              (X w - Q[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                            MeasureTheory.Integrable f P ∧
+                                              MeasureTheory.Integrable g Q ∧
+                                                ∫ (w : ℝ × ℝ), f w ∂P = ∫ (w : ℝ × ℝ), g w ∂Q
+MMSE.local_counterexample {ε : ℝ} (hε : 0 < ε) :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+          MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+            ∫ (x : ℝ), x ∂μ = 0 ∧
+              ∫ (x : ℝ), x ∂ν = 0 ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      (∀ ρ ∈ {μ, ν},
+                          ∀ (A : Set ℝ),
+                            MeasurableSet A → |ρ.real A - (ProbabilityTheory.gaussianReal 0 1).real A| ≤ ε / 2) ∧
+                        (∀ ρ ∈ {μ, ν},
+                            ∃ f F,
+                              (ρ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) ∧
+                                (∀ (x : ℝ), 0 < f x) ∧ (∀ (z : ℂ), AnalyticAt ℂ F z) ∧ ∀ (x : ℝ), F ↑x = ↑(f x)) ∧
+                          have P := μ.prod (ProbabilityTheory.gaussianReal 0 1);
+                          have Q := ν.prod (ProbabilityTheory.gaussianReal 0 1);
+                          have X := fun w => w.1;
+                          have Z := fun w => w.2;
+                          ProbabilityTheory.HasLaw X μ P ∧
+                            ProbabilityTheory.HasLaw X ν Q ∧
+                              ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P ∧
+                                ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) Q ∧
+                                  ProbabilityTheory.IndepFun X Z P ∧
+                                    ProbabilityTheory.IndepFun X Z Q ∧
+                                      ∀ (s : ℝ),
+                                        0 ≤ s →
+                                          have Y := fun w => √s * X w + Z w;
+                                          have f := fun w => (X w - P[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                          have g := fun w => (X w - Q[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                          MeasureTheory.Integrable f P ∧
+                                            MeasureTheory.Integrable g Q ∧ ∫ (w : ℝ × ℝ), f w ∂P = ∫ (w : ℝ × ℝ), g w ∂Q
+MMSE.countable_counterexample_entropy :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+          MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+            ∫ (x : ℝ), x ∂μ = 0 ∧
+              ∫ (x : ℝ), x ∂ν = 0 ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      (∃ A B, A.Countable ∧ B.Countable ∧ μ Aᶜ = 0 ∧ ν Bᶜ = 0) ∧
+                        have D := fun ρ u y => ∫ (x : ℝ), ProbabilityTheory.gaussianPDFReal x u.toNNReal y ∂ρ;
+                        have H := fun ρ u => -∫ (y : ℝ), D ρ u y * Real.log (D ρ u y);
+                        (∀ u > 0,
+                            MeasureTheory.Integrable (fun y => D μ u y * Real.log (D μ u y)) MeasureTheory.volume ∧
+                              MeasureTheory.Integrable (fun y => D ν u y * Real.log (D ν u y)) MeasureTheory.volume ∧
+                                H μ u = H ν u) ∧
+                          have P := μ.prod (ProbabilityTheory.gaussianReal 0 1);
+                          have Q := ν.prod (ProbabilityTheory.gaussianReal 0 1);
+                          have X := fun w => w.1;
+                          have Z := fun w => w.2;
+                          ProbabilityTheory.HasLaw X μ P ∧
+                            ProbabilityTheory.HasLaw X ν Q ∧
+                              ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P ∧
+                                ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) Q ∧
+                                  ProbabilityTheory.IndepFun X Z P ∧
+                                    ProbabilityTheory.IndepFun X Z Q ∧
+                                      ∀ (s : ℝ),
+                                        0 ≤ s →
+                                          have Y := fun w => √s * X w + Z w;
+                                          have f := fun w => (X w - P[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                          have g := fun w => (X w - Q[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                          MeasureTheory.Integrable f P ∧
+                                            MeasureTheory.Integrable g Q ∧ ∫ (w : ℝ × ℝ), f w ∂P = ∫ (w : ℝ × ℝ), g w ∂Q
+MMSE.analytic_counterexample_entropy (t : NNReal) (ht : 0 < t) (ht' : t < 1) :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+          MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+            ∫ (x : ℝ), x ∂μ = 0 ∧
+              ∫ (x : ℝ), x ∂ν = 0 ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      (1 / 2 ≤ ↑t →
+                          ∀ ρ ∈ {μ, ν},
+                            ∀ (A : Set ℝ),
+                              MeasurableSet A → |ρ.real A - (ProbabilityTheory.gaussianReal 0 1).real A| ≤ 1 - ↑t) ∧
+                        (∃ A B,
+                            MeasureTheory.IsProbabilityMeasure A ∧
+                              MeasureTheory.IsProbabilityMeasure B ∧
+                                μ = A.conv (ProbabilityTheory.gaussianReal 0 t) ∧
+                                  ν = B.conv (ProbabilityTheory.gaussianReal 0 t) ∧
+                                    ∃ S T, S.Countable ∧ T.Countable ∧ A Sᶜ = 0 ∧ B Tᶜ = 0) ∧
+                          (∀ ρ ∈ {μ, ν},
+                              ∃ f F,
+                                (ρ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) ∧
+                                  (∀ (x : ℝ), 0 < f x) ∧
+                                    (∀ (x : ℝ), f x ≤ (√(2 * Real.pi * ↑t))⁻¹) ∧
+                                      (∀ (z : ℂ), AnalyticAt ℂ F z) ∧ ∀ (x : ℝ), F ↑x = ↑(f x)) ∧
+                            have D := fun ρ u y => ∫ (x : ℝ), ProbabilityTheory.gaussianPDFReal x u.toNNReal y ∂ρ;
+                            have H := fun ρ u => -∫ (y : ℝ), D ρ u y * Real.log (D ρ u y);
+                            (∀ u > 0,
+                                MeasureTheory.Integrable (fun y => D μ u y * Real.log (D μ u y)) MeasureTheory.volume ∧
+                                  MeasureTheory.Integrable (fun y => D ν u y * Real.log (D ν u y))
+                                      MeasureTheory.volume ∧
+                                    H μ u = H ν u) ∧
+                              have P := μ.prod (ProbabilityTheory.gaussianReal 0 1);
+                              have Q := ν.prod (ProbabilityTheory.gaussianReal 0 1);
+                              have X := fun w => w.1;
+                              have Z := fun w => w.2;
+                              ProbabilityTheory.HasLaw X μ P ∧
+                                ProbabilityTheory.HasLaw X ν Q ∧
+                                  ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P ∧
+                                    ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) Q ∧
+                                      ProbabilityTheory.IndepFun X Z P ∧
+                                        ProbabilityTheory.IndepFun X Z Q ∧
+                                          ∀ (s : ℝ),
+                                            0 ≤ s →
+                                              have Y := fun w => √s * X w + Z w;
+                                              have f := fun w =>
+                                                (X w - P[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                              have g := fun w =>
+                                                (X w - Q[X | MeasurableSpace.comap Y inferInstance] w) ^ 2;
+                                              MeasureTheory.Integrable f P ∧
+                                                MeasureTheory.Integrable g Q ∧
+                                                  ∫ (w : ℝ × ℝ), f w ∂P = ∫ (w : ℝ × ℝ), g w ∂Q
+MMSE.finite_reference.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X) (hZ : Measurable Z)
+  (hx : ProbabilityTheory.HasLaw X μ P) (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P)
+  (hind : ProbabilityTheory.IndepFun X Z P) {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ} (hY : Measurable Y) (hW : Measurable W)
+  (hy : ProbabilityTheory.HasLaw Y ν Q) (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q)
+  (hind' : ProbabilityTheory.IndepFun Y W Q) (hμ : μ.support.Finite) :
+  have K := fun ρ =>
+    IsCompact ρ.support ∨
+      ∃ m w x b,
+        (∀ (i : Fin m), 0 < w i) ∧
+          ∑ i, w i = 1 ∧ ρ = ∑ i, ENNReal.ofReal (w i) • ProbabilityTheory.gaussianReal (x i) (b i);
+  K ν →
+    have D := fun ρ u y => ∫ (x : ℝ), ProbabilityTheory.gaussianPDFReal x u.toNNReal y ∂ρ;
+    have H := fun ρ u => -∫ (y : ℝ), D ρ u y * Real.log (D ρ u y);
+    have f := fun s => ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+    have g := fun s => ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+    {s | 0 < s ∧ f s = g s}.Infinite ∨
+        (∃ u,
+            (∀ (k : ℕ), 0 < u k) ∧
+              Filter.Tendsto u Filter.atTop (nhds 0) ∧
+                ∀ (n : ℕ), Filter.Tendsto (fun k => (f (u k) - g (u k)) / u k ^ n) Filter.atTop (nhds 0)) ∨
+          {u | 0 < u ∧ H μ u = H ν u}.Infinite ↔
+      ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ
+MMSE.finite_compact_iff.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X) (hZ : Measurable Z)
+  (hx : ProbabilityTheory.HasLaw X μ P) (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P)
+  (hind : ProbabilityTheory.IndepFun X Z P) {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ} (hY : Measurable Y) (hW : Measurable W)
+  (hy : ProbabilityTheory.HasLaw Y ν Q) (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q)
+  (hind' : ProbabilityTheory.IndepFun Y W Q) (hμ : μ.support.Finite) (hk : IsCompact ν.support) (S : Set ℝ)
+  (hS : S.Infinite) (hp : S ⊆ Set.Ioi 0) :
+  have f := fun s => ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+  have g := fun s => ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+  have C := ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ;
+  ((∀ s ∈ S, f s = g s) ↔ C) ∧
+    ((∀ s > 0, f s = g s) ↔ C) ∧
+      ((∃ u,
+          (∀ (k : ℕ), 0 < u k) ∧
+            Filter.Tendsto u Filter.atTop (nhds 0) ∧
+              ∀ (n : ℕ), Filter.Tendsto (fun k => (f (u k) - g (u k)) / u k ^ n) Filter.atTop (nhds 0)) ↔
+        C)
+MMSE.bounded_transfer.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X) (hZ : Measurable Z)
+  (hx : ProbabilityTheory.HasLaw X μ P) (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P)
+  (hind : ProbabilityTheory.IndepFun X Z P) {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ} (hY : Measurable Y) (hW : Measurable W)
+  (hy : ProbabilityTheory.HasLaw Y ν Q) (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q)
+  (hind' : ProbabilityTheory.IndepFun Y W Q) :
+  have K := fun ρ =>
+    IsCompact ρ.support ∨
+      ∃ m w x b,
+        (∀ (i : Fin m), 0 < w i) ∧
+          ∑ i, w i = 1 ∧ ρ = ∑ i, ENNReal.ofReal (w i) • ProbabilityTheory.gaussianReal (x i) (b i);
+  K μ →
+    K ν →
+      have f := fun s =>
+        ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+      have g := fun s =>
+        ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+      ((∃ u,
+            (∀ (k : ℕ), 0 < u k) ∧
+              Filter.Tendsto u Filter.atTop (nhds 0) ∧
+                ∀ (n : ℕ), Filter.Tendsto (fun k => (f (u k) - g (u k)) / u k ^ n) Filter.atTop (nhds 0)) ∨
+          ∃ S, S.Infinite ∧ BddAbove S ∧ S ⊆ Set.Ioi 0 ∧ ∀ s ∈ S, f s = g s) →
+        ∀ s > 0, f s = g s
+MMSE.gaussian_mixture_recovery.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {m n : ℕ} {p x : Fin m → ℝ} {q y : Fin n → ℝ} {b : Fin m → NNReal}
+  {c : Fin n → NNReal} (hp : ∀ (i : Fin m), 0 < p i) (hp' : ∑ i, p i = 1) (hq : ∀ (j : Fin n), 0 < q j)
+  (hq' : ∑ j, q j = 1) (hm : μ = ∑ i, ENNReal.ofReal (p i) • ProbabilityTheory.gaussianReal (x i) (b i))
+  (hn : ν = ∑ j, ENNReal.ofReal (q j) • ProbabilityTheory.gaussianReal (y j) (c j)) {Ω : Type u_1} [MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X)
+  (hZ : Measurable Z) (hx : ProbabilityTheory.HasLaw X μ P)
+  (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P) (hind : ProbabilityTheory.IndepFun X Z P)
+  {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ}
+  (hY : Measurable Y) (hW : Measurable W) (hy : ProbabilityTheory.HasLaw Y ν Q)
+  (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q) (hind' : ProbabilityTheory.IndepFun Y W Q) :
+  have D := fun ρ u y => ∫ (x : ℝ), ProbabilityTheory.gaussianPDFReal x u.toNNReal y ∂ρ;
+  have H := fun ρ u => -∫ (y : ℝ), D ρ u y * Real.log (D ρ u y);
+  have f := fun s => ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+  have g := fun s => ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+  {s | 0 < s ∧ f s = g s}.Infinite ∨
+      (∃ u,
+          (∀ (k : ℕ), 0 < u k) ∧
+            Filter.Tendsto u Filter.atTop (nhds 0) ∧
+              ∀ (n : ℕ), Filter.Tendsto (fun k => (f (u k) - g (u k)) / u k ^ n) Filter.atTop (nhds 0)) ∨
+        {u | 0 < u ∧ H μ u = H ν u}.Infinite →
+    have α := ∑ i, ENNReal.ofReal (p i) • MeasureTheory.Measure.dirac (x i);
+    have β := ∑ j, ENNReal.ofReal (q j) • MeasureTheory.Measure.dirac (y j);
+    (∃ a,
+        IsLeast (Set.range b) a ∧
+          IsLeast (Set.range c) a ∧ (∑ i, if b i = a then p i else 0) = ∑ j, if c j = a then q j else 0) ∧
+      ∀ (a : NNReal),
+        (∀ (i : Fin m), b i = a) →
+          (∀ (j : Fin n), c j = a) ∧
+            (∃ d η, (η = 1 ∨ η = -1) ∧ β = MeasureTheory.Measure.map (fun x => d + η * x) α) ∧
+              ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ
+MMSE.entropy_area.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X) (hZ : Measurable Z)
+  (hx : ProbabilityTheory.HasLaw X μ P) (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P)
+  (hind : ProbabilityTheory.IndepFun X Z P) {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ} (hY : Measurable Y) (hW : Measurable W)
+  (hy : ProbabilityTheory.HasLaw Y ν Q) (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q)
+  (hind' : ProbabilityTheory.IndepFun Y W Q) (hi : MeasureTheory.Integrable (fun x => x ^ 2) μ)
+  (hj : MeasureTheory.Integrable (fun x => x ^ 2) ν) :
+  have D := fun ρ u y => ∫ (x : ℝ), ProbabilityTheory.gaussianPDFReal x u.toNNReal y ∂ρ;
+  have H := fun ρ u => -∫ (y : ℝ), D ρ u y * Real.log (D ρ u y);
+  have f := fun s => ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+  have g := fun s => ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+  (∀ u > 0,
+      MeasureTheory.Integrable (fun y => D μ u y * Real.log (D μ u y)) MeasureTheory.volume ∧
+        MeasureTheory.Integrable (fun y => D ν u y * Real.log (D ν u y)) MeasureTheory.volume ∧
+          H μ u - H ν u = 1 / 2 * ∫ (s : ℝ) in 0..1 / u, f s - g s) ∧
+    ((∀ s > 0, f s = g s) ↔ ∀ u > 0, H μ u = H ν u)
+MMSE.finite_compact_entropy {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] (hμ : μ.support.Finite) (hk : IsCompact ν.support) (S : Set ℝ)
+  (hS : S.Infinite) (hp : S ⊆ Set.Ioi 0) :
+  have D := fun ρ u y => ∫ (x : ℝ), ProbabilityTheory.gaussianPDFReal x u.toNNReal y ∂ρ;
+  have H := fun ρ u => -∫ (y : ℝ), D ρ u y * Real.log (D ρ u y);
+  (∀ u ∈ S, H μ u = H ν u) ↔ ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ
+MMSE.infinite_samples.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X) (hZ : Measurable Z)
+  (hx : ProbabilityTheory.HasLaw X μ P) (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P)
+  (hind : ProbabilityTheory.IndepFun X Z P) {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ} (hY : Measurable Y) (hW : Measurable W)
+  (hy : ProbabilityTheory.HasLaw Y ν Q) (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q)
+  (hind' : ProbabilityTheory.IndepFun Y W Q) (hμ : μ.support.Finite) (hν : ν.support.Finite) (S : Set ℝ)
+  (hS : S.Infinite) (hp : S ⊆ Set.Ioi 0) :
+  have f := fun s => ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+  have g := fun s => ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+  (∀ s ∈ S, f s = g s) ↔ ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ
+MMSE.finite_two_limits.{u_1, u_2} {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} (hX : Measurable X) (hZ : Measurable Z)
+  (hx : ProbabilityTheory.HasLaw X μ P) (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P)
+  (hind : ProbabilityTheory.IndepFun X Z P) {Ξ : Type u_2} [MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ} (hY : Measurable Y) (hW : Measurable W)
+  (hy : ProbabilityTheory.HasLaw Y ν Q) (hw : ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q)
+  (hind' : ProbabilityTheory.IndepFun Y W Q) (hμ : μ.support.Finite) (hν : ν.support.Finite)
+  (hn : ¬∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) :
+  have f := fun s => ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P;
+  have g := fun s => ∫ (ω : Ξ), (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^ 2 ∂Q;
+  (∃ j c, c ≠ 0 ∧ Filter.Tendsto (fun s => (f s - g s) / s ^ j) (nhdsWithin 0 (Set.Ioi 0)) (nhds c)) ∧
+    (∃ H,
+        0 < H ∧
+          ∃ k,
+            (k = 0 ∨ Odd k) ∧
+              ∃ C, C ≠ 0 ∧ Filter.Tendsto (fun s => √s ^ k * Real.exp (s * H) * (f s - g s)) Filter.atTop (nhds C)) ∧
+      {s | 0 < s ∧ f s = g s}.Finite
+MMSE.bounded_power.{u_1, u_2} (m : ℕ) :
+  ∃ N,
+    ∀ (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+      μ.support.Finite →
+        ν.support.Finite →
+          μ.support.ncard ≤ m →
+            ν.support.ncard ≤ m →
+              ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+                {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+                Measurable X →
+                  Measurable Z →
+                    ProbabilityTheory.HasLaw X μ P →
+                      ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                        ProbabilityTheory.IndepFun X Z P →
+                          Measurable Y →
+                            Measurable W →
+                              ProbabilityTheory.HasLaw Y ν Q →
+                                ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                  ProbabilityTheory.IndepFun Y W Q →
+                                    have f := fun s =>
+                                      ∫ (ω : Ω),
+                                        (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^
+                                          2 ∂P;
+                                    have g := fun s =>
+                                      ∫ (ω : Ξ),
+                                        (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^
+                                          2 ∂Q;
+                                    (¬∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) →
+                                      ∃ j ≤ N,
+                                        ∃ c,
+                                          c ≠ 0 ∧
+                                            Filter.Tendsto (fun s => (f s - g s) / s ^ j) (nhdsWithin 0 (Set.Ioi 0))
+                                              (nhds c)
+MMSE.generic_design.{u_1, u_2} {n m k : ℕ} (hk : 2 * n + 2 * m < k) :
+  ∀ᵐ (t : Fin k → ℝ),
+    (∀ (i : Fin k), 0 < t i) →
+      ∀ (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+        μ.support.Finite →
+          ν.support.Finite →
+            μ.support.ncard ≤ n + 1 →
+              ν.support.ncard ≤ m + 1 →
+                ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                  [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+                  {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+                  Measurable X →
+                    Measurable Z →
+                      ProbabilityTheory.HasLaw X μ P →
+                        ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                          ProbabilityTheory.IndepFun X Z P →
+                            Measurable Y →
+                              Measurable W →
+                                ProbabilityTheory.HasLaw Y ν Q →
+                                  ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                    ProbabilityTheory.IndepFun Y W Q →
+                                      have f := fun s =>
+                                        ∫ (ω : Ω),
+                                          (X ω -
+                                              P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^
+                                            2 ∂P;
+                                      have g := fun s =>
+                                        ∫ (ω : Ξ),
+                                          (Y ω -
+                                              Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^
+                                            2 ∂Q;
+                                      (∀ (i : Fin k), f (t i) = g (t i)) ↔
+                                        ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ
+MMSE.fixed_design.{u_1, u_2} (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]
+  (hμ : μ.support.Finite) {m k : ℕ} (hk : 2 * m < k) :
+  ∀ᵐ (t : Fin k → ℝ),
+    (∀ (i : Fin k), 0 < t i) →
+      ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν],
+        ν.support.Finite →
+          ν.support.ncard ≤ m + 1 →
+            ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+              [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+              {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+              Measurable X →
+                Measurable Z →
+                  ProbabilityTheory.HasLaw X μ P →
+                    ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                      ProbabilityTheory.IndepFun X Z P →
+                        Measurable Y →
+                          Measurable W →
+                            ProbabilityTheory.HasLaw Y ν Q →
+                              ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                ProbabilityTheory.IndepFun Y W Q →
+                                  have f := fun s =>
+                                    ∫ (ω : Ω),
+                                      (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^
+                                        2 ∂P;
+                                  have g := fun s =>
+                                    ∫ (ω : Ξ),
+                                      (Y ω - Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance] ω) ^
+                                        2 ∂Q;
+                                  (∀ (i : Fin k), f (t i) = g (t i)) ↔
+                                    ∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ
+MMSE.three_site_generic_channel.{u, v} (k : ℕ) :
+  (∀ᵐ (t : Fin k → ℝ),
+      (∀ (i : Fin k), 0 < t i) →
+        ∀ (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+          μ.support.Finite →
+            ν.support.Finite →
+              μ.support.ncard ≤ 3 →
+                ν.support.ncard ≤ 3 →
+                  ∀ {Ω : Type u} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                    [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type v} [inst_2 : MeasurableSpace Ξ]
+                    {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+                    Measurable X →
+                      Measurable Z →
+                        ProbabilityTheory.HasLaw X μ P →
+                          ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                            ProbabilityTheory.IndepFun X Z P →
+                              Measurable Y →
+                                Measurable W →
+                                  ProbabilityTheory.HasLaw Y ν Q →
+                                    ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                      ProbabilityTheory.IndepFun Y W Q →
+                                        have f := fun s =>
+                                          ∫ (ω : Ω),
+                                            (X ω -
+                                                P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance]
+                                                  ω) ^
+                                              2 ∂P;
+                                        have g := fun s =>
+                                          ∫ (ω : Ξ),
+                                            (Y ω -
+                                                Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance]
+                                                  ω) ^
+                                              2 ∂Q;
+                                        (∀ (i : Fin k), f (t i) = g (t i)) ↔
+                                          ∃ b η,
+                                            (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) ↔
+    9 ≤ k
+MMSE.three_site_bad_eight_example.{u_1, u_2} {U : Set ℝ} (hU : U ∈ nhds 0) :
+  ∃ V,
+    IsOpen V ∧
+      V.Nonempty ∧
+        ∀ t ∈ V,
+          (∀ (i : Fin 8), 0 < t i) ∧
+            StrictMono t ∧
+              ∃ μ ν,
+                MeasureTheory.IsProbabilityMeasure μ ∧
+                  MeasureTheory.IsProbabilityMeasure ν ∧
+                    μ.support.Finite ∧
+                      ν.support.Finite ∧
+                        μ.support.ncard = 3 ∧
+                          ν.support.ncard = 3 ∧
+                            μ.support ⊆ U ∧
+                              ν.support ⊆ U ∧
+                                (¬∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                                  ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                                    [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type u_2}
+                                    [inst_2 : MeasurableSpace Ξ] {Q : MeasureTheory.Measure Ξ}
+                                    [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+                                    Measurable X →
+                                      Measurable Z →
+                                        ProbabilityTheory.HasLaw X μ P →
+                                          ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                                            ProbabilityTheory.IndepFun X Z P →
+                                              Measurable Y →
+                                                Measurable W →
+                                                  ProbabilityTheory.HasLaw Y ν Q →
+                                                    ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                                      ProbabilityTheory.IndepFun Y W Q →
+                                                        have f := fun s =>
+                                                          ∫ (ω : Ω),
+                                                            (X ω -
+                                                                P[X |
+                                                                    MeasurableSpace.comap (fun ω => √s * X ω + Z ω)
+                                                                      inferInstance]
+                                                                  ω) ^
+                                                              2 ∂P;
+                                                        have g := fun s =>
+                                                          ∫ (ω : Ξ),
+                                                            (Y ω -
+                                                                Q[Y |
+                                                                    MeasurableSpace.comap (fun ω => √s * Y ω + W ω)
+                                                                      inferInstance]
+                                                                  ω) ^
+                                                              2 ∂Q;
+                                                        ∀ (i : Fin 8), f (t i) = g (t i)
+MMSE.three_site_sample_example.{u_1, u_2} {k : ℕ} (hk : k ≤ 7) {t : Fin k → ℝ} (ht : ∀ (i : Fin k), 0 < t i) {U : Set ℝ}
+  (hU : U ∈ nhds 0) :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        μ.support.Finite ∧
+          ν.support.Finite ∧
+            μ.support.ncard = 3 ∧
+              ν.support.ncard = 3 ∧
+                μ.support ⊆ U ∧
+                  ν.support ⊆ U ∧
+                    (¬∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                        [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+                        {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+                        Measurable X →
+                          Measurable Z →
+                            ProbabilityTheory.HasLaw X μ P →
+                              ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                                ProbabilityTheory.IndepFun X Z P →
+                                  Measurable Y →
+                                    Measurable W →
+                                      ProbabilityTheory.HasLaw Y ν Q →
+                                        ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                          ProbabilityTheory.IndepFun Y W Q →
+                                            have f := fun s =>
+                                              ∫ (ω : Ω),
+                                                (X ω -
+                                                    P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance]
+                                                      ω) ^
+                                                  2 ∂P;
+                                            have g := fun s =>
+                                              ∫ (ω : Ξ),
+                                                (Y ω -
+                                                    Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance]
+                                                      ω) ^
+                                                  2 ∂Q;
+                                            ∀ (i : Fin k), f (t i) = g (t i)
+MMSE.three_site_example.{u_1, u_2} :
+  ∃ μ ν c,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        μ.support.Finite ∧
+          ν.support.Finite ∧
+            μ.support.ncard = 3 ∧
+              ν.support.ncard = 3 ∧
+                (¬∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                  -139 < c ∧
+                    c < -138 ∧
+                      ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                        [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ} {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+                        {Q : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure Q] {Y W : Ξ → ℝ},
+                        Measurable X →
+                          Measurable Z →
+                            ProbabilityTheory.HasLaw X μ P →
+                              ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P →
+                                ProbabilityTheory.IndepFun X Z P →
+                                  Measurable Y →
+                                    Measurable W →
+                                      ProbabilityTheory.HasLaw Y ν Q →
+                                        ProbabilityTheory.HasLaw W (ProbabilityTheory.gaussianReal 0 1) Q →
+                                          ProbabilityTheory.IndepFun Y W Q →
+                                            have f := fun s =>
+                                              ∫ (ω : Ω),
+                                                (X ω -
+                                                    P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance]
+                                                      ω) ^
+                                                  2 ∂P;
+                                            have g := fun s =>
+                                              ∫ (ω : Ξ),
+                                                (Y ω -
+                                                    Q[Y | MeasurableSpace.comap (fun ω => √s * Y ω + W ω) inferInstance]
+                                                      ω) ^
+                                                  2 ∂Q;
+                                            Filter.Tendsto (fun s => (f s - g s) / s ^ 8) (nhdsWithin 0 (Set.Ioi 0))
+                                              (nhds c)
+MMSE.posterior_integral.{u_1} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ] {Ω : Type u_1}
+  [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {X Z : Ω → ℝ}
+  (hX : Measurable X) (hZ : Measurable Z) (hx : ProbabilityTheory.HasLaw X μ P)
+  (hz : ProbabilityTheory.HasLaw Z (ProbabilityTheory.gaussianReal 0 1) P) (hind : ProbabilityTheory.IndepFun X Z P)
+  (hi : MeasureTheory.Integrable (fun x => x ^ 2) μ) (s : ℝ) :
+  have W := fun x y => ProbabilityTheory.gaussianPDFReal (√s * x) 1 y;
+  have A := fun y => (∫ (x : ℝ), W x y * x ∂μ) / ∫ (x : ℝ), W x y ∂μ;
+  have F := fun y => ∫ (x : ℝ), W x y * (x - A y) ^ 2 ∂μ;
+  MeasureTheory.Integrable F MeasureTheory.volume ∧
+    ∫ (ω : Ω), (X ω - P[X | MeasurableSpace.comap (fun ω => √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P = ∫ (y : ℝ), F y
+'MMSE.conjecture_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.countable_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.analytic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.local_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.countable_counterexample_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.analytic_counterexample_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.finite_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.finite_compact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.bounded_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.gaussian_mixture_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.entropy_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.finite_compact_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.infinite_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.finite_two_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.bounded_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.generic_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.fixed_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_generic_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_bad_eight_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_sample_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.posterior_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.normalized_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.centered_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.mmse_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.recenter_mmse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.dilate_mmse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.countable_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.unbounded_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.countable_counterexample_of_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Placement.countable_of_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.sector_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.prepared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.synthesis_of_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.local_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.local_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.complex_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.local_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.analytic_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.moving_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.pair_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.exists_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.mmse_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.smooth_entire_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.congruent_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.heat_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.close_to_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.density_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.flat_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.pole_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.flat_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.Model.compare_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.Model.compare_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.Model.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.exact_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.finite_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Low.near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.finite_law_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.finite_law_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.uniform_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Horizon.finite_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.High.sharp_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Sampling.dim_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Sampling.dim_bad_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Sampling.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Sampling.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.compact_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.Representation.subset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.Representation.flat_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.compact_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.compact_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.Mix.minimum_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.Mix.common_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.SamplingLaw.Mix.finite_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.entropy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.entropy_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.entropy_sub_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.mmse_iff_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Heat.mmse_infinite_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_order_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_sample_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_generic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.three_site_bad_eight_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Three.Witness.checked' depends on axioms: [propext]
+'MMSE.Three.Witness.eighth' depends on axioms: [propext]
+Standard signature MMSE.conjecture_one_false (64 constants from Init or Mathlib)
+Standard signature MMSE.countable_counterexample (75 constants from Init or Mathlib)
+Standard signature MMSE.analytic_counterexample (119 constants from Init or Mathlib)
+Standard signature MMSE.local_counterexample (102 constants from Init or Mathlib)
+Standard signature MMSE.countable_counterexample_entropy (83 constants from Init or Mathlib)
+Standard signature MMSE.analytic_counterexample_entropy (123 constants from Init or Mathlib)
+Standard signature MMSE.finite_reference (90 constants from Init or Mathlib)
+Standard signature MMSE.finite_compact_iff (75 constants from Init or Mathlib)
+Standard signature MMSE.bounded_transfer (88 constants from Init or Mathlib)
+Standard signature MMSE.gaussian_mixture_recovery (95 constants from Init or Mathlib)
+Standard signature MMSE.entropy_area (75 constants from Init or Mathlib)
+Standard signature MMSE.finite_compact_entropy (49 constants from Init or Mathlib)
+Standard signature MMSE.infinite_samples (63 constants from Init or Mathlib)
+Standard signature MMSE.finite_two_limits (72 constants from Init or Mathlib)
+Standard signature MMSE.bounded_power (68 constants from Init or Mathlib)
+Standard signature MMSE.generic_design (73 constants from Init or Mathlib)
+Standard signature MMSE.fixed_design (73 constants from Init or Mathlib)
+Standard signature MMSE.three_site_generic_channel (70 constants from Init or Mathlib)
+Standard signature MMSE.three_site_bad_eight_example (74 constants from Init or Mathlib)
+Standard signature MMSE.three_site_sample_example (68 constants from Init or Mathlib)
+Standard signature MMSE.three_site_example (71 constants from Init or Mathlib)
+Standard signature MMSE.posterior_integral (62 constants from Init or Mathlib)
+Module MBase 28
+Module MShift 9
+Module MJoint 7
+Module MKernel 7
+Module MPosterior 3
+Module MCanonical 5
+Module MWindow 10
+Module MExponent 6
+Module MSeparated 4
+Module MMinimum 5
+Module MGuard 18
+Module MEstimate 6
+Module MRate 4
+Module MSites 14
+Module MEdges 27
+Module MBinary 18
+Module MLower 12
+Module MLocal 13
+Module MShort 10
+Module MCosine 22
+Module MTransform 5
+Module MCenter 14
+Module MSpectrum 21
+Module MBernstein 12
+Module MTest 38
+Module MAction 16
+Module MCut 15
+Module MPrimitive 12
+Module MJump 12
+Module MThreshold 9
+Module MFrequency 9
+Module MRatios 5
+Module MCommon 11
+Module MStrip 8
+Module MLabels 11
+Module MSamples 12
+Module MTransport 5
+Module MTwo 16
+Module MBinaryID 3
+Module MBlock 18
+Module MEndpoint 4
+Module MBlockRisk 12
+Module MBlockMotion 6
+Module MGrid 23
+Module MConvex 7
+Module MRuns 25
+Module MPartition 19
+Module MRunRisk 10
+Module MJensen 8
+Module MProgression 20
+Module MIdentification 4
+Module MPrecision 8
+Module MZero 8
+Module MApprox 3
+Module MOneSided 1
+Module MExtremal 6
+Module MSharp 3
+Module MDelta 21
+Module MIncrement 8
+Module MIntervals 41
+Module MTelescope 11
+Module MRemote 19
+Module MFiniteLaw 12
+Module MSeparatedBlocks 10
+Module MDoubling 5
+Module MAccuracy 2
+Module MLocalHeat 10
+Module MHeatTest 5
+Module MHarmonic 22
+Module MFiniteSpectrum 9
+Module MHeatSum 8
+Module MLinks 19
+Module MLinkMatch 15
+Module MChains 34
+Module MExtend 19
+Module MCancel 6
+Module MTrim 9
+Module MReconstruction 8
+Module MGeneric 19
+Module MIdentificationB 2
+Module MEdgeData 14
+Module MFirstMismatch 7
+Module MDistance 11
+Module MResolution 3
+Module MWiden 21
+Module MReposition 10
+Module MBoundaryB 1
+Module MIsolated 5
+Module MAggregate 9
+Module MIsolatedA 6
+Module MUnboundedA 3
+Module MResolutionA 1
+Module MLogMoments 11
+Module MGaussMoments 7
+Module MPeano 6
+Module MWarmLimit 21
+Module MWaveDelta 10
+Module MLeading 5
+Module MFirstScale 1
+Module MInterior 11
+Module MProduct 8
+Module MTriple 18
+Module MResidual 11
+Module MSix 38
+Module MAnnihilate 23
+Module MPolynomialWindow 8
+Module MPolynomial 1
+Module ZSetup 35
+Module ZPCoeff 25
+Module ZPRecurrence 44
+Module ZPLeading 9
+Module ZPFlat 4
+Module ZPTaylor 25
+Module ZPPropagation 8
+Module ZPContour 7
+Module NFTruncated 12
+Module NFBound 5
+Module ZCContour 8
+Module NFHolomorphic 4
+Module NFMaximum 4
+Module NFIdentity 3
+Module VABase 5
+Module NBase 40
+Module NWAnalytic 9
+Module NWSymmetric 9
+Module NWTail 9
+Module NWEq 3
+Module NTransfer 2
+Module NCFunctional 15
+Module NCFormula 24
+Module NCControl 10
+Module NCRepresentation 1
+Module ZData 28
+Module ZFast 31
+Module ZQuotient 11
+Module ZMixed 14
+Module ZPRows 24
+Module ZPShell 14
+Module ZOrient 24
+Module ZGEndpoints 25
+Module ZGPole 64
+Module ZOutside 11
+Module ZEqual 7
+Module ZCOuter 8
+Module ZCMoments 23
+Module ZCTaylor 4
+Module ZCPole 14
+Module ZGCircle 7
+Module ZCDetect 27
+Module ZGCenter 3
+Module ZGCost 26
+Module ZGLimit 18
+Module ZGReduction 5
+Module ZRigidity 4
+Module ZCompact 3
+Module ZFinite 5
+Module HXWave 23
+Module HXApprox 22
+Module HXLeading 10
+Module HKTransform 14
+Module HKWave 24
+Module HBSetup 3
+Module HXQuad 19
+Module HXEdge 27
+Module HXRemote 46
+Module HXIntervals 13
+Module HBFlux 19
+Module HBAffine 39
+Module HBPartition 8
+Module HBCuts 10
+Module HBFinite 2
+Module HPLGaussian 17
+Module HPLResidual 23
+Module HPLLeading 4
+Module HUExpression 32
+Module HUDiscrepancy 4
+Module HUSites 16
+Module HUBasis 12
+Module HCAIntegral 2
+Module HCABound 22
+Module HCAAnalytic 4
+Module HCTDecay 6
+Module HCTFirst 32
+Module HCTScale 19
+Module HCTWatson 6
+Module HCTConclusion 4
+Module HFinite 5
+Module HUniform 3
+Module NCompact 4
+Module NPublic 1
+Module NMBase 5
+Module VHFactor 16
+Module VHChannel 9
+Module VHIdentity 1
+Module NRResidual 15
+Module NDLower 4
+Module NDDecoder 20
+Module NDUpper 8
+Module NDDimension 2
+Module NRVariance 11
+Module NMKernel 32
+Module NMPosterior 12
+Module NMFormula 19
+Module NMComparison 10
+Module NMLead 16
+Module NMGuard 7
+Module NMCoefficients 13
+Module NMBounds 8
+Module NMRepresentation 2
+Module NRMinimum 7
+Module VAInvariant 8
+Module NRIdentification 5
+Module NRMixture 7
+Module NClass 1
+Module VADensity 9
+Module VAKernel 17
+Module VARegular 5
+Module VESetup 7
+Module VEResidual 24
+Module VEEnergy 8
+Module VESlope 6
+Module VEPath 11
+Module VEInformation 16
+Module VEConversion 20
+Module VEEntropy 5
+Module UContinuity 6
+Module VEEquality 6
+Module NHeatPublic 2
+Module NMixturePublic 1
+Module USetup 26
+Module UDSetup 30
+Module UDBasic 30
+Module UDGuard 19
+Module UDMean 6
+Module UDStrip 21
+Module UDReal 15
+Module UDTail 23
+Module UDRisk 7
+Module UDAnalytic 7
+Module UESetup 10
+Module UGSetup 43
+Module UFSetup 18
+Module UPSetup 33
+Module UPRegular 12
+Module UMSetup 5
+Module UEMatch 8
+Module UEVariation 10
+Module UAOrigin 16
+Module UASites 26
+Module UAWindow 22
+Module UACompare 34
+Module UMBase 29
+Module UAModel 33
+Module UALogistic 12
+Module UECauchy 7
+Module UEGauss 23
+Module UEEstimate 21
+Module UECancel 7
+Module UCPacket 76
+Module UFStrip 9
+Module UFInversion 9
+Module UFAngle 10
+Module UFTransform 21
+Module UFConversion 7
+Module UPScale 24
+Module UWDecay 2
+Module UPProfile 18
+Module UPUniform 4
+Module UWEnvelope 8
+Module UWPrepared 1
+Module UZSetup 6
+Module UYFit 9
+Module UTSetup 21
+Module UTKernel 17
+Module UTWindow 7
+Module UTTail 4
+Module UTGrid 6
+Module UCLogistic 31
+Module UCSmall 43
+Module UCMajorant 18
+Module UCWeight 20
+Module UCLimit 8
+Module UCMellin 17
+Module UCScaling 15
+Module UCNonzero 7
+Module UTCompact 4
+Module UMBounds 19
+Module UMKernel 26
+Module UMFubini 11
+Module UMRect 17
+Module UMShift 4
+Module UBContour 17
+Module UBTilt 25
+Module UBWeight 9
+Module UBLocal 14
+Module UBHigh 9
+Module UBJunction 18
+Module UBModel 15
+Module UBScore 9
+Module UMResidue 13
+Module UMHorizontal 7
+Module UJLog 35
+Module UJDiff 15
+Module UJFar 23
+Module UJLoss 4
+Module UJDecay 9
+Module UJRay 7
+Module UJDisk 14
+Module UJSegment 11
+Module UJJets 21
+Module UJPhase 25
+Module UJNormal 31
+Module UJScale 17
+Module UJShape 10
+Module UJLimit 2
+Module UMFrame 23
+Module UMCost 6
+Module UMAsymptotic 11
+Module UMLower 2
+Module UBLower 11
+Module UTMoving 13
+Module UTInverse 8
+Module UTGaussian 1
+Module UJSetup 22
+Module UYSetup 24
+Module UYLocal 6
+Module UYSingle 4
+Module UYPair 3
+Module UYSum 3
+Module UYBatch 1
+Module UGAffine 19
+Module UGProfile 10
+Module UZCloud 20
+Module UZSpectrum 20
+Module UZCut 8
+Module UZBatch 7
+Module UZSynthesis 1
+Module UVNodes 24
+Module UVAdjust 20
+Module ULWeights 25
+Module UGAggregate 19
+Module UGRates 35
+Module UGRows 26
+Module UGStage 26
+Module UGStep 13
+Module UISeed 17
+Module UIPoint 6
+Module UIRates 8
+Module UIInteraction 8
+Module ULMeasure 10
+Module ULRisk 7
+Module ULSequence 6
+Module UGIteration 22
+Module UICounterexample 3
+Module UQMoment 7
+Module UQSeries 6
+Module UQuadrature 6
+Module UJBox 44
+Module UJPath 20
+Module UJPole 7
+Module UJExpo 14
+Module UJMove 9
+Module UJContour 16
+Module UJWeights 21
+Module UJApprox 7
+Module UVOrdinary 23
+Module UVPattern 15
+Module UDisproof 2
+Module UCenter 9
+Module UScale 18
+Module UNormalized 2
+Module UHeat 1
+Module VTLower 11
+Module UCounterexample 3
+Module NNegation 1
+Module NHeatFailure 2
+Module SPSetup 1
+Module SSDiscrete 17
+Module SCProjection 11
+Module SSChart 18
+Module SPControl 9
+Module SPAlgebra 30
+Module SPIntegral 7
+Module SPSmooth 10
+Module SSDimension 15
+Module SSSamples 4
+Module AKCore 54
+Module AKTransfer 23
+Module AKWitness 37
+Module AKChecks 10
+Module AKStamp 29
+Module AKArithmetic 6
+Module AKRows 23
+Module AKContract 7
+Module AKRoot 11
+Module AKRecurrence 29
+Module AKFirst 12
+Module AKSolution 7
+Module AJNodes 25
+Module AJLaw 23
+Module AJMoments 6
+Module ACCost 38
+Module ACOrder 14
+Module ACDeriv 21
+Module ACMixed 5
+Module ACConvolution 12
+Module ACGaussian 32
+Module ACExtract 5
+Module AThree 12
+Module ADInverse 5
+Module ADChart 45
+Module ADIntegral 6
+Module ADDivide 14
+Module ADEval 19
+Module ADPowers 48
+Module ACPolynomial 16
+Module ACRemainder 9
+Module ACDensity 14
+Module ACExpansion 18
+Module ADAsymptotic 35
+Module ADSystem 41
+Module ADBase 23
+Module ADContract 18
+Module ADKernel 9
+Module ADRegular 9
+Module ADLocal 4
+Module ADConstruct 4
+Module ASeven 3
+Module AXGap 23
+Module AYWitness 50
+Module AYChecks 12
+Module AYEntry 35
+Module AYTransfer 8
+Module AYRows 22
+Module AYContract 29
+Module AYKernel 3
+Module AYIdentify 18
+Module AYBounds 6
+Module AYProduct 11
+Module AXSites 19
+Module AZCoords 34
+Module AZPowers 52
+Module AZExpansion 13
+Module AZSigns 8
+Module AZSystem 31
+Module AZKernel 11
+Module AZRegular 12
+Module AZBranch 13
+Module AZEdges 5
+Module AXGrid 13
+Module AXRectangle 6
+Module AXStable 3
+Module AZRectangle 14
+Module AZOpen 21
+Module AZLaw 6
+Module AZDesign 3
+Module AXEight 11
+Module AXRealize 1
+Module AXNine 3
+Module NConjecture 1
+Checked 6381 declarations (4998 theorem constants) in 460 modules
+Transitive axioms [propext, Quot.sound, Classical.choice]
+All 460 source modules audited.
+$ lake env leanchecker -v --fresh NConjecture
+replaying NConjecture with --fresh
+Fresh-environment kernel replay passed.
+Proof source SHA-256 cba358e982192c7857e0e78fe280a314f19e86e3731a97750331a38b530749a3

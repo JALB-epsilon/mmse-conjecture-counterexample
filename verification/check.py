@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Offline consistency checks for the MMSE formal proof and archived records."""
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(flag, reason):
+    if not flag:
+        raise SystemExit(reason)
+
+
+def read(name):
+    return (ROOT / "verification" / name).read_text(encoding="utf-8")
+
+
+def check_centers():
+    """Reconcile the printed witness coordinates, the Python check and Lean."""
+    paper = (ROOT / "paper/mmse-conjecture.tex").read_text(encoding="utf-8")
+    table = paper.split(r"\label{three-cert}", 1)[1].split("Write $J_0", 1)[0]
+    values = [int(n) for n in re.findall(r"-?\d{12,}", table)]
+    require(len(values) == 14, "The three-site certificate table has changed.")
+    centers = [values[0:10:2], values[1:10:2] + values[10:]]
+    test = read("three-atoms-check.py")
+    tested = [[int(x) for x in re.findall(r"-?\d{12,}", row)]
+              for row in re.findall(r"check\(\[([-\d,\s]+)\]", test)]
+    require(centers == tested, "The Python check uses different centers.")
+    core = (ROOT / "lean/AKCore.lean").read_text(encoding="utf-8")
+    require("def D : ℕ := 10^80" in core, "Unexpected formal coordinate scale.")
+    for stem, printed in zip(("AKWitness", "AYWitness"), centers):
+        lean = (ROOT / ("lean/" + stem + ".lean")).read_text(encoding="utf-8")
+        formal = [int(n) for n in re.findall(r"-?\d{70,}", lean)]
+        require("def R : ℕ := 10^55" in lean and len(formal) == len(printed),
+                f"Unexpected formal witness parameters in {stem}.")
+        # All distances multiplied by 10^80. The formal radius is 10^-55.
+        require(all(abs(v - q * 10**68) + 10**25 < 10**69
+                    for v, q in zip(formal, printed)),
+                f"The formal cube for {stem} lies outside the printed cube.")
+    print("Both Lean witness cubes are inside the corresponding printed cubes.")
+
+
+def main():
+    check_centers()
+    sources = sorted((ROOT / "lean").rglob("*.lean"))
+    files = sources + [ROOT / file for file in (
+        "Audit.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json", "verify.py"
+    )]
+    digest = hashlib.sha256()
+    for src in sorted(files):
+        require(src.is_file() and not src.is_symlink(), f"Missing or linked input: {src.name}")
+        digest.update(src.relative_to(ROOT).as_posix().encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(src.read_bytes()).digest())
+
+    build = read("clean-build.txt")
+    require(build.rstrip().endswith("Proof source SHA-256 " + digest.hexdigest()),
+            "The proof source digest differs from the archived build.")
+    require(f"All {len(sources)} source modules audited." in build,
+            "Module count differs from the archived audit.")
+    require("Fresh-environment kernel replay passed." in build, "Missing replay record.")
+    found = re.findall(r"Transitive axioms \[([^]]+)\]", build)
+    require(len(found) == 1 and set(found[0].split(", ")) ==
+            {"propext", "Classical.choice", "Quot.sound"}, "Unexpected transitive axioms.")
+    audit = (ROOT / "Audit.lean").read_text(encoding="utf-8")
+    principal = re.findall(r"^#check (\S+)$", audit, re.MULTILINE)
+    printed = re.findall(r"^Standard signature (\S+) ", build, re.MULTILINE)
+    require(principal and sorted(principal) == sorted(printed), "Signature audit differs.")
+    replay = read("lean4lean.txt")
+    require(f"All {len(sources)} modules replayed with Lean4Lean." in replay,
+            "Lean4Lean coverage differs.")
+    native = re.search(r"Checked (\d+) declarations \((\d+) theorem constants\)"
+                       r" in (\d+) modules", build)
+    independent = re.search(r"Lean4Lean replayed (\d+) project", replay)
+    require(native and independent and int(native[3]) == len(sources) and
+            int(native[1]) - int(independent[1]) == replay.count("Skipping compiler-generated"),
+            "Native and Lean4Lean coverage do not reconcile.")
+    names = read("theorems.txt").splitlines()
+    require(set(principal) <= set(names), "Missing a principal export.")
+    coverage = json.loads(read("coverage.json"))
+    require(len(names) == len(set(names)) == coverage["requested_roots"]
+            == coverage["exported_roots"], "Public theorem inventory differs.")
+    external = read("external.txt")
+    require(coverage["sha256"] in external and
+            "All three readers accepted the public-theorem export." in external,
+            "External reader record differs.")
+    require("declarations with no errors" in read("nanoda_bin.txt"), "Missing Nanoda check.")
+    for tool in ("con-ron", "con-leche"):
+        require(re.search(r"accepted \d+ declarations \(--verified\)", read(tool + ".txt")),
+                "Missing verified-mode result for " + tool)
+    print(f"Matched {len(sources)} modules, {len(principal)} principal statements"
+          f" and {len(names)} public theorem exports.")
+    print("Proof source SHA-256", digest.hexdigest())
+
+
+if __name__ == "__main__":
+    main()

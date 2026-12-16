@@ -1,0 +1,9 @@
+Exporting 3505 public theorems and dependencies.
+Found 3505 requested theorem records. SHA-256 b9345be7ae178f96c7c49d092d8aff83746e8beaab65451a147f9c955bc9f509
+Checking with nanoda_bin
+Checked 65275 declarations with no errors
+Checking with con-ron
+con-ron: environment: 66292 constants from 63112 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+Checking with con-leche
+con-leche: accepted 63082 declarations (--verified)
+All three readers accepted the public-theorem export.
