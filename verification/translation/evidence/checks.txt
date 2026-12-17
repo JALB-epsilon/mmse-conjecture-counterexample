@@ -1,0 +1,157 @@
+Library inputs 52548b0f0045e1c6805a77d135ecf7ad58bb9210de2cf2df0711e0fde53a5bd0
+Checking PublishedQuestion
+Checking PublishedVerdict
+'TranslationCheck.published_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceClaim
+Checking DecisionTest
+'TranslationCheck.any_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CenteredCheck
+'TranslationCheck.separate_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.centered_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.finite_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TranslationAudit
+def PublishedQuestion.M.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (Ω → ℝ) → ℝ → ENNReal :=
+fun {Ω} [MeasurableSpace Ω] P X N s =>
+  ∫⁻ (ω : Ω), ENNReal.ofReal ((X ω - P[X | MeasurableSpace.comap (fun u => √s * X u + N u) (borel ℝ)] ω) ^ 2) ∂P
+def PublishedQuestion.ConjectureOne : Prop :=
+∀ (Ω Ξ : Type) (x : MeasurableSpace Ω) (x_1 : MeasurableSpace Ξ) (P : MeasureTheory.Measure Ω)
+  (Q : MeasureTheory.Measure Ξ),
+  MeasureTheory.IsProbabilityMeasure P →
+    MeasureTheory.IsProbabilityMeasure Q →
+      ∀ (X N : Ω → ℝ) (Y W : Ξ → ℝ),
+        Measurable X →
+          Measurable N →
+            Measurable Y →
+              Measurable W →
+                MeasureTheory.Integrable X P →
+                  MeasureTheory.Integrable Y Q →
+                    ∫ (ω : Ω), X ω ∂P = 0 →
+                      ∫ (ξ : Ξ), Y ξ ∂Q = 0 →
+                        MeasureTheory.Measure.map N P = ProbabilityTheory.gaussianReal 0 1 →
+                          MeasureTheory.Measure.map W Q = ProbabilityTheory.gaussianReal 0 1 →
+                            ProbabilityTheory.IndepFun X N P →
+                              ProbabilityTheory.IndepFun Y W Q →
+                                ((∀ (s : ℝ), 0 ≤ s → PublishedQuestion.M P X N s = PublishedQuestion.M Q Y W s) ↔
+                                  MeasureTheory.Measure.map X P = MeasureTheory.Measure.map Y Q ∨
+                                    MeasureTheory.Measure.map X P = MeasureTheory.Measure.map (fun ξ => -Y ξ) Q)
+def SourceClaim.errors : MeasureTheory.Measure ℝ → ℝ → Set ENNReal :=
+fun μ s =>
+  {e |
+    ∃ g,
+      Measurable g ∧
+        e =
+          ∫⁻ (w : ℝ × ℝ), ENNReal.ofReal ((w.1 - g (√s * w.1 + w.2)) ^ 2) ∂μ.prod (ProbabilityTheory.gaussianReal 0 1)}
+def SourceClaim.optimum : MeasureTheory.Measure ℝ → ℝ → ENNReal :=
+fun μ s => sInf (SourceClaim.errors μ s)
+def SourceClaim.centered : MeasureTheory.Measure ℝ → Prop :=
+fun μ => MeasureTheory.Integrable (fun x => x) μ ∧ ∫ (x : ℝ), x ∂μ = 0
+def SourceClaim.Conjecture1 : Prop :=
+∀ (μ ν : MeasureTheory.Measure ℝ),
+  MeasureTheory.IsProbabilityMeasure μ →
+    MeasureTheory.IsProbabilityMeasure ν →
+      SourceClaim.centered μ →
+        SourceClaim.centered ν →
+          ((∀ (s : ℝ), 0 ≤ s → SourceClaim.optimum μ s = SourceClaim.optimum ν s) ↔
+            μ = ν ∨ μ = MeasureTheory.Measure.map (fun x => -x) ν)
+def SourceClaim.loss.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (Ω → ℝ) → ℝ → Ω → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P X N s ω => (X ω - P[X | MeasurableSpace.comap (fun u => √s * X u + N u) (borel ℝ)] ω) ^ 2
+TranslationCheck.published_conjecture_false : ¬PublishedQuestion.ConjectureOne
+TranslationCheck.any_realization.{u_1} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {X N : Ω → ℝ}
+  (hi : MeasureTheory.Integrable (fun x => x ^ 2) μ) (hX : Measurable X) (hN : Measurable N)
+  (hx : MeasureTheory.Measure.map X P = μ) (hn : MeasureTheory.Measure.map N P = ProbabilityTheory.gaussianReal 0 1)
+  (hind : ProbabilityTheory.IndepFun X N P) (s : ℝ) :
+  MeasureTheory.Integrable (SourceClaim.loss P X N s) P ∧
+    SourceClaim.optimum μ s = ENNReal.ofReal (∫ (ω : Ω), SourceClaim.loss P X N s ω ∂P) ∧
+      (SourceClaim.optimum μ s).toReal = ∫ (ω : Ω), SourceClaim.loss P X N s ω ∂P
+TranslationCheck.fixed_pair :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        SourceClaim.centered μ ∧
+          SourceClaim.centered ν ∧
+            MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+              MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∃ A B, A.Countable ∧ B.Countable ∧ μ Aᶜ = 0 ∧ ν Bᶜ = 0) ∧
+                      (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                        SourceClaim.optimum μ 0 = 1 ∧
+                          ∀ (s : ℝ),
+                            0 ≤ s →
+                              SourceClaim.optimum μ s = SourceClaim.optimum ν s ∧
+                                0 < SourceClaim.optimum μ s ∧
+                                  SourceClaim.optimum μ s < ⊤ ∧
+                                    SourceClaim.optimum μ s ∈ SourceClaim.errors μ s ∧
+                                      SourceClaim.optimum ν s ∈ SourceClaim.errors ν s
+TranslationCheck.separate_channels :
+  ∃ μ ν,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        SourceClaim.centered μ ∧
+          SourceClaim.centered ν ∧
+            MeasureTheory.Integrable (fun x => x ^ 2) μ ∧
+              MeasureTheory.Integrable (fun x => x ^ 2) ν ∧
+                ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                    (∀ (b η : ℝ), η = 1 ∨ η = -1 → ν ≠ MeasureTheory.Measure.map (fun x => b + η * x) μ) ∧
+                      ∀ (Ω Ξ : Type) (x : MeasurableSpace Ω) (x_1 : MeasurableSpace Ξ) (P : MeasureTheory.Measure Ω)
+                        (Q : MeasureTheory.Measure Ξ),
+                        MeasureTheory.IsProbabilityMeasure P →
+                          MeasureTheory.IsProbabilityMeasure Q →
+                            ∀ (X N : Ω → ℝ) (Y W : Ξ → ℝ),
+                              Measurable X →
+                                Measurable N →
+                                  Measurable Y →
+                                    Measurable W →
+                                      MeasureTheory.Measure.map X P = μ →
+                                        MeasureTheory.Measure.map Y Q = ν →
+                                          MeasureTheory.Measure.map N P = ProbabilityTheory.gaussianReal 0 1 →
+                                            MeasureTheory.Measure.map W Q = ProbabilityTheory.gaussianReal 0 1 →
+                                              ProbabilityTheory.IndepFun X N P →
+                                                ProbabilityTheory.IndepFun Y W Q →
+                                                  ∀ (s : ℝ),
+                                                    0 ≤ s →
+                                                      MeasureTheory.Integrable (SourceClaim.loss P X N s) P ∧
+                                                        MeasureTheory.Integrable (SourceClaim.loss Q Y W s) Q ∧
+                                                          ∫ (ω : Ω), SourceClaim.loss P X N s ω ∂P =
+                                                              ∫ (ξ : Ξ), SourceClaim.loss Q Y W s ξ ∂Q ∧
+                                                            0 < ∫ (ω : Ω), SourceClaim.loss P X N s ω ∂P ∧
+                                                              (s = 0 → ∫ (ω : Ω), SourceClaim.loss P X N s ω ∂P = 1)
+TranslationCheck.centered_symmetry {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  (cx : SourceClaim.centered μ) (cy : SourceClaim.centered ν) :
+  (∃ b η, (η = 1 ∨ η = -1) ∧ ν = MeasureTheory.Measure.map (fun x => b + η * x) μ) ↔
+    ν = μ ∨ ν = MeasureTheory.Measure.map (fun x => -x) μ
+TranslationCheck.finite_reference {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] (hμ : μ.support.Finite) (hν : IsCompact ν.support)
+  (cx : SourceClaim.centered μ) (cy : SourceClaim.centered ν) {S : Set ℝ} (hi : S.Infinite) (hp : S ⊆ Set.Ioi 0) :
+  (∀ s ∈ S, SourceClaim.optimum μ s = SourceClaim.optimum ν s) ↔ ν = μ ∨ ν = MeasureTheory.Measure.map (fun x => -x) μ
+TranslationCheck.verdict : ¬SourceClaim.Conjecture1
+'TranslationCheck.published_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.least_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.optimum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.any_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.separate_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.centered_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.finite_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslationCheck.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DependencyCheck
+Direct library declarations used by the conditional-expectation verdict [MMSE.countable_counterexample]
+Two formulations visited 34004 declarations from 0 MMSE modules and other dependencies. Axioms [propext,
+ Classical.choice,
+ Quot.sound]
+All audit roots visited 57000 declarations from 248 MMSE modules and other dependencies. Axioms [Quot.sound,
+ propext,
+ Classical.choice]
+replaying CenteredCheck
+replaying DecisionTest
+replaying SourceClaim
+replaying PublishedVerdict
+replaying PublishedQuestion
+replaying PublishedVerdict with --fresh
+All requested checks passed.

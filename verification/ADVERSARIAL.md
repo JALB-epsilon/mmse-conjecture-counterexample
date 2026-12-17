@@ -2,6 +2,8 @@
 
 [Guo, Wu, Shamai and Verdú](https://arxiv.org/pdf/1004.3332#page=19) state in Conjecture 1 that two centered real inputs have the same MMSE curve on the entire nonnegative real axis exactly when their laws agree up to reflection. [Equations (3)–(5)](https://arxiv.org/pdf/1004.3332#page=2) specify the channel and the squared-error criterion.
 
+The [direct formulation](translation/PublishedQuestion.lean) allows integrable inputs on different probability spaces. The [statement guide](translation/README.md) compares it with the source and gives the separate verification records for both definitions of MMSE.
+
 ## Logical implication
 
 [The proposed characterization](../lean/RQuestion.lean) imports only Mathlib. It restricts the assertion to square-integrable inputs on a common probability space with noise independent of the pair. Any universal characterization in the original question applies to this subclass. [The disproof](../lean/RConjecture.lean) invokes the forward implication for the witnesses in [RCommon.lean](../lean/RCommon.lean). Equal curves would force one of the two excluded conclusions in distribution.

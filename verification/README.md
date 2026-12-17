@@ -17,11 +17,17 @@ Lean4Lean skips 4 compiler-generated runtime helpers named `_unsafe_rec`. The fu
 
 ## Statement checks
 
+The [manuscript guide](RESULTS.md) links all 19 numbered results to their formal arguments and identifies differences in intermediate estimates and hypotheses.
+
 The [statement audit](ADVERSARIAL.md) connects Conjecture 1 to its Lean negation and compares the conditional expectation with optimization over all Borel estimators. After the build, run `python3 verification/statements.py --replay` to reproduce the [supplemental checks](statements.txt). Four files check the statements of the results. Two more verify the Gaussian equality case in Section 1.4 and the residue comparison in Section 5.3. The command compiles all six files in a temporary directory, checks their axiom reports and runs `leanchecker -v --fresh` on a root importing the library and all six files. Omit `--replay` for typechecking and the axiom reports alone.
 
 The supplemental source digest covers the six Lean files and `statements.py`. These files are separate from the library counts and public-theorem export above. `python3 verification/check.py` checks both source digests and the correspondence of the stored results with the sources.
 
 The audit and replay tools adapt the [earlier Gaussian project](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b). The [Gaussian paper](https://arxiv.org/abs/2612.20988) supplied the [idea of cancellation across scales](../README.md#connection-to-the-gaussian-counterexample) while preserving positive masses. The MMSE proof is independent. Mathlib is the only direct package dependency.
+
+## Translation of the conjecture
+
+The [statement guide](translation/README.md) compares the published question with a [conditional-expectation formulation](translation/PublishedQuestion.lean) and a [minimum over estimators](translation/SourceClaim.lean). Each formulation imports only Mathlib. Their disproofs use the same construction. After building the library, run `python3 verification/translation/verify_translation.py . --fresh` to check both and `python3 verification/translation/negative_controls.py .` to test four altered statements. These additional files have a [separate manifest](translation/SHA256SUMS).
 
 ## Clean check
 

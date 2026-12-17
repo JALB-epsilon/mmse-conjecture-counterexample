@@ -1,0 +1,5 @@
+noise variance changed — proof rejected at line 40 (Application type mismatch: The argument)
+observation changed — proof rejected at line 36 (Type mismatch)
+finite-alphabet hypothesis inserted — proof rejected at line 13 (unsolved goals)
+reflection alternative replaced by rescaling — proof rejected at line 48 (Application type mismatch: The argument)
+Four temporary questions compiled. The unchanged Lean proof failed on each.

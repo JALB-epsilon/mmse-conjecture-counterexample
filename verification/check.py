@@ -83,6 +83,51 @@ def check_statements():
     print(f"Matched {len(FILES)} supplemental sources, axiom reports and fresh kernel replay.")
 
 
+def check_translation(library_digest):
+    base = ROOT / "verification" / "translation"
+    modules = ("PublishedQuestion", "PublishedVerdict", "SourceClaim",
+               "DecisionTest", "CenteredCheck")
+    files = [m + ".lean" for m in (*modules, "TranslationAudit", "DependencyCheck")]
+    files += ["README.md", "verify_translation.py", "negative_controls.py",
+              "evidence/checks.txt", "evidence/lean4lean.txt", "evidence/controls.txt"]
+    lines = []
+    for name in sorted(files):
+        p = base / name
+        require(p.is_file() and not p.is_symlink(), f"Missing or linked file: {name}")
+        lines.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {name}\n")
+    require(read("translation/SHA256SUMS") == "".join(lines),
+            "Translation inputs or evidence differ from the manifest.")
+
+    checks = read("translation/evidence/checks.txt")
+    require(checks.startswith(f"Library inputs {library_digest}\n"),
+            "Translation check used a different library.")
+    block = checks.partition("Checking TranslationAudit\n")[2].partition("Checking DependencyCheck\n")[0]
+    targets = re.findall(r"^#print axioms (\S+)$", read("translation/TranslationAudit.lean"), re.M)
+    reports = re.findall(r"^'([^']+)' depends on axioms: \[([^]]*)\]$", block, re.M)
+    require(len(set(targets)) == 9 and [n for n, _ in reports] == targets,
+            "Missing translation axiom reports.")
+    for name, axioms in reports:
+        require(set(axioms.split(", ")) == {"propext", "Classical.choice", "Quot.sound"},
+                "Unexpected axioms for " + name)
+    require("Direct library declarations used by the conditional-expectation verdict "
+            "[MMSE.countable_counterexample]" in checks and
+            re.search(r"^Two formulations visited \d+ declarations from 0 MMSE modules", checks, re.M),
+            "Missing dependency check for the conjecture.")
+    require(sorted(re.findall(r"^replaying (\w+)$", checks, re.M)) == sorted(modules)
+            and "replaying PublishedVerdict with --fresh" in checks
+            and checks.endswith("All requested checks passed.\n"), "Missing translation replay.")
+    other = read("translation/evidence/lean4lean.txt")
+    require("Lean4Lean replayed 16 project declarations from an empty environment." in other
+            and "Checked 55688 declarations including dependencies" in other,
+            "Missing independent translation replay.")
+    controls = read("translation/evidence/controls.txt")
+    require(controls.count("proof rejected at line") == 4 and
+            "Four temporary questions compiled. The unchanged Lean proof failed on each." in controls,
+            "Incomplete negative controls.")
+    print("Matched both formulations, nine axiom reports, kernel and Lean4Lean replays"
+          " and four negative controls.")
+
+
 def main():
     check_centers()
     sources = sorted((ROOT / "lean").rglob("*.lean"))
@@ -121,6 +166,7 @@ def main():
     require(set(principal) <= set(names), "Missing a principal export.")
     check_paper(names)
     check_statements()
+    check_translation(digest.hexdigest())
     coverage = json.loads(read("coverage.json"))
     require(len(names) == len(set(names)) == coverage["requested_roots"]
             == coverage["exported_roots"], "Public theorem inventory differs.")

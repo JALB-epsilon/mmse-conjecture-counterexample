@@ -2,7 +2,7 @@
 
 **Jose Antonio Lara Benitez**
 
-[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](lean/RQuestion.lean) · [Disproof](lean/RConjecture.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md)
+[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md)
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -19,6 +19,8 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 **Origin of the construction.** My [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988) supplied the key idea for the MMSE counterexample. The [comparison below](#connection-to-the-gaussian-counterexample) and Section 1.4 of the [manuscript](paper/mmse-conjecture.pdf) explain how the two independent proofs achieve cancellation while preserving positive masses.
 
 ## Reading the proofs
+
+The [guide to the 19 numbered results](verification/RESULTS.md) links each theorem, corollary, proposition and lemma to its formal argument and records differences in the intermediate bounds and hypotheses. The [statement guide](verification/translation/README.md) compares the published conjecture with two Lean formulations. The [first](verification/translation/PublishedQuestion.lean) uses conditional expectation in separate Gaussian channels. The [second](verification/translation/SourceClaim.lean) minimizes the loss over all Borel estimators. Both formulations use the same counterexample. The [direct disproof](verification/translation/PublishedVerdict.lean) invokes only the countable witness theorem from the library.
 
 The [root module](lean/RConjecture.lean) and its dependencies comprise 465 project modules. Lean audited 6,395 project declarations, with only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The independent Lean4Lean run checked 6,391 declarations. It skips four compiler-generated runtime helpers. The export contains all 3,514 public theorem names and their dependencies.
 
@@ -97,6 +99,8 @@ python3 verification/statements.py --replay
 ```
 
 The first command reconciles source hashes with the archived audit and replay records. It also checks that the formal boxes for the three-site examples lie inside the rational boxes in the manuscript. The second checks the two rational certificates in the appendix using Python's standard library. The third command builds Lean, audits the project declarations and runs a fresh kernel replay. A populated Mathlib cache permits omitting `--cache`. The last command compiles six supplemental Lean files, checks their axiom reports and replays the library together with these files in a fresh kernel.
+
+To replay the two formulations of the original conjecture, run `python3 verification/translation/verify_translation.py . --fresh` after the library build. The [statement guide](verification/translation/README.md#reproduction) also gives the command for four negative controls.
 
 The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
 

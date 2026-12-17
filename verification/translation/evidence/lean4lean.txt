@@ -1,0 +1,8 @@
+TranslationAudit 0
+PublishedQuestion 2
+PublishedVerdict 1
+SourceClaim 5
+DecisionTest 5
+CenteredCheck 3
+Lean4Lean replayed 16 project declarations from an empty environment.
+Checked 55688 declarations including dependencies (counting inductive blocks once).
