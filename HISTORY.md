@@ -4,11 +4,12 @@ The dates below record repository changes and checks. The [manuscript](paper/mms
 
 ## Manuscript revisions
 
-The current revision is [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3). It organizes the LaTeX sources by section and uses the PDF compiled from the arXiv archive. The 19 numbered mathematical statements and the 483 Lean proof modules are unchanged from the second revision.
+The current revision is [manuscript-2026-12-16-r4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r4). It cites Yamana's Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
 
 | Tag | Contents |
 |---|---|
-| [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3) | Current manuscript, corrected attribution and combined verification records. |
+| [manuscript-2026-12-16-r4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r4) | Current manuscript, Yamana citation and verification summary. |
+| [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3) | First edition with numbered section files and a PDF compiled from the source ZIP. |
 | [manuscript-2026-12-16-r2](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r2) | Earlier single-file edition with corrected attribution and combined verification records. |
 | [manuscript-2026-12-16](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16) | Historical draft before the attribution corrections and combined checks. |
 
@@ -27,6 +28,7 @@ The current revision is [manuscript-2026-12-16-r3](https://github.com/JALB-epsil
 | 2026-12-16 17:29:54 | [932913e](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/932913e35f4ffc37455bc53dadd2107d3b2f42ec) | Corrected finite-law attribution, counterexample title and combined proof checks. |
 | 2026-12-16 17:32:29 | [c1078b1](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/c1078b17cad8138d8a771cf717e282e4ff91e0d6) | Recorded the verification methods and linked the manuscript to the proof revision. |
 | 2026-12-16 17:49:35 | [bf29898](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/bf298981087f330fa337bcdd2b807c6a2784aa7c) | Linked the manuscript to the repository and checked the ZIP, PDF and proof digest together. |
+| 2026-12-16 18:25:09 | [8270369](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/82703697bb18243b732aa09a86b650d2d2667988) | Organized the source by section and compiled the PDF from the archive. |
 
 ## Verification of the revised manuscript
 
@@ -47,13 +49,13 @@ The times record completion of the local runs. The [reproduction instructions](v
 
 The [combined source digest](verification/full/evidence/kernel.txt) covers the relative paths and contents of the 483 Lean proof modules. The [manifest](verification/full/SHA256SUMS) covers the additional sources, verification tools and evidence. Run `python3 verification/check.py` from the repository root to compare the sources, records and [arXiv archive](paper/mmse-conjecture-arxiv.zip).
 
-The manuscript credits Koide and Badalov for their earlier finite results. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.
+The manuscript credits Koide and Badalov for their earlier finite results and Yamana for the three reference families with competitors having moments of all orders. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.
 
 Section 15 links to the repository and gives the first sixteen hexadecimal digits of the digest of the 483 proof sources. The LaTeX digest covers all 21 files. In filename order, hash the UTF-8 basename, a zero byte and the binary SHA-256 of the file contents into one SHA-256 stream. The [release check](verification/release.py) compares the advertised tag with the local and remote commits.
 
 | Material | SHA-256 |
 |---|---|
 | [Lean proof sources](verification/full/evidence/kernel.txt) | `c24b7cdc89dab8742b8ca8fac209ad52cf79cbf2dcf0abb1db8de8bd52da2bdd` |
-| [LaTeX sources](paper/) | `12adb3e927b1f4e52b800acc3f8a8e10140be2671cae95feb759f5e969e51b63` |
-| [Repository PDF](paper/mmse-conjecture.pdf) | `bbcc16f67c20585c961261caa4e3e5d307da068264b034d6d91ec0b077a9649d` |
-| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `0e182523eba12abd5046a454c1bbc69dbeeb3a8d4c5e66957da6bec68847a0a5` |
+| [LaTeX sources](paper/) | `3b7a2270646c2938f1177c74167f40c297d8aa4eeb8d32f27981ad425fe9b389` |
+| [Repository PDF](paper/mmse-conjecture.pdf) | `8b558b27307b3c13b67be3e9441b348d299b032ed9b8330857fd0fe773a31395` |
+| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `500a484798496582ca20ffbcc0889d988043d584a3dff50d37496e4faa755cc3` |

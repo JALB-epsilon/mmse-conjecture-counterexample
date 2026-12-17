@@ -84,9 +84,20 @@ def check_paper(names, tex, tex_hash):
     targets = {url for url in re.findall(r"\\href\{([^}]+)\}", formal) if url.startswith(repo)}
     require(targets == {repo, repo + "/blob/main/verification/RESULTS.md",
                         repo + "/tree/main/verification/full",
+                        repo + "/blob/main/verification/translation/PublishedVerdict.lean",
                         repo + "/blob/main/verification/full/evidence/kernel.txt"},
             "Check the manuscript links to the MMSE repository.")
     history = (ROOT / "HISTORY.md").read_text(encoding="utf-8")
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    urls = set(re.findall(r"^    url: (https://doi.org/\S+)$", citation, re.M))
+    require("https://doi.org/10.5281/zenodo.24962788" in urls and len(urls) >= 5,
+            "Review the versioned references in CITATION.cff.")
+    for url in sorted(urls):
+        require(r"\href{" + url + "}" in tex and "](" + url + ")" in readme,
+                "Reference missing from the paper or README: " + url)
+    require(r"\cite[Theorem~1.1(b)]{yamana}" in tex and r"\bibitem{yamana}" in tex,
+            "Review the reference to Yamana's identification theorem.")
     require(proof_hash in history, "Unexpected combined source hash in HISTORY.md.")
     require(tex_hash in history, "The LaTeX source digest differs from HISTORY.md.")
     for item in (path.with_suffix(".pdf"), archive):

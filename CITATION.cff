@@ -3,7 +3,7 @@ message: >-
   Please cite this repository when using its Lean formalization or verification
   tools. The accompanying manuscript gives the mathematical arguments.
 type: software
-version: "manuscript-2026-12-16-r3"
+version: "manuscript-2026-12-16-r4"
 title: "A counterexample to the MMSE conjecture"
 authors:
   - family-names: Lara Benitez
@@ -74,3 +74,13 @@ references:
     status: preprint
     doi: 10.6084/m9.figshare.35204437.v1
     url: https://doi.org/10.6084/m9.figshare.35204437.v1
+  - type: generic
+    title: "Identifying distributions from the MMSE in Gaussian noise: bounded delay for three classical families and unbounded delay for compound Poisson laws"
+    authors:
+      - family-names: Yamana
+        given-names: Kazufumi
+    year: 2026
+    status: preprint
+    version: "2"
+    doi: 10.5281/zenodo.24962788
+    url: https://doi.org/10.5281/zenodo.24962788

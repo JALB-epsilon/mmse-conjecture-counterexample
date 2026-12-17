@@ -3,10 +3,13 @@
 The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample}{\texttt{mmse-conjecture-counterexample} repository}
 contains this manuscript, the Lean~4 proofs and a
 \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/RESULTS.md}{guide to the numbered results}.
-The Lean kernel and Lean4Lean replayed the proofs in 465 library modules
-and 18 supplements. The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/full/evidence/kernel.txt}{SHA-256 digest}
+The Lean kernel replayed 465 library modules and 18 supplements,
+including the \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/translation/PublishedVerdict.lean}{disproof of Conjecture~1}~\cite{guo}.
+The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/full/evidence/kernel.txt}{SHA-256 digest}
 of these sources begins with \texttt{c24b7cdc89dab874}.
-Nanoda, con-ron and con-leche checked the exported declarations.
+Lean4Lean checked all 6,654 safe project declarations.
+Nanoda, con-ron and con-leche checked a common export of these
+declarations and their dependencies.
 The only axioms are \id{propext}, \id{Classical.choice}
 and \id{Quot.sound}.
 The proofs import only project modules and Mathlib. The verification

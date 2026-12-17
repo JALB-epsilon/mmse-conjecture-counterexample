@@ -4,6 +4,12 @@
 
 The [direct formulation](translation/PublishedQuestion.lean) allows integrable inputs on different probability spaces. The [statement guide](translation/README.md) compares it with the source and gives the separate verification records for both definitions of MMSE.
 
+## Scope of the disproof
+
+The [formal disproof](translation/PublishedVerdict.lean) refutes the forward implication for one fixed pair. [Theorem 1 with the moment bounds](full/GroupTails.lean#L337) proves that the witnesses and their Gaussian smoothings have infinite absolute moments of every real order $p\ge 8000$. In particular they have unbounded support.
+
+[Koide](https://doi.org/10.6084/m9.figshare.34909623.v3) and [Badalov](https://doi.org/10.6084/m9.figshare.35184259.v1) proved identification for two finite laws. [Badalov's spacing theorem](https://doi.org/10.6084/m9.figshare.35204437.v1) treats equality throughout a high-signal tail. [Yamana, Theorem 1.1(b)](https://doi.org/10.5281/zenodo.24962788) assumes one of three reference laws and a competitor with moments of every order. The [proof guide](RESULTS.md) states the hypotheses verified here for each result.
+
 ## Logical implication
 
 [The proposed characterization](../lean/RQuestion.lean) imports only Mathlib. It restricts the assertion to square-integrable inputs on a common probability space with noise independent of the pair. Any universal characterization in the original question applies to this subclass. [The disproof](../lean/RConjecture.lean) invokes the forward implication for the witnesses in [RCommon.lean](../lean/RCommon.lean). Equal curves would force one of the two excluded conclusions in distribution.

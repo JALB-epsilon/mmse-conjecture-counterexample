@@ -1,6 +1,12 @@
 # Formal verification
 
-## Results
+## Disproof of Conjecture 1
+
+The [Lean statement](translation/PublishedQuestion.lean) defines MMSE by conditional expectation in a Gaussian channel. The [disproof](translation/PublishedVerdict.lean) uses two fixed centered laws of variance one whose curves agree for every real signal-to-noise ratio `s ≥ 0`. The laws differ even up to reflection. The [second formulation](translation/SourceClaim.lean) minimizes risk over all Borel estimators.
+
+Five proof checkers verified this formalization. The [Lean kernel](full/evidence/kernel.txt) replayed the combined proof. [Lean4Lean](full/evidence/readers.txt) checked the safe declarations in a fresh environment. Nanoda, con-ron and con-leche each read the same export of those declarations and their dependencies. The [statement audit](ADVERSARIAL.md) tracks the hypotheses, the order of the quantifiers and the scope of the earlier positive results.
+
+## Library results
 
 The project uses [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.29.0-rc3), commit `5d86aa4032284a5242470e95fbe25f1ff506763d`, and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/e8ea1afc32790ce1d4e1a4e45cc412ba9388716b) at `e8ea1afc32790ce1d4e1a4e45cc412ba9388716b`. All verification runs below succeeded on the sources in this package.
 
@@ -17,7 +23,7 @@ Lean4Lean skips 4 compiler-generated runtime helpers named `_unsafe_rec`. The fu
 
 ## Combined replay
 
-The [combined check](full/README.md) includes the six supplements, five translation modules and seven files on high moments, analytic estimates and minimum risk, for a total of 483 proof modules. It checks the dependencies of all safe declarations and exports them for three external readers. The table above describes the original library run. The [chronology](../HISTORY.md) gives the scope and date of each check.
+The [combined check](full/README.md) includes the six supplements, five translation modules and seven files on high moments, analytic estimates and minimum risk, for a total of 483 proof modules. The [combined run](full/evidence/readers.txt) covered all 6,654 safe project declarations, including 3,606 public theorem names. The export also contains their dependencies. Nanoda checked 66,472 declarations. Con-ron and con-leche each accepted 64,275 in verified mode. The table above describes the original library run. The [chronology](../HISTORY.md) gives the scope and date of each check.
 
 The pinned toolchain predates Lean kernel changes on [opaque declarations](https://github.com/leanprover/lean4/pull/14498), [nested auxiliary types](https://github.com/leanprover/lean4/pull/14616), [equality caching](https://github.com/leanprover/lean4/pull/14806) and [proposition checking](https://github.com/leanprover/lean4/pull/14807). The separate replays use the pinned Lean4Lean revision and the external readers distributed with Lean 4.36.0. The release number of the readers refers to the binaries used to check the export.
 

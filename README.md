@@ -4,7 +4,7 @@
 
 [Manuscript](paper/mmse-conjecture.pdf) · [LaTeX sources](paper/) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md) · [arXiv source](paper/mmse-conjecture-arxiv.zip)
 
-Manuscript revision [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3) includes the 31-page PDF, the arXiv source archive and the Lean proofs. The [history](HISTORY.md#manuscript-revisions) distinguishes the earlier drafts.
+Manuscript revision [manuscript-2026-12-16-r4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r4) includes the 31-page PDF, the arXiv source archive and the Lean proofs. The [history](HISTORY.md#manuscript-revisions) distinguishes the earlier drafts.
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -12,7 +12,9 @@ $$M_X(s)=\mathbb E[(X-\mathbb E[X\mid \sqrt{s}X+Z])^2]$$
 
 is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai and Verdú, Conjecture 1](https://arxiv.org/pdf/1004.3332#page=19) states that the whole curve determines a centered law up to reflection.
 
-**General inputs.** Two centered, unit-variance laws can agree for every $s\ge 0$ and remain distinct up to reflection. One construction uses countably many atoms. Gaussian smoothing of this fixed pair gives strictly positive densities with entire extensions in any total variation neighborhood of the standard Gaussian. [The same examples](verification/full/GroupTails.lean#L337) have infinite absolute moments of every real order $p\ge 8000$. Identification for inputs with all moments finite remains open in this work.
+**The conjecture is false.** Two centered, unit-variance laws can agree for every $s\ge 0$ and remain distinct up to reflection. One construction uses countably many atoms. Gaussian smoothing of this fixed pair gives strictly positive densities with entire extensions in any total variation neighborhood of the standard Gaussian. [The same examples](verification/full/GroupTails.lean#L337) have infinite absolute moments of every real order $p\ge 8000$. Identification for inputs with all moments finite remains open in this work.
+
+**Formal verification.** The [Lean 4 disproof](verification/translation/PublishedVerdict.lean) starts from the [Gaussian channel and conditional expectation](verification/translation/PublishedQuestion.lean). Five proof checkers verified the formalization. The [Lean kernel](verification/full/evidence/kernel.txt) replayed 483 modules. [Lean4Lean](verification/full/evidence/readers.txt) checked all 6,654 safe project declarations. Nanoda, con-ron and con-leche checked the same export, including 3,606 public theorem names and their dependencies. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. The [verification guide](verification/README.md) gives the scope of each check.
 
 **Finite inputs.** [Akihiro Koide](https://doi.org/10.6084/m9.figshare.34909623.v3) and [Elias Badalov](https://doi.org/10.6084/m9.figshare.35184259.v1) proved identification for two finite laws. Here any infinite subset of the positive signal-to-noise ratios determines a finite law up to translation and reflection among all compactly supported competitors. For two arbitrary bounded inputs, agreement to every order along one positive sequence tending to zero determines the entire curve. Whether equality of the curve identifies every compactly supported input remains open here.
 
@@ -25,6 +27,8 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 [Koide](https://doi.org/10.6084/m9.figshare.34909623.v3) proved identification from the right derivatives at zero, a uniform bound on the necessary order and the $4N-3$ almost-everywhere sample bound. Proposition 18 checks the pair from his Proposition 12.2 with rational certificates. The pair first differs at order eight. Theorem 17 addresses a different count, the number of positive signal levels. Every seven-tuple fails for some pair of three-site laws. An open set of eight-tuples fails, and almost every nine-tuple succeeds for all such laws.
 
 [Badalov](https://doi.org/10.6084/m9.figshare.35184259.v1) obtained finite identification from the low-signal expansion and from equality at all sufficiently large signal levels. He treated [uniform arithmetic progressions against bounded competitors](https://doi.org/10.6084/m9.figshare.35201416.v1) and [two-point laws and uniform progressions against square-integrable competitors](https://doi.org/10.6084/m9.figshare.35204437.v1). His spacing theorem also reduces a compact competitor to finite support under equality on a whole high-signal tail. Theorem 2 allows an arbitrary infinite set of positive signal levels.
+
+[Kazufumi Yamana, Theorem 1.1(b)](https://doi.org/10.5281/zenodo.24962788) proves that the full MMSE curve on $s>0$ identifies a Poisson, gamma or negative binomial law up to translation and reflection among laws with all moments finite. Both members of each pair in Theorem 1 have infinite absolute moment of order $8000$.
 
 ## Reading the proofs
 

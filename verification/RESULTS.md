@@ -2,6 +2,10 @@
 
 The numbers and pages below refer to the [31-page manuscript](../paper/mmse-conjecture.pdf). The [statement guide](translation/README.md) compares the original conjecture with the two definitions of MMSE. Section 15 links to this guide and the supplementary proofs. The [build record](clean-build.txt) prints the principal statements and the [supplemental record](statements.txt) covers six additional files.
 
+## The disproof and the positive results
+
+The [conjecture](translation/PublishedQuestion.lean) and its [negation](translation/PublishedVerdict.lean) use the conditional expectation in the Gaussian channel. The [five proof checks](README.md#combined-replay) cover the formal disproof. The [comparison with prior work](ADVERSARIAL.md#scope-of-the-disproof) distinguishes unrestricted inputs from finite supports and from [Yamana's hypothesis of finite moments of all orders](https://doi.org/10.5281/zenodo.24962788).
+
 ## Main conclusions
 
 | Result | Scope and formal evidence |
