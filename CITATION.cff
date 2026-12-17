@@ -3,7 +3,7 @@ message: >-
   Please cite this repository when using its Lean formalization or verification
   tools. The accompanying manuscript gives the mathematical arguments.
 type: software
-version: "manuscript-2026-12-16-r4"
+version: "manuscript-2026-12-16-r5"
 title: "A counterexample to the MMSE conjecture"
 authors:
   - family-names: Lara Benitez
@@ -84,3 +84,24 @@ references:
     version: "2"
     doi: 10.5281/zenodo.24962788
     url: https://doi.org/10.5281/zenodo.24962788
+  - type: article
+    title: Characterization of a probability law by absolute moments of its partial sums
+    authors:
+      - family-names: Braverman
+        given-names: M.
+      - family-names: Mallows
+        given-names: C.
+      - family-names: Shepp
+        given-names: L.
+    journal: Theory of Probability and Its Applications
+    volume: 40
+    issue: 2
+    start: 238
+    end: 249
+    year: 1996
+    doi: 10.1137/1140027
+    url: https://doi.org/10.1137/1140027
+    scope: >-
+      Page 245 of the English translation poses the Gaussian identification
+      question from the 1995 original. My earlier counterexample to that
+      characterization suggested the construction in Theorem 1.

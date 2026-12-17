@@ -4,11 +4,12 @@ The dates below record repository changes and checks. The [manuscript](paper/mms
 
 ## Manuscript revisions
 
-The current revision is [manuscript-2026-12-16-r4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r4). It cites Yamana's Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
+The current revision is [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). It traces the main idea to my answer to the Gaussian characterization question of Braverman, Mallows and Shepp. It also cites Yamana’s Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
 
-| Tag | Contents |
+| Revision | Contents |
 |---|---|
-| [manuscript-2026-12-16-r4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r4) | Current manuscript, Yamana citation and verification summary. |
+| [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5) | Current manuscript with the original question, Gaussian counterexample, Yamana citation and five proof checks. |
+| [Revision 4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/91c812994a99549d9750b6bf83fb5ca2161376eb) | Intermediate revision with the Yamana citation and the verification summary. |
 | [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3) | First edition with numbered section files and a PDF compiled from the source ZIP. |
 | [manuscript-2026-12-16-r2](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r2) | Earlier single-file edition with corrected attribution and combined verification records. |
 | [manuscript-2026-12-16](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16) | Historical draft before the attribution corrections and combined checks. |
@@ -29,6 +30,7 @@ The current revision is [manuscript-2026-12-16-r4](https://github.com/JALB-epsil
 | 2026-12-16 17:32:29 | [c1078b1](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/c1078b17cad8138d8a771cf717e282e4ff91e0d6) | Recorded the verification methods and linked the manuscript to the proof revision. |
 | 2026-12-16 17:49:35 | [bf29898](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/bf298981087f330fa337bcdd2b807c6a2784aa7c) | Linked the manuscript to the repository and checked the ZIP, PDF and proof digest together. |
 | 2026-12-16 18:25:09 | [8270369](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/82703697bb18243b732aa09a86b650d2d2667988) | Organized the source by section and compiled the PDF from the archive. |
+| 2026-12-16 18:57:59 | [91c8129](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/91c812994a99549d9750b6bf83fb5ca2161376eb) | Cited Yamana and documented the five checks of the formal disproof. |
 
 ## Verification of the revised manuscript
 
@@ -44,18 +46,20 @@ The times record completion of the local runs. The [reproduction instructions](v
 | 2026-12-16 17:15:42 | [Dependency inspection](verification/full/evidence/dependencies.txt) checked the separate risk calculation and the shared analytic proof. |
 | 2026-12-16 17:20:06 | [Fresh kernel replay](verification/full/evidence/kernel.txt) completed for 465 library modules and 18 supplements. |
 | 2026-12-16 17:26:12 | [Combined check](verification/full/evidence/readers.txt) covered all 6,654 safe declarations and 3,606 public theorem names. |
+| 2026-12-16 18:55:10 | A clean rebuild audited 6,395 declarations in the 465 library modules. |
+| 2026-12-16 19:01:46 | A fresh kernel replay passed on all 483 proof modules with the same source digest. |
 
 ## Source and archive identity
 
 The [combined source digest](verification/full/evidence/kernel.txt) covers the relative paths and contents of the 483 Lean proof modules. The [manifest](verification/full/SHA256SUMS) covers the additional sources, verification tools and evidence. Run `python3 verification/check.py` from the repository root to compare the sources, records and [arXiv archive](paper/mmse-conjecture-arxiv.zip).
 
-The manuscript credits Koide and Badalov for their earlier finite results and Yamana for the three reference families with competitors having moments of all orders. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.
+Section 1.4 cites the [question of Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) and [my earlier counterexample](https://arxiv.org/abs/2612.20988). The manuscript credits Koide and Badalov for their earlier finite results and Yamana for the three reference families with competitors having moments of all orders. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.
 
 Section 15 links to the repository and gives the first sixteen hexadecimal digits of the digest of the 483 proof sources. The LaTeX digest covers all 21 files. In filename order, hash the UTF-8 basename, a zero byte and the binary SHA-256 of the file contents into one SHA-256 stream. The [release check](verification/release.py) compares the advertised tag with the local and remote commits.
 
 | Material | SHA-256 |
 |---|---|
 | [Lean proof sources](verification/full/evidence/kernel.txt) | `c24b7cdc89dab8742b8ca8fac209ad52cf79cbf2dcf0abb1db8de8bd52da2bdd` |
-| [LaTeX sources](paper/) | `3b7a2270646c2938f1177c74167f40c297d8aa4eeb8d32f27981ad425fe9b389` |
-| [Repository PDF](paper/mmse-conjecture.pdf) | `8b558b27307b3c13b67be3e9441b348d299b032ed9b8330857fd0fe773a31395` |
-| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `500a484798496582ca20ffbcc0889d988043d584a3dff50d37496e4faa755cc3` |
+| [LaTeX sources](paper/) | `05b480d0f2c49996ffef236f320f022d3734cf03a7b8777186e21976dad0d174` |
+| [Repository PDF](paper/mmse-conjecture.pdf) | `9248810edc97ff2179c5e3b3a26e283fa75c8503a0f054f12949f0afa4b067e1` |
+| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `c93a648b0c3a2d92f87acd9fc81493eb85619247a507564aefbf68844c4bfddd` |

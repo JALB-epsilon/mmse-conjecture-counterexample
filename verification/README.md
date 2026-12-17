@@ -6,6 +6,8 @@ The [Lean statement](translation/PublishedQuestion.lean) defines MMSE by conditi
 
 Five proof checkers verified this formalization. The [Lean kernel](full/evidence/kernel.txt) replayed the combined proof. [Lean4Lean](full/evidence/readers.txt) checked the safe declarations in a fresh environment. Nanoda, con-ron and con-leche each read the same export of those declarations and their dependencies. The [statement audit](ADVERSARIAL.md) tracks the hypotheses, the order of the quantifiers and the scope of the earlier positive results.
 
+The construction draws on the idea of cancellation across scales in my [earlier answer](https://arxiv.org/abs/2612.20988) to the [Gaussian characterization question of Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027). The MMSE proofs import only this project's Lean modules and Mathlib. [Section 1.4](../paper/01_introduction.tex#L230-L296) explains the connection.
+
 ## Library results
 
 The project uses [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.29.0-rc3), commit `5d86aa4032284a5242470e95fbe25f1ff506763d`, and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/e8ea1afc32790ce1d4e1a4e45cc412ba9388716b) at `e8ea1afc32790ce1d4e1a4e45cc412ba9388716b`. All verification runs below succeeded on the sources in this package.

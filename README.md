@@ -4,7 +4,7 @@
 
 [Manuscript](paper/mmse-conjecture.pdf) · [LaTeX sources](paper/) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md) · [arXiv source](paper/mmse-conjecture-arxiv.zip)
 
-Manuscript revision [manuscript-2026-12-16-r4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r4) includes the 31-page PDF, the arXiv source archive and the Lean proofs. The [history](HISTORY.md#manuscript-revisions) distinguishes the earlier drafts.
+Manuscript revision [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5) includes the 31-page PDF, the arXiv source archive and the Lean proofs. The [history](HISTORY.md#manuscript-revisions) distinguishes the earlier drafts.
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -20,7 +20,7 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
-**Origin of the construction.** I have been studying for some time when scalar observations determine a probability law. The idea of cancelling errors across scales while preserving positive masses came from my [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988). [Section 1.4](paper/01_introduction.tex#L229-L294) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted that idea to MMSE.
+**Origin of the construction.** In 1995 [Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) asked whether the first absolute moments of all partial sums characterize the Gaussian law without assuming symmetry. My [counterexample to that characterization](https://arxiv.org/abs/2612.20988) suggested the key idea for Theorem 1. Both constructions cancel errors across scales while preserving positive atom masses. [Section 1.4](paper/01_introduction.tex#L230-L296) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted the idea to MMSE.
 
 ## Finite laws and earlier results
 
@@ -147,7 +147,7 @@ This compares local and GitHub main with the annotated tag in [CITATION.cff](CIT
 
 ## Citation
 
-[CITATION.cff](CITATION.cff) gives the software citation for the Lean formalization and verification tools. The [manuscript](paper/mmse-conjecture.pdf) cites the [earlier Gaussian paper](https://arxiv.org/abs/2612.20988) in Section 1.4 and reference [6].
+[CITATION.cff](CITATION.cff) gives the software citation for the Lean formalization and verification tools. The [manuscript](paper/mmse-conjecture.pdf) cites the [earlier Gaussian paper](https://arxiv.org/abs/2612.20988) and the [original question](https://doi.org/10.1137/1140027) in Section 1.4 and references [6] and [7].
 
 ## License
 
