@@ -6,7 +6,7 @@ The [Lean statement](translation/PublishedQuestion.lean) defines MMSE by conditi
 
 Five proof checkers verified this formalization. The [Lean kernel](full/evidence/kernel.txt) replayed the combined proof. [Lean4Lean](full/evidence/readers.txt) checked the safe declarations in a fresh environment. Nanoda, con-ron and con-leche each read the same export of those declarations and their dependencies. The [statement audit](ADVERSARIAL.md) tracks the hypotheses, the order of the quantifiers and the scope of the earlier positive results.
 
-The construction draws on the idea of cancellation across scales in my [earlier answer](https://arxiv.org/abs/2612.20988) to the [Gaussian characterization question of Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027). The MMSE proofs import only this project's Lean modules and Mathlib. [Section 1.4](../paper/01_introduction.tex#L230-L296) explains the connection.
+The construction draws on the idea of cancellation across scales in my [earlier answer](https://arxiv.org/abs/2612.20988) to the [Gaussian characterization question of Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027). The MMSE proofs import only this project's Lean modules and Mathlib. [Section 1.4](../paper/01_introduction.tex#L230-L291) explains the connection.
 
 ## Library results
 
@@ -37,7 +37,7 @@ The [statement audit](ADVERSARIAL.md) connects Conjecture 1 to its Lean negation
 
 The supplemental source digest covers the six Lean files and `statements.py`. These files are separate from the library counts and public-theorem export above. `python3 verification/check.py` checks both source digests and the correspondence of the stored results with the sources.
 
-The audit and replay tools adapt the [earlier Gaussian project](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b). The [Gaussian paper](https://arxiv.org/abs/2612.20988) supplied the [idea of cancellation across scales](../README.md#connection-to-the-gaussian-counterexample) while preserving positive masses. The MMSE proof is independent. Mathlib is the only direct package dependency.
+The audit and replay tools adapt the [earlier Gaussian project](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b). The [Gaussian paper](https://arxiv.org/abs/2612.20988) supplied the [idea of cancellation across scales](../README.md#connection-to-the-gaussian-counterexample) while preserving positive masses. Mathlib is the only direct package dependency.
 
 ## Translation of the conjecture
 

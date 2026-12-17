@@ -31,6 +31,7 @@ The current revision is [manuscript-2026-12-16-r5](https://github.com/JALB-epsil
 | 2026-12-16 17:49:35 | [bf29898](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/bf298981087f330fa337bcdd2b807c6a2784aa7c) | Linked the manuscript to the repository and checked the ZIP, PDF and proof digest together. |
 | 2026-12-16 18:25:09 | [8270369](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/82703697bb18243b732aa09a86b650d2d2667988) | Organized the source by section and compiled the PDF from the archive. |
 | 2026-12-16 18:57:59 | [91c8129](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/91c812994a99549d9750b6bf83fb5ca2161376eb) | Cited Yamana and documented the five checks of the formal disproof. |
+| 2026-12-16 19:07:20 | [96b1c8a](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/96b1c8ab1cda410870401335d5c9d2b8c9bac5be) | Linked the Gaussian construction to the question on page 245 of Braverman, Mallows and Shepp. |
 
 ## Verification of the revised manuscript
 
@@ -48,6 +49,7 @@ The times record completion of the local runs. The [reproduction instructions](v
 | 2026-12-16 17:26:12 | [Combined check](verification/full/evidence/readers.txt) covered all 6,654 safe declarations and 3,606 public theorem names. |
 | 2026-12-16 18:55:10 | A clean rebuild audited 6,395 declarations in the 465 library modules. |
 | 2026-12-16 19:01:46 | A fresh kernel replay passed on all 483 proof modules with the same source digest. |
+| 2026-12-16 19:08:05 | Lean4Lean and the three export readers reproduced the [combined verification record](verification/full/evidence/readers.txt) byte for byte. |
 
 ## Source and archive identity
 
@@ -60,6 +62,6 @@ Section 15 links to the repository and gives the first sixteen hexadecimal digit
 | Material | SHA-256 |
 |---|---|
 | [Lean proof sources](verification/full/evidence/kernel.txt) | `c24b7cdc89dab8742b8ca8fac209ad52cf79cbf2dcf0abb1db8de8bd52da2bdd` |
-| [LaTeX sources](paper/) | `05b480d0f2c49996ffef236f320f022d3734cf03a7b8777186e21976dad0d174` |
-| [Repository PDF](paper/mmse-conjecture.pdf) | `9248810edc97ff2179c5e3b3a26e283fa75c8503a0f054f12949f0afa4b067e1` |
-| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `c93a648b0c3a2d92f87acd9fc81493eb85619247a507564aefbf68844c4bfddd` |
+| [LaTeX sources](paper/) | `9caf9ccfa4a03a852fca6c0eb49b9212f1941689ed6dfca17c72f68c53924d4e` |
+| [Repository PDF](paper/mmse-conjecture.pdf) | `ddd5dfb49601ae0b6f346463a7a65989b77079b84feced90c58120d37c41320f` |
+| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `1ba0e532e84506411569f4fc04bda1f4c8e99cd237903b1c8cc6a01ffa1cfdf9` |

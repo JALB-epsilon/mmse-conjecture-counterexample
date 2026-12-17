@@ -229,19 +229,18 @@ isolates the first term surviving cancellation.
 
 \subsection{From absolute moments to MMSE}\label{origin}
 For some time I have studied when scalar observations determine
-a probability law. In 1995 Braverman, Mallows and Shepp
-\cite[p.~245]{bms} asked whether the first absolute moments of all
-partial sums characterize the Gaussian law without assuming symmetry.
-The idea for Theorem~\ref{main} came from my counterexample
-\cite{bmsgauss}. I constructed a purely atomic law
-whose independent copies satisfy
-$\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}$ for every $n\ge1$.
-Distant peaks of the characteristic function offset a change near
-zero. Geometric spacing makes the normalized model sum periodic
-in the log of the rescaled sample size. Conjugate complex rates cancel its nonconstant Fourier modes.
-A law on the $5$-adic units coordinates phases across scales.
-Bounds on each correction relative to the mass of its residue class
-preserve positivity.
+a probability law. In 1995 Braverman, Mallows and Shepp \cite[p.~245]{bms}
+asked whether $\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}$ for all $n\ge1$
+forces i.i.d.\ inputs to be Gaussian without assuming symmetry.
+My counterexample~\cite{bmsgauss} suggested how to cancel errors
+across scales while keeping all atom masses positive.
+
+At distant peaks in \cite{bmsgauss}, the characteristic function takes conjugate
+values $\e^{-\lambda\pm\ii\theta}$ at opposite frequencies. Averaging
+their $n$th powers gives $\e^{-n\lambda}\cos(n\theta)$. The cosine
+supplies the sign. Scaling $(\lambda,\theta)$ by $a>0$ adds $\log a$
+to the argument $\log n$ of this profile. A law on the $5$-adic
+units coordinates these choices.
 
 The Gaussian itself is identifiable from a single MMSE value once
 the mean and variance are fixed. For a centered input of
@@ -254,23 +253,19 @@ variance one and any fixed $s>0$, the linear estimator gives
 by \cite[Proposition~15]{guo} and \cite[Theorem~12]{wv}. In particular both laws
 in Theorem~\ref{main} must be non-Gaussian.
 
-The argument here is independent of \cite{bmsgauss}. The corrections
-now act on the whole line $x=\log s$. Write $b_X(x)=\e^x M_X(\e^x)$.
-Dilation gives $b_{aX}(x)=b_X(x+2\log a)$ for $a>0$. Thus we can
-translate an error profile to any position on this line. For a pair
-of groups $A,C$ the proposed correction is a translate of
-$b_A-b_C$. Interchanging $A$ and $C$ reverses its sign while
-adding positive mass to both measures. We choose finitely many
-such corrections whose sum approximates $-(b_X-b_Y)$.
+We therefore vary both laws. Put $x=\log s$ and $b_X(x)=\e^x M_X(\e^x)$.
+Add a group of atoms of law $A$ to one input and a group of law $C$
+to the other, each with mass $w>0$. Computed separately, their contributions differ by
+$w(b_A-b_C)$. Swapping the groups reverses the sign. Dilation
+moves the correction since $b_{aX}(x)=b_X(x+2\log a)$ for $a>0$.
+Thus positive masses realize signed sums of translates approximating
+$-(b_X-b_Y)$.
 
-Two estimates make this procedure possible. First, we must bound
-the error made by computing the risks of the groups separately.
-The MMSE depends nonlinearly on the input law. At high $s$, Gaussian
-localization separates the groups. At low $s$, equal moments within
-each pair control the error independently of the distances between
-groups. Second, the mass needed to cancel a given frequency depends
-on the size of the Fourier transform of the correcting profile
-there. We need a lower bound at every frequency.
+Two estimates are essential. First, the MMSE of a mixture depends
+nonlinearly on its components. To control the error in adding the
+separate risks, we use Gaussian localization at high $s$ and matching
+moments at low $s$. Second, to control the mass needed for each
+frequency, we need a Fourier lower bound for the correcting profile.
 
 To see the scale of this bound, consider a perturbation of size
 $\e^{-N}$ on a fixed set of sites. With minimum atom mass $\e^{-A}$,

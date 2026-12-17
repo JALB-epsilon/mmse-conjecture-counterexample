@@ -20,7 +20,7 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
-**Origin of the construction.** In 1995 [Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) asked whether the first absolute moments of all partial sums characterize the Gaussian law without assuming symmetry. My [counterexample to that characterization](https://arxiv.org/abs/2612.20988) suggested the key idea for Theorem 1. Both constructions cancel errors across scales while preserving positive atom masses. [Section 1.4](paper/01_introduction.tex#L230-L296) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted the idea to MMSE.
+**Origin of the construction.** In 1995 [Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) asked whether the first absolute moments of all partial sums characterize the Gaussian law without assuming symmetry. My [counterexample to that characterization](https://arxiv.org/abs/2612.20988) suggested the key idea for Theorem 1. Both constructions cancel errors across scales while preserving positive atom masses. [Section 1.4](paper/01_introduction.tex#L230-L291) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted the idea to MMSE.
 
 ## Finite laws and earlier results
 
@@ -80,7 +80,9 @@ Almost every positive $q$-tuple identifies all laws on at most three sites exact
 
 ## Connection to the Gaussian counterexample
 
-In my [earlier paper](https://arxiv.org/abs/2612.20988), a purely atomic input reproduces the first absolute moment of every Gaussian partial sum. The shared idea is to satisfy infinitely many exact identities by cancelling errors across scales while keeping every atom mass positive.
+In my [earlier paper](https://arxiv.org/abs/2612.20988), a purely atomic input reproduces the first absolute moment of every Gaussian partial sum. The construction needed corrections of both signs while keeping every atom mass positive. At opposite frequencies, the characteristic function takes conjugate values $e^{-\lambda\pm i\theta}$. Averaging their $n$th powers gives $e^{-n\lambda}\cos(n\theta)$. The cosine supplies the sign. Scaling both parameters translates this profile in $\log n$.
+
+I used the same strategy for the MMSE difference. A group of law $A$ in one input and a group of law $C$ in the other, each of mass $w>0$, contribute $w(F_A-F_C)$ when their risks are computed separately. Exchanging the groups reverses the sign. Scaling the atoms translates the correction in $\log s$. The proof bounds the error from interactions between groups at every signal level.
 
 For MMSE, the Gaussian itself is identifiable at **one positive SNR**. For a centered input of variance one and $s>0$, [Guo et al., Proposition 15](https://arxiv.org/pdf/1004.3332#page=13) gives
 
@@ -101,7 +103,7 @@ $$F_{aX}(x)=F_X(x+2\log a),\qquad a>0.$$
 
 The MMSE of a mixture depends nonlinearly on its components. The proof bounds the [interaction between groups](lean/UDRisk.lean) and uses a [rare central atom](lean/UMAsymptotic.lean) to obtain the Fourier lower bounds needed for [local inversion](lean/UTInverse.lean). The [successive corrections](lean/UGIteration.lean) drive the discrepancy to zero while preserving a difference in the largest atom masses.
 
-The two mathematical proofs are independent. The MMSE formalization imports only this project's modules and Mathlib. [NOTICE](NOTICE) records the verification tools adapted from the [Gaussian repository](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b).
+The MMSE formalization imports only this project's modules and Mathlib. [NOTICE](NOTICE) records the verification tools adapted from the [Gaussian repository](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b).
 
 ## Reproduction
 

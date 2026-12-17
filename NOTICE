@@ -16,8 +16,9 @@ conjecture on one probability space.
 
 The author's earlier Gaussian counterexample supplied the key idea
 for the MMSE construction. Both proofs use Fourier cancellation on a
-logarithmic scale while preserving positive masses. The mathematical
-proofs are independent. See the earlier paper at
+logarithmic scale while preserving positive masses. The MMSE proof
+uses exchanges of atom groups to realize both signs. See the earlier
+paper at
 https://arxiv.org/abs/2612.20988.
 
 Koide and Badalov proved identification for finite laws. The manuscript

@@ -37,7 +37,8 @@ references:
     url: https://arxiv.org/abs/2612.20988
     scope: >-
       This paper supplied the idea of cancelling errors across scales while
-      preserving positive atom masses. The MMSE proof is independent.
+      preserving positive atom masses. The MMSE construction realizes both
+      signs by exchanging groups of atoms between two laws.
   - type: generic
     title: "MMSE Identification of Finite Distributions and Structured Gaussian Mixtures: Finite Observations and Statistical Limits"
     authors:
