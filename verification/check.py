@@ -47,9 +47,28 @@ def check_centers():
 
 def check_paper(names):
     path = ROOT / "paper" / "mmse-conjecture.tex"
-    with zipfile.ZipFile(path.with_name("mmse-conjecture-arxiv.zip")) as z:
+    from full.verify_all import digest as combined_digest
+
+    archive = path.with_name("mmse-conjecture-arxiv.zip")
+    with zipfile.ZipFile(archive) as z:
         require(z.namelist() == [path.name] and z.read(path.name) == path.read_bytes(),
                 "The arXiv ZIP does not match the manuscript.")
+    tex = path.read_text(encoding="utf-8")
+    proof_hash = combined_digest()
+    formal = tex.partition(r"\section{Formal verification}")[2].partition(r"\appendix")[0]
+    require(r"\texttt{" + proof_hash[:16] + "}" in formal, "Stale Lean digest in Section 15.")
+    repo = "https://github.com/JALB-epsilon/mmse-conjecture-counterexample"
+    targets = {url for url in re.findall(r"\\href\{([^}]+)\}", formal) if url.startswith(repo)}
+    require(targets == {repo, repo + "/blob/main/verification/RESULTS.md",
+                        repo + "/tree/main/verification/full",
+                        repo + "/blob/main/verification/full/evidence/kernel.txt"},
+            "Check the manuscript links to the MMSE repository.")
+    history = (ROOT / "HISTORY.md").read_text(encoding="utf-8")
+    require(proof_hash in history, "Unexpected combined source hash in HISTORY.md.")
+    for item in (path, path.with_suffix(".pdf"), archive):
+        checksum = hashlib.sha256(item.read_bytes()).hexdigest()
+        require(checksum in history, "Update HISTORY.md for " + item.name)
+    print("Combined Lean source SHA-256", proof_hash)
     ids = {s.replace(r"\_", "_") for s in re.findall(r"\\id\{([^}]+)\}", path.read_text())}
     special = {"propext", "Classical.choice", "Quot.sound", "MMSE",
                "Referee.GaussianChannelConjecture"}
@@ -275,7 +294,7 @@ def main():
                 "Missing verified-mode result for " + tool)
     print(f"Matched {len(sources)} modules, {len(principal)} principal statements"
           f" and {len(names)} public theorem exports.")
-    print("Proof source SHA-256", digest.hexdigest())
+    print("Library proof source SHA-256", digest.hexdigest())
 
 
 if __name__ == "__main__":

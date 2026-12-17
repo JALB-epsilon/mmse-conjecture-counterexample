@@ -15,6 +15,7 @@ The dates below record repository changes and checks. The [manuscript](paper/mms
 | 2026-12-16 16:21:36 | [09162ca](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/09162cac02a44208b8f04270b7ddaebcb390245b) | Conditional expectation and estimator formulations of the published conjecture. |
 | 2026-12-16 16:33:00 | [f514bf8](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/f514bf88b54f296ad29dfa9c8240444fa863f9eb) | Attribution of the Gaussian idea, acknowledgments and AI disclosure. |
 | 2026-12-16 17:29:54 | [932913e](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/932913e35f4ffc37455bc53dadd2107d3b2f42ec) | Corrected finite-law attribution, counterexample title and combined proof checks. |
+| 2026-12-16 17:32:29 | [c1078b1](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/c1078b17cad8138d8a771cf717e282e4ff91e0d6) | Recorded the verification methods and linked the manuscript to the proof revision. |
 
 ## Verification of the revised manuscript
 
@@ -37,4 +38,11 @@ The [combined source digest](verification/full/evidence/kernel.txt) covers the r
 
 The manuscript credits Koide and Badalov for their earlier finite results. The earlier manuscript snapshot tagged `manuscript-2026-12-16` predates these corrections. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.
 
-Section 15 links to [the proof commit](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/932913e35f4ffc37455bc53dadd2107d3b2f42ec). The archive at this revision contains those permanent links. Its SHA-256 digest is `19a994f83b868b41719b75c3da649146e6d273090555b912f7c2fdb680c01d47`.
+Section 15 links to the repository and gives the first sixteen hexadecimal digits of the digest of the 483 proof sources. The table records the files in this revision.
+
+| Material | SHA-256 |
+|---|---|
+| [Lean proof sources](verification/full/evidence/kernel.txt) | `c24b7cdc89dab8742b8ca8fac209ad52cf79cbf2dcf0abb1db8de8bd52da2bdd` |
+| [LaTeX manuscript](paper/mmse-conjecture.tex) | `dd25b93768eea689ce9a604f83eff7239abc14dc10f0db86d4beb75d04d8b3fd` |
+| [Repository PDF](paper/mmse-conjecture.pdf) | `d47f363f2f8d7dc57d3052b174b649d07675f7e20032947ba2e13df870fca49e` |
+| [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) | `76cd966d8599000bf4884462635e7565fdf36c1591caf55dcd17dc9c55fb4aef` |
