@@ -271,11 +271,12 @@ proves Theorem~\ref{propagation} without assuming convergence of the
 MMSE Taylor series at zero.
 
 \subsection{From absolute moments to MMSE}\label{origin}
-The key idea for Theorem~\ref{main} came from my earlier
-counterexample to Gaussian identification by absolute moments of
-partial sums \cite{bmsgauss}. In both problems the aim is to satisfy
-infinitely many exact identities by cancelling errors across scales
-while keeping every atom mass positive.
+For some time I have studied when scalar observations determine
+a probability law. The key idea for Theorem~\ref{main} came from my
+earlier Gaussian counterexample for absolute moments of partial
+sums~\cite{bmsgauss}. In both problems, cancellation across scales
+enforces infinitely many exact identities while keeping every atom
+mass positive.
 
 In \cite{bmsgauss} independent copies of a purely atomic input give
 $\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}$ for every $n\ge1$.
@@ -2360,16 +2361,17 @@ assertions, and the last row of $F_9$ gives equal spacings.
 \end{proof}
 
 \section*{Acknowledgments}
-I am grateful to Lawrence Berkeley National Laboratory for its
-research environment.
+I thank Lawrence Berkeley National Laboratory, the Department of Statistics at UC Berkeley,
+and the International Computer Science Institute (ICSI) for providing a stimulating research environment.
 
 \section*{Statement on AI use}
-I used OpenAI's Astra and Anthropic's Claude Fable extensively in
-developing and checking the mathematical arguments. OpenAI Codex
-assisted with the research, the Lean formalization, the verification
-scripts and the writing and revision of the manuscript. Claude
-Fable~5.2 rebuilt the Lean development from source and independently
-restated the negation of the conjecture. I take
+Extensive use of large language models made it possible for me to turn
+the idea in Section~\ref{origin} into a proof of Theorem~\ref{main}.
+I used OpenAI's Astra, OpenAI Codex and Anthropic's Claude Fable to develop
+and check the mathematics. I relied heavily on Codex to formalize
+proofs in Lean, write verification scripts, and draft and revise the
+manuscript. Claude Fable~5.2 rebuilt the Lean development from source and
+independently restated the negation of the conjecture. I take full
 responsibility for the results and their presentation.
 
 \begin{thebibliography}{99}

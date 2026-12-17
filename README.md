@@ -16,7 +16,7 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
-**Origin of the construction.** My [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988) supplied the key idea for the MMSE counterexample. The [comparison below](#connection-to-the-gaussian-counterexample) and Section 1.4 of the [manuscript](paper/mmse-conjecture.pdf) explain how the two independent proofs achieve cancellation while preserving positive masses.
+**Origin of the construction.** I have been studying for some time when scalar observations determine a probability law. The idea of cancelling errors across scales while preserving positive masses came from my [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988). [Section 1.4](paper/mmse-conjecture.tex#L273-L316) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted that idea to MMSE.
 
 ## Reading the proofs
 
@@ -118,4 +118,4 @@ The Lean and Python files are licensed under the [Apache License, Version 2.0](L
 
 ## AI assistance
 
-The manuscript describes extensive use of OpenAI’s Astra and Anthropic’s Claude Fable in developing and checking the mathematics. OpenAI Codex assisted with the research, Lean formalization, verification scripts and writing.
+I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the Lean development from source and independently restated the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments and statement on AI use](paper/mmse-conjecture.tex#L2363-L2375) on page 29.
