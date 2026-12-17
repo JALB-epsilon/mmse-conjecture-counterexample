@@ -1,0 +1,10 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 64305 fold records — 64297 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=0.964s (parse 0.964s)
+con-ron: install 0/64305 basis t=0.964s
+con-ron: install 40000/64305 thm _private.Mathlib.Topology.Instances.EReal.Lemmas.0.EReal.continuousAt_add_top_top._simp_1_1 t=4.461s
+con-ron: install done: 64305/64305 declarations installed, 63247 checks pending t=7.178s (install 6.214s)
+con-ron: check 40000/63247 theorem Nat.ceil_add_natCast t=13.931s
+con-ron: check done: 63247/63247 t=29.867s (check 22.689s)
+con-ron: done: parse 0.964s, install 6.214s, check 22.689s, 3 workers t=29.867s
+con-ron: accepted 64275 declarations (--verified)
+con-ron: environment: 67491 constants from 64305 fold records (8 built-in prelude records, 8 stream copies of them dropped)

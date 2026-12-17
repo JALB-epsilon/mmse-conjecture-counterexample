@@ -1,0 +1,37 @@
+# Manuscript and verification history
+
+The dates below record repository changes and checks. The [manuscript](paper/mmse-conjecture.pdf) and [proof guide](verification/RESULTS.md) give the current statements. Times use Pacific standard time (UTC−08:00).
+
+## Selected commits
+
+| Date and time | Commit | Change |
+|---|---|---|
+| 2026-12-16 12:35:02 | [993ee0d](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/993ee0d1176752b9d92fd98bc075cbf71b99a8c6) | Manuscript on the counterexample and finite identification. |
+| 2026-12-16 12:43:15 | [87dbca0](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/87dbca0b803f02dfad65ed7f80cb9f58ecee44da) | First complete Lean source tree and audit tools. |
+| 2026-12-16 13:13:23 | [97268d5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/97268d5900e99e905cfa49017b5c92fbe525c8d6) | Statement on a common probability space and verification records. |
+| 2026-12-16 13:42:57 | [48e074f](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/48e074f2e8ec58ab4f74ca22397015f961dcd56c) | Origin of the construction in the Gaussian paper and software citation. |
+| 2026-12-16 14:09:11 | [f494aad](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/f494aadddfaf06a20f0960d1b08954687c3d5867) | Theorem 1 with a fixed pair for every smoothing variance. |
+| 2026-12-16 15:06:02 | [d9254cf](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/d9254cfa46f125db84dd5cf50aa75348cf896c77) | Gaussian extremality and the pointwise residue comparison. |
+| 2026-12-16 16:21:36 | [09162ca](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/09162cac02a44208b8f04270b7ddaebcb390245b) | Conditional expectation and estimator formulations of the published conjecture. |
+| 2026-12-16 16:33:00 | [f514bf8](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/f514bf88b54f296ad29dfa9c8240444fa863f9eb) | Attribution of the Gaussian idea, acknowledgments and AI disclosure. |
+
+## Verification of the revised manuscript
+
+The times record completion of the local runs. The [reproduction instructions](verification/full/README.md#reproduction) specify the software versions and checks.
+
+| Date and time | Check |
+|---|---|
+| 2026-12-16 16:21:34 | [Six statement supplements](verification/statements.txt) replayed with the library. |
+| 2026-12-16 16:23:35 | [Clean library build and fresh kernel replay](verification/clean-build.txt) completed for 465 modules. |
+| 2026-12-16 16:27:17 | [Library export](verification/external.txt) checked by three readers. |
+| 2026-12-16 16:37:27 | [Conditional expectation and minimum risk](verification/translation/README.md) checked in two formulations. |
+| 2026-12-16 16:39:22 | [Four altered claims](verification/translation/evidence/controls.txt) rejected. |
+| 2026-12-16 17:15:42 | [Dependency inspection](verification/full/evidence/dependencies.txt) checked the separate risk calculation and the shared analytic proof. |
+| 2026-12-16 17:20:06 | [Fresh kernel replay](verification/full/evidence/kernel.txt) completed for 465 library modules and 18 supplements. |
+| 2026-12-16 17:26:12 | [Combined check](verification/full/evidence/readers.txt) covered all 6,654 safe declarations and 3,606 public theorem names. |
+
+## Source and archive identity
+
+The [combined source digest](verification/full/evidence/kernel.txt) covers the relative paths and contents of the 483 Lean proof modules. The [manifest](verification/full/SHA256SUMS) covers the additional sources, verification tools and evidence. Run `python3 verification/check.py` from the repository root to compare the sources, records and [arXiv archive](paper/mmse-conjecture-arxiv.zip).
+
+The manuscript credits Koide and Badalov for their earlier finite results. The earlier manuscript snapshot tagged `manuscript-2026-12-16` predates these corrections. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.

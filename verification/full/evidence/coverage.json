@@ -1,0 +1,20 @@
+{
+  "declared_public_theorems": 3606,
+  "exported_project_declarations": 6654,
+  "inventory": 6654,
+  "missing_by_kind": {},
+  "modules": 483,
+  "sha256": "cda896384c3c8176472bbabafe9a720e6331da825a1e0374d5478ed167432707",
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "types": {
+    "ctor": 90,
+    "def": 1183,
+    "inductive": 72,
+    "rec": 72,
+    "thm": 5237
+  }
+}

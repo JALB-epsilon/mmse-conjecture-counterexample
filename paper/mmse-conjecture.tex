@@ -3,7 +3,7 @@
 \fi
 \RequirePackage{fix-cm}
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,textwidth=6.3in,textheight=9in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.4in,textheight=9in,centering]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{22,65,97}
@@ -11,7 +11,7 @@
 \ifdefined\XeTeXversion\PassOptionsToPackage{xetex}{hyperref}\fi
 \usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,
  pdfauthor={Jose Antonio Lara Benitez},
- pdftitle={The MMSE conjecture: false in general, true for finite laws}]{hyperref}
+ pdftitle={A counterexample to the MMSE conjecture}]{hyperref}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -49,7 +49,7 @@
 \newcommand{\wt}{\widehat}
 
 \begin{document}
-\title[The MMSE conjecture]{The MMSE conjecture:\\false in general, true for finite laws}
+\title{A counterexample to the MMSE conjecture}
 \author{Jose Antonio Lara Benitez}
 \thanks{Lawrence Berkeley National Laboratory (LBL), Department of Statistics at the
 University of California, Berkeley, and International Computer Science Institute (ICSI).
@@ -70,17 +70,19 @@ University of California, Berkeley, and International Computer Science Institute
 \date{}
 \begin{abstract}
 We disprove the MMSE conjecture of Guo, Wu, Shamai and Verd\'u.
-Two centered real laws of variance one, distinct even up to
-reflection, can have equal minimum mean-square error at every
-signal-to-noise ratio in Gaussian noise. We construct two discrete laws by
-successive corrections to the Mellin transform of their error difference.
-Gaussian smoothing gives strictly positive entire densities
-arbitrarily close to the standard Gaussian in total variation.
-For a finite reference law, any infinite set of positive ratios
-identifies the law up to translation and reflection among all
-compactly supported inputs. The proof continues a contour identity
-to negative values of the signal parameter. Both conclusions extend
-to entropy along Gaussian heat flow.
+Two centered real laws of variance one, distinct even up to reflection,
+can have the same minimum mean-square error at every signal-to-noise
+ratio in Gaussian noise. We construct two discrete laws by successive
+corrections to the Mellin transform of their error difference. After
+Gaussian smoothing, both laws have strictly positive densities that
+extend to entire functions and can lie arbitrarily close to the standard
+Gaussian in total variation. Koide and Badalov proved identification for
+two finite laws.
+We show that any infinite set of positive signal-to-noise ratios identifies
+a finite law up to translation and reflection among all compactly
+supported inputs. Both results extend to entropy along Gaussian heat
+flow. For laws on at most three sites, nine is the sharp number of
+samples for simultaneous identification at almost every choice of levels.
 \end{abstract}
 \maketitle
 
@@ -114,8 +116,15 @@ of $N(0,1)$ in total variation distance $\sup_E |P(E)-Q(E)|$.
 
 At any fixed $s>0$, only the standard Gaussian attains
 $M_X(s)=1/(1+s)$ among centered laws of variance one
-\cite[Proposition~15]{guo}. Every total variation neighborhood of
+\cite[Theorem~12]{wv}. Every total variation neighborhood of
 the Gaussian contains two incongruent laws with identical MMSE curves.
+
+Koide \cite[Theorem~4.5]{koide} proved that the right derivatives at
+zero determine a finite law among finite laws, up to congruence.
+Badalov \cite[Theorem~1]{badalov} obtained this conclusion from the
+expansion at zero and from equality at all sufficiently large $s$.
+We allow a compactly supported competitor and an arbitrary infinite
+set of signal levels.
 
 \begin{theorem}[Finite reference]\label{finite}
 Let $X$ have finite support and $Y$ compact support in $\R$.
@@ -146,9 +155,30 @@ The same conclusion holds under exact agreement on a bounded infinite
 subset of $(0,\infty)$.
 \end{theorem}
 
-Theorem~\ref{propagation} leaves the identification of two arbitrary
-infinite compactly supported laws open. For finite Gaussian mixtures it
-leads to the following extension.
+For agreement at all sufficiently large $s$, the compact-competitor
+case of Theorem~\ref{finite} also follows from Badalov's results.
+If $X$ has at least two sites, the support of $Y$ has spacing at least
+the minimum gap of $X$ \cite[Theorem~2]{badalovtail}. A compact set
+with positive spacing is finite, so \cite[Theorem~1]{badalov} applies.
+Badalov also treated uniform arithmetic progressions against bounded
+competitors \cite[Theorem~6]{badalovfinite} and both two-point laws
+and uniform progressions against arbitrary square-integrable
+competitors \cite[Theorem~1]{badalovtail}.
+
+For two compactly supported inputs, Koide \cite[Theorem~3.3]{koide}
+proves identification if both centered laws are symmetric or if the
+moment generating function of one law has only imaginary zeros.
+The examples in Theorem~\ref{main} can be chosen with infinite
+absolute moments of every real order $p\ge8000$ (Section~\ref{iteration}).
+Identification remains open here for two arbitrary bounded inputs
+and for inputs with all moments finite.
+
+Koide \cite[Theorems~5.1, 6.1 and~6.2]{koide} also obtains identification
+from the right derivatives at zero when each Gaussian mixture has a
+common component variance, when each has a unique component of
+maximal variance, or when each has collinear variance--mean pairs.
+In the next theorem only the reference needs a common variance
+for the identification conclusion.
 
 \begin{theorem}[Finite Gaussian mixtures]\label{mixture}
 Let $X$ and $Y$ be finite mixtures of Gaussian laws with positive
@@ -190,8 +220,8 @@ Apply Theorem~\ref{finite} or Theorem~\ref{mixture}.
 \end{proof}
 
 Two papers of 2026 settle other conjectures about this flow. Gu and
-Sellke \cite{gs} give a law on $\R$ for which the fifth derivative
-of $h_X$ is negative at some time. Zou, Fan, Gao
+Sellke \cite{gs}, who use the opposite sign for entropy, give a law on
+$\R$ for which the fifth derivative of $h_X$ is negative at some time. Zou, Fan, Gao
 and Wang \cite{hex} give a density on $\R^2$ whose Fisher information
 along the flow is not log-convex. Both concern the shape of one
 curve. Corollary~\ref{entropy} concerns whether the curve determines
@@ -213,9 +243,10 @@ then $j\le K(N)$ for a finite integer $K(N)$ independent of the
 locations and probabilities.
 \end{theorem}
 
-In particular, the coefficients through order $K(N)$ at zero suffice
-for identification. The proof gives existence of this bound. A
-dimension argument gives an explicit sample count.
+Thus the coefficients through order $K(N)$ at zero suffice for
+identification. Koide \cite[Theorem~7.2]{koide} proved this uniform
+bound by the Hilbert basis theorem. A dimension argument gives an
+explicit sample count.
 
 \begin{theorem}\label{design}
 For Lebesgue almost every tuple of $4N-3$ positive ratios, the MMSE
@@ -225,10 +256,14 @@ $2N+2M-3$. For a fixed finite reference law and all competitors with
 at most $M$ atoms, $2M-1$ samples suffice almost everywhere.
 \end{theorem}
 
+Koide \cite[Theorem~8.3]{koide} obtained the count $4N-3$ following
+Sontag \cite[Theorem~2]{sontag}. We also treat unequal support bounds
+and a fixed reference.
 For three sites the almost-everywhere count is sharp. Every
 seven-tuple of positive ratios fails for some pair of three-site
 laws. Even at eight levels the failing tuples contain a nonempty
-open set. We also show that $K(3)\ge8$. Appendix~\ref{three-atoms}
+open set. The bound $K(3)\ge8$ is due to Koide
+\cite[Proposition~12.2]{koide}. Appendix~\ref{three-atoms}
 gives the examples and their rational certificates.
 
 \subsection{Two uses of the Gaussian likelihood}
@@ -236,18 +271,23 @@ The MMSE is the integral of the conditional variance against the
 observation law. The conditional moments are quotients of
 Gaussian-weighted integrals. The denominator depends on the input
 and plays a central role in both proofs.
-Ledoux \cite[Corollary~8]{ledoux} obtains identification within
+Ledoux \cite{ledoux} expresses the derivatives of the MMSE through
+conditional cumulants and obtains identification within
 the class of centered, moment-determinate laws with nonnegative
-cumulants. Mansanarez, Poly and Swan \cite{mps} express derivatives of entropy
-in terms of cumulants and give identification results for symmetric
-moment-determinate laws under additional cumulant conditions. Zhang \cite{zhang}
+cumulants \cite[Corollary~8]{ledoux}. Mansanarez, Poly and Swan \cite{mps}
+refine these formulas and give identification results for symmetric
+moment-determinate laws under additional cumulant conditions, covering
+the Rademacher and uniform laws. Zhang \cite{zhang}
 studies analyticity of a single MMSE at zero under a square-exponential
 moment assumption using complex zeros of the moment generating
 function. The comparison problem requires controlling cancellation
 between the two laws.
 
-For finite laws we continue a contour integral of the difference
-to negative values of $s$. There the extremes of the support
+For finite laws, Koide \cite{koide} recovers contour amplitudes from
+Borel singularities of the expansion at zero. Badalov \cite{badalov}
+uses a Borel--Leroy transform and continues residues at the zeros to
+negative heat parameters. We continue a contour integral of the
+difference itself to negative values of $s$. There the extremes of the support
 dominate the Gaussian weights. A pole test first identifies the two
 extreme masses after a possible reflection. At each subsequent
 exponential scale a first or a mixed second variation detects the
@@ -294,7 +334,7 @@ variance one and any fixed $s>0$, the linear estimator gives
  \qquad
  M_X(s)=\frac{1}{1+s}\ \Longleftrightarrow\ X\sim N(0,1)
 \]
-by Guo et al.\ \cite[Proposition~15]{guo}. In particular both laws
+by \cite[Proposition~15]{guo} and \cite[Theorem~12]{wv}. In particular both laws
 in Theorem~\ref{main} must be non-Gaussian.
 
 The proof here is independent of \cite{bmsgauss}. Set
@@ -315,7 +355,8 @@ To keep the added mass small, we need quantitative lower bounds
 on the Fourier transforms of the available profiles at every
 frequency.
 
-The lower bound dictates the size of the rare atom. With minimum
+Each profile comes from a fixed set of sites and one added atom of
+small mass. The lower bound dictates that mass. With minimum
 atom mass $\e^{-A}$, a sector estimate gives a logarithmic strip of
 half-width $\pi/(A+O(\log A))$. For the fixed sites of
 Section~\ref{packets} we also bound the risk variation caused by
@@ -652,6 +693,18 @@ Subtracting the common subprobability $tN(0,t)$ gives the claimed
 total variation bound.
 \end{proof}
 
+\emph{High moments of the examples.}
+We may take $n\ge1$ at every stage. If the sum in \eqref{batch} is
+empty, take $A_1=C_1=\delta_0$, $v_1=0$ and $w_1=\e^{-2000L}$.
+This preserves \eqref{sizes} and \eqref{batch}. Before normalization
+the first new group on each side has mass at least $\e^{-2000L_j}$,
+and all its sites have distance at least $2\e^{L_j/4}$ from zero.
+Its contribution to the absolute moment of order $p\ge8000$ is at least
+$2^p\e^{(p/4-2000)L_j}$. The groups are disjoint over the stages, so
+the moment diverges. Normalization and any affine change with nonzero
+slope preserve divergence. Conditioning on $G$ gives the same conclusion
+for each smoothed law with $0<t<1$.
+
 \section{The effect of a rare central atom}\label{packets}
 We now prove Lemma~\ref{synthesis}. Use the sites $j-1$,
 $0\le j\le m$. Call the $m$ nonzero sites \emph{ordinary}. Let
@@ -682,8 +735,8 @@ of $|\im\zeta|\le K$, and there is a constant $C$ such that
                \exp\{-\pi |u|/(N+C\log N)\},\quad |\eta|\le K .
 \end{equation}
 In particular $\|T_N\|_{\G}\le\poly(N)$.
-For every admissible pair with $L$ sufficiently large, $f=b_P-b_Q$
-satisfies
+For all sufficiently large $L$, uniformly over the admissible pairs,
+$f=b_P-b_Q$ satisfies
 \begin{equation}\label{prepEst}
  |\wt f(u+\ii\eta)|\le\exp\{100L-\pi |u|/(6L)\},\qquad |\eta|\le H,
 \end{equation}
@@ -767,8 +820,8 @@ $|T|\le c_0 S$ for a sufficiently small fixed $c_0$, one has
 \end{equation}
 Here and below the constants in these bounds may depend on the
 fixed set of ordinary sites. To prove this use the original coordinate
-$y$, so $\Phi$ is evaluated at $sy$. The two unperturbed denominators
-satisfy \eqref{guard} with a fixed $A$ and, after factoring out the
+$y$, so $\Phi$ is evaluated at $sy$. The denominators of $P_0$ and of
+its restriction to $\{-1,1\}$ satisfy \eqref{guard} with a fixed $A$ and, after factoring out the
 Gaussian in $y$, have modulus at least $c a\e^{-S/2+S|y|}$.
 In particular, we can work in the truncated sector of fixed
 aperture even though the mass of the new atom tends to zero. Indeed
@@ -937,16 +990,17 @@ and gives the remainder in \eqref{firstpole}.
 
 \subsection{The residue integral}\label{residuecomparison}
 Write $f_N$ for the integrand in \eqref{firstpole} and
-$J_N=\int_\R f_N(z)\,\dd z$. At $z=N$ we have
-$\re p(N)=4N+O(1)$ and $\im p(N)=-2\pi$, so
+$J_N=\int_\R f_N(z)\,\dd z$. Uniformly for $N\le z\le N+1$,
+$\re p(z)=4N+O(1)$ and $\im p(z)=-2\pi$, so
 \[
- \frac{\log|f_N(N)|}{N}
- =\frac{\omega}{N}\arg p(N)-\frac{N}{2}\re\frac1{p(N)}+o(1)
+ \frac{\log|f_N(z)|}{N}
+ =\frac{\omega}{N}\arg p(z)-\frac{z^2}{2N}\re\frac1{p(z)}+o(1)
  \longrightarrow -\frac12-\frac18=-\frac58 .
 \]
-Equations \eqref{firstpole} and \eqref{limit} will give
-$N^{-1}\log|J_N|\to-1$. Thus $|f_N(N)|/|J_N|=\e^{(3/8+o(1))N}$.
-To evaluate the integral we deform the path.
+Thus $\int_N^{N+1}|f_N(z)|\,\dd z=\e^{(-5/8+o(1))N}$, whereas
+\eqref{firstpole} and \eqref{limit} will give
+$|J_N|=\e^{(-1+o(1))N}$. To capture this cancellation we deform the path.
+
 Since $f_N$ is even, we work on the positive half-line and
 continue $\log\cosh z$ by
 \[
@@ -1087,10 +1141,11 @@ For \eqref{tinyg} use admissibility and $W(j)/W(u)\le W(D)$.
 For the other bounds use \eqref{prepEst} and $W(j)\le\e^{900L}$.
 
 \begin{lemma}[Local approximation]\label{cauchy}
-Let $g$ satisfy \eqref{tinyg}--\eqref{edgeg} and be holomorphic near
-$R_j$, $|j|\le61000L^2$. Define $g_0(u)=g(u)$ for $|u-j|\le D$
-on the real line and $0$ elsewhere. For all sufficiently large $L$
-there is an exponential sum
+The following holds for all sufficiently large $L$, uniformly in $j$
+and $g$. Let $|j|\le61000L^2$, and let $g$ be holomorphic near $R_j$ and
+satisfy \eqref{tinyg}--\eqref{edgeg}. Define $g_0(u)=g(u)$ for
+$|u-j|\le D$ on the real line and $0$ elsewhere. There is an
+exponential sum
 \[
         E(u)=\sum_{i=1}^r c_i\e^{-\ii v_i u},\quad
         r\le\e^{L/1000},\quad |v_i|\le L/10,\quad
@@ -1122,7 +1177,8 @@ The kernel error is at most $\e^{-10000L}$. Replace the integral
 by a positive quadrature on $[0,Y]$ exact for powers through
 $k=\lceil10^9 L^3\rceil$. There is such a rule with at most $k+1$
 nodes, since the normalized vector of moments is in the compact
-convex hull of $(v,\ldots,v^k)$ and Carath\'eodory's theorem applies.
+convex hull of the curve $v\mapsto(v,\ldots,v^k)$, $0\le v\le Y$,
+and Carath\'eodory's theorem applies.
 For $|u|\le4\cdot10^6 L^2$ we have $|z-u|\le10^7 L^2$ on both
 edges. The Taylor tail of the exponential on the quadrature interval
 is bounded by $\sum_{n>k}(10^6 L^3)^n/n!$. Since $n!\ge(n/\e)^n$,
@@ -1168,7 +1224,7 @@ the error.
 Normalize $P_N,Q_N$ by dividing by $1+q_N$ and multiply the real
 coefficients by this same factor. These normalized measures have
 minimum weight at least $\e^{-1000L}$ since $N\le500L$, and all
-the required geometric and moment properties. The absolute values of
+the required geometric and moment properties with $d=m+1$. The absolute values of
 the coefficients sum to at most $O(L^2)\e^{-.95L}$. There are at
 most $\e^{L/100}$ terms. Discard coefficients smaller in absolute
 value than $\e^{-2000L}$. By \eqref{allt} this costs at most
@@ -1203,7 +1259,7 @@ moments. Therefore
  M_A(s)=\frac{1}{\sqrt{2\pi s}}\int_{\R}\e^{-z^2/(2s)}
                     \loss(P_A(s,z))\dd z .
 \end{equation}
-On the real axis $0\le\loss(P_A(s,z))\le R_A^2\e^{R_A|z|}$.
+For real $s\ge0$ and $z$ we have $0\le\loss(P_A(s,z))\le R_A^2\e^{R_A|z|}$.
 This proves the limit at zero after $z=\sqrt{s}y$. For any fixed
 $r>0$, the part with $|z|>r$ in \eqref{representation} is
 exponentially small in $1/s$. For a second law $B$ let
@@ -1237,7 +1293,9 @@ $A_0=0$ and define holomorphic functions on $U$ by
  A_{j+1}(z)=\frac{A_j'(z)-F_j(z)-[A_j'(0)-F_j(0)]}{z}
 \end{equation}
 with the singularity at zero removed. Each $A_j$ is odd near zero.
-We show that the constants in brackets all vanish. Put
+We show that the constants in brackets all vanish. The recurrence then
+solves $E_sF=\partial_z(E_s\sum_{j\ge1}s^jA_j)$ order by order, with
+$E_s$ as below. Put
 \[
  T_j(s,z)=\sum_{k\ge0}s^k F_{j+k}(z),\qquad
  G_j(s,z)=T_j(s,z)-A_j'(z),\qquad E_s(z)=\e^{-z^2/(2s)}.
@@ -1492,7 +1550,9 @@ If all the $d_j$ vanish then condition~4 holds and the inputs are
 congruent. This proves the low-SNR asymptotic in Theorem~\ref{rates}.
 
 For each input use $N$ sites and $N$ weights, padding with zero weights
-as necessary. The coefficients $d_j$ are polynomial functions in the
+as necessary. The sites need not be centered, since
+\eqref{representation}, the tail bound after it and \eqref{jets} hold for
+every translate. The coefficients $d_j$ are polynomial functions in the
 resulting $4N$ coordinates on the two mass-one hyperplanes. Indeed
 the mixed Taylor coefficients of $P_A$ at the origin are polynomial.
 The constant term of $P_{A,0}$ is one, so the coefficients of its
@@ -1524,7 +1584,7 @@ Suppose there exist fixed $\delta>0$, $C\ge1$ such that for every
 integer $m\ge1$ a function $f$ admits a finite approximation
 \begin{equation}\label{approx}
  f(s)=\sum_{H\in S_m}\e^{-Hs} A_H(s)+R_m(s),\qquad
- S_m\subset[0,\infty),
+ S_m\subset[0,\infty)\text{ finite},
 \end{equation}
 with admissible coefficients and, for all $s\ge1$,
 \[
@@ -1660,6 +1720,9 @@ stratum locally in a smooth graph over $p$. Second countability and
 local Lipschitz continuity bound the Hausdorff dimension of its
 projection by $D$. There are countably many order vectors. In
 particular $\mathcal B$ has Lebesgue measure zero for $q>D$.
+Sontag's theorem assumes a jointly analytic family. Here we use
+analyticity in the sample variable and smooth dependence on the
+parameters, including at coincident sites.
 
 For a law with at most $N$ atoms fix the first site at zero by
 translation and use $N-1$ free sites and $N-1$ probabilities.
@@ -1732,12 +1795,11 @@ polynomial and linear exponential factors. This proves
 \eqref{analyticcontrol}.
 
 \begin{proof}[Proof of Theorem~\ref{propagation}]
-Use the even difference $F$ of the two likelihood costs as in
-\eqref{flat}. Choose a common disc of radius $d$ at zero and
+Use the even difference $F$ defined before \eqref{flat}. Choose a common disc of radius $d$ at zero and
 common bounds $B,C$ for $F$. For small positive $s$, the tails
 of the Gaussian integral outside $[-r,r]$ are exponentially small
 in $1/s$ for each fixed $r>0$. Hence \eqref{flatcurve} gives
-\eqref{flat}. The recurrence \eqref{primitive} has zero obstructions
+\eqref{flat}. The constants removed in \eqref{primitive} vanish
 by the proof of Lemma~\ref{period}. For any fixed $R>0$ the
 derivative and coefficient bounds in that proof hold on $[-R,R]$,
 with constants allowed to depend on $R$.
@@ -1783,7 +1845,8 @@ $2\epsilon<g$ and $g+2\epsilon<d$, and write $b$ for their midpoint.
 
 For $|y-\sqrt{s}b|\le1$, the Gaussian likelihood of the observation
 $y$ at each input in the two $\epsilon$-neighborhoods is at least
-$\phi_1(\sqrt{s}(g/2+\epsilon)+1)$. Every estimate is at distance
+$\phi_1(\sqrt{s}(g/2+\epsilon)+1)$, with $\phi_1$ the standard normal
+density. Every estimate is at distance
 at least $g/2-\epsilon$ from all inputs in one neighborhood.
 Both neighborhoods have positive mass. Integration over this interval
 therefore gives
@@ -1800,7 +1863,7 @@ The finite result proves Theorem~\ref{finite} in full.
 
 For a finite Gaussian mixture $U$ write $\rho_U$ for the weight
 in components of positive variance. The MMSE dimension formula
-of Wu and Verd\'u \cite{dim} gives
+of Wu and Verd\'u \cite[Theorem~15]{dim} gives
 \begin{equation}\label{dimlimit}
                      \lim_{s\to\infty}sM_U(s)=\rho_U.
 \end{equation}
@@ -1842,35 +1905,37 @@ preserves congruence.
 
 \section{Formal verification}\label{formal}
 
-We formalized the main results in Lean~4 with Mathlib. The proofs
-and verification records are in
-\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/d9254cfa46f125db84dd5cf50aa75348cf896c77}{\texttt{mmse-conjecture-counterexample}, commit \texttt{d9254cf}}.
-The audit and replay tools adapt those of the
+The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/main}{\texttt{mmse-conjecture-counterexample} repository}
+contains the Lean~4 proofs, verification records and a
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/RESULTS.md}{guide to the numbered results}.
+The kernel replay covers 465 library modules and 18 supplements,
+using only \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+The proofs import only project modules and Mathlib. The verification
+tools adapt those of the
 \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Gaussian counterexample repository}~\cite{bmsgauss}.
-The MMSE proofs import only this project's modules and Mathlib.
-The proofs use the axioms \id{propext}, \id{Classical.choice} and
-\id{Quot.sound} and no others. The public statements about the MMSE use
-conditional expectation given the noisy observation. The
-library states the countable and analytic examples on the product
-of each input law with the standard Gaussian law. It verifies
-independence, integrability of the squared losses, mean zero and
-unit variance. Theorem \id{posterior\_integral} proves the Gaussian
-integral formula on arbitrary probability spaces.
 
-A separate statement, \id{Referee.GaussianChannelConjecture},
-imports only Mathlib. It asks for the characterization on a single
-probability space with square-integrable inputs and one standard
-normal variable independent of the pair. The counterexample attains
-the same minimum over measurable estimators for both inputs, with
-$0<M_X(s)=M_Y(s)\le (1+s)^{-1}$ for $s\ge0$ and $M_X(0)=1$.
+The public statements use conditional expectation given the noisy
+observation. Theorem \id{posterior\_integral} proves the Gaussian
+integral formula on arbitrary probability spaces. The proposition
+\id{Referee.GaussianChannelConjecture}, stated using Mathlib alone,
+asks for identification on one space with square-integrable inputs and
+standard Gaussian noise independent of the pair. For the counterexample
+both inputs attain the same minimum risk over all Borel estimators,
+with $0<M_X(s)=M_Y(s)\le (1+s)^{-1}$ for $s\ge0$ and $M_X(0)=1$.
+A separate proof minimizes the risk by completing the square at each
+observation.
 
 In \texttt{verification/}, \texttt{TheoremOne.lean} proves
-Theorem~\ref{main} on one space with $X,Y$ fixed before $t$ is
-quantified, and verifies the rescaling in Theorem~\ref{three-sharp}.
-\texttt{GaussianExtremality.lean} checks the Gaussian equality case
-in Section~\ref{origin}. \texttt{ResidueCheck.lean} verifies both
-exponential rates in Section~\ref{residuecomparison}.
-The table uses the namespace \id{MMSE}. The README lists the modules.
+Theorem~\ref{main} with $X,Y$ fixed before $t$, and verifies the
+rescaling in Theorem~\ref{three-sharp}. \texttt{GaussianExtremality.lean}
+checks the equality case in Section~\ref{origin}. The
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/main/verification/full}{additional proofs}
+include the high moments in Section~\ref{iteration} for the same pair,
+the bounds in Lemmas~11 and~12, the two integral rates and the
+constant $4\pi^3(1-\ii)$ in Section~\ref{residuecomparison}, and
+the local evenness argument in Lemma~14.
+The table uses the namespace \id{MMSE}.
+
 \smallskip
 \begin{center}
 \small
@@ -1882,13 +1947,13 @@ Negation on a common space & \id{Audit.disproof}\\
 Common noise and minimum risk & \id{Audit.common\_noise\_counterexample}\\
 Negation for standardized laws & \id{conjecture\_one\_false}\\
 Theorem~\ref{main}, countable carriers & \id{countable\_counterexample}\\
-Theorem~\ref{main}, smoothing and distance & \id{analytic\_counterexample}\\
+Theorem~\ref{main}, smoothing at one $t$ & \id{analytic\_counterexample}\\
 Theorem~\ref{finite} & \id{finite\_compact\_iff}\\
 Theorem~\ref{propagation} & \id{bounded\_transfer}\\
 Theorem~\ref{mixture} & \id{gaussian\_mixture\_recovery}\\
 Identity~\eqref{immse} & \id{entropy\_area}\\
 Corollary~\ref{entropy}, countable laws & \id{countable\_counterexample\_entropy}\\
-Corollary~\ref{entropy}, analytic densities & \id{analytic\_counterexample\_entropy}\\
+Corollary~\ref{entropy}, smoothing at one $t$ & \id{analytic\_counterexample\_entropy}\\
 Corollary~\ref{entropy}, finite reference & \id{finite\_compact\_entropy}\\
 Corollary~\ref{entropy}, mixtures & \id{gaussian\_mixture\_recovery}\\
 Theorem~\ref{rates} & \id{finite\_two\_limits}, \id{bounded\_power}\\
@@ -1935,7 +2000,8 @@ Let $U$ be any neighborhood of zero in $\R$.
 \item A nonempty open subset of $\{0<t_1<\cdots<t_8\}$ consists
 entirely of ambiguous tuples.
 \end{enumerate}
-In both assertions the two supports can be required to lie in $U$.
+In both assertions the two supports can be required to lie in $U$. The
+open set in part~2 then depends on $U$.
 With unrestricted supports, every common positive multiple of an
 ambiguous tuple is ambiguous.
 \end{theorem}
@@ -1944,8 +2010,13 @@ ambiguous tuple is ambiguous.
 Thus the least size of a design that works for all laws on at most
 three sites lies in $\{8,9\}$. The assertion that Lebesgue almost
 every positive $q$-tuple identifies the entire class holds exactly
-when $q\ge9$. Indeed the open set in part~2 has positive measure,
-and for $q\ge9$ one can use the first nine entries.
+when $q\ge9$. Indeed part~1 excludes $q\le7$, the open set in part~2
+excludes $q=8$, and for $q\ge9$ one can use the first nine entries.
+
+The next proposition uses the pair of Koide
+\cite[Proposition~12.2]{koide}. We certify it in Jacobi coordinates
+to obtain the nonsingular derivative needed for the seven prescribed
+levels in Theorem~\ref{three-sharp}.
 
 \begin{prop}[Order at zero]\label{three-order}
 There are incongruent three-site laws of mean zero and variance one
@@ -2188,7 +2259,8 @@ $w=\e^{\ell t/2}\sqrt{p_j/p_i}$. All longer pairs vanish at the
 scale in \eqref{three-leading}. Dominated convergence proves
 the formula.
 
-We will use the following rectangle argument. Let $f,g$ be
+We will use the Poincar\'e--Miranda theorem in dimension two and
+include a proof. Let $f,g$ be
 continuous on a closed rectangle,
 with $f<0$ on the left and $f>0$ on the right, and $g<0$ on the
 bottom and $g>0$ on the top. If they have no common zero, then
@@ -2370,8 +2442,8 @@ the idea in Section~\ref{origin} into a proof of Theorem~\ref{main}.
 I used OpenAI's Astra, OpenAI Codex and Anthropic's Claude Fable to develop
 and check the mathematics. I relied heavily on Codex to formalize
 proofs in Lean, write verification scripts, and draft and revise the
-manuscript. Claude Fable~5.2 rebuilt the Lean development from source and
-independently restated the negation of the conjecture. I take full
+manuscript. Claude Fable~5.2 rebuilt the original Lean library from source and supplied
+a separate formal statement of the negation of the conjecture. I take full
 responsibility for the results and their presentation.
 
 \begin{thebibliography}{99}
@@ -2405,6 +2477,27 @@ J. A. Lara Benitez.
 partial sums do not characterize the Gaussian law}.
 Preprint, arXiv:2612.20988 (2026).
 \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Lean formalization}.
+\bibitem{koide}
+A. Koide.
+\href{https://doi.org/10.6084/m9.figshare.34909623.v3}{MMSE identification of
+finite distributions and structured Gaussian mixtures: finite observations
+and statistical limits}.
+Preprint, Figshare, 4 November 2026, version~3 of 15 November 2026.
+\bibitem{badalov}
+E. Badalov.
+\href{https://doi.org/10.6084/m9.figshare.35184259.v1}{Gaussian-channel MMSE
+identifies finite real laws}.
+Preprint, Figshare, 2 December 2026.
+\bibitem{badalovfinite}
+E. Badalov.
+\href{https://doi.org/10.6084/m9.figshare.35201416.v1}{Identifying finite
+distributions from Gaussian-channel MMSE}.
+Preprint, Figshare, 3 December 2026.
+\bibitem{badalovtail}
+E. Badalov.
+\href{https://doi.org/10.6084/m9.figshare.35204437.v1}{High-SNR Gaussian MMSE
+identification for two-point laws and uniform progressions}.
+Preprint, Figshare, 3 December 2026.
 \bibitem{ledoux}
 M. Ledoux.
 \href{https://perso.math.univ-toulouse.fr/ledoux/files/2019/10/IEEE.pdf}{Heat
@@ -2421,6 +2514,11 @@ E. D. Sontag.
 differential equations with $r$ parameters, $2r+1$ experiments are
 enough for identification}.
 \emph{J.\ Nonlinear Sci.} \textbf{12} (2002), 553--583.
+\bibitem{wv}
+Y. Wu and S. Verd\'u.
+\href{https://doi.org/10.1109/TIT.2011.2174959}{Functional properties of
+minimum mean-square error and mutual information}.
+\emph{IEEE Trans.\ Inform.\ Theory} \textbf{58} (2012), 1289--1301.
 \bibitem{zhang}
 Y. Zhang.
 \href{https://arxiv.org/abs/2609.15048}{Zero-SNR analyticity of the

@@ -1,0 +1,63 @@
+Lean source SHA-256 c24b7cdc89dab8742b8ca8fac209ad52cf79cbf2dcf0abb1db8de8bd52da2bdd
+Checking verification/Restatement.lean
+Checking verification/Direct.lean
+Checking verification/AllDecoders.lean
+Checking verification/TheoremOne.lean
+Checking verification/GaussianExtremality.lean
+Checking verification/ResidueCheck.lean
+Checking verification/translation/PublishedQuestion.lean
+Checking verification/translation/PublishedVerdict.lean
+Checking verification/translation/SourceClaim.lean
+Checking verification/translation/DecisionTest.lean
+Checking verification/translation/CenteredCheck.lean
+Checking verification/full/PacketBounds.lean
+'MMSE.Inverse.Pattern.Paper.packet_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.Paper.residual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Pattern.Paper.normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/full/LocalContour.lean
+'MMSE.Low.Primitive.Region.small_periods_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/full/GroupTails.lean
+'MMSE.Inverse.heavy_normalized_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.theorem_one_with_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/full/ResidueWindow.lean
+'MMSE.Inverse.Mellin.ResidueWindow.window_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.ResidueWindow.magnitude_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MMSE.Inverse.Mellin.ResidueWindow.cancellation_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/full/DensityMinimum.lean
+'DensityAudit.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/full/DensityVerdict.lean
+def DensityAudit.attainable : Measure ℝ → ℝ → Set ℝ≥0∞ :=
+fun μ s =>
+  {v |
+    ∃ g,
+      Measurable g ∧
+        v =
+          ∫⁻ (w : ℝ × ℝ), ENNReal.ofReal ((w.1 - g (√s * w.1 + w.2)) ^ 2) ∂μ.prod (ProbabilityTheory.gaussianReal 0 1)}
+def DensityAudit.witness : Prop :=
+∃ μ ν,
+  IsProbabilityMeasure μ ∧
+    IsProbabilityMeasure ν ∧
+      Integrable (fun x => x) μ ∧
+        Integrable (fun x => x) ν ∧
+          Integrable (fun x => x ^ 2) μ ∧
+            Integrable (fun x => x ^ 2) ν ∧
+              ∫ (x : ℝ), x ∂μ = 0 ∧
+                ∫ (x : ℝ), x ∂ν = 0 ∧
+                  ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                    ∫ (x : ℝ), x ^ 2 ∂ν = 1 ∧
+                      (∃ A B, A.Countable ∧ B.Countable ∧ μ Aᶜ = 0 ∧ ν Bᶜ = 0) ∧
+                        (∀ (b e : ℝ), e = 1 ∨ e = -1 → ∃ c, ν (Iic c) ≠ μ {x | b + e * x ≤ c}) ∧
+                          ∀ (s : ℝ),
+                            0 ≤ s →
+                              ∃ v,
+                                0 < v ∧
+                                  v ≤ 1 ∧ (s = 0 → v = 1) ∧ IsLeast (attainable μ s) v ∧ IsLeast (attainable ν s) v
+'DensityAudit.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking verification/full/ExactResidue.lean
+'ResidueAudit.shifted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueAudit.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueAudit.exact_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueAudit.uniform_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying all 483 modules in a fresh kernel.
+replaying FullProof with --fresh
+Fresh kernel replay passed for the library and all 18 additional proof modules.

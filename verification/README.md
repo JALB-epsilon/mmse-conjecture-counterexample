@@ -15,6 +15,12 @@ The project uses [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/
 
 Lean4Lean skips 4 compiler-generated runtime helpers named `_unsafe_rec`. The full Lean audit counts these declarations. Their names appear at the top of the [driver log](lean4lean.txt). The driver rejects any other unsafe or partial project declaration. The export includes the dependencies of the public theorems, including private lemmas. The numerical counts differ across formats because the readers count inductive blocks, generated declarations and prelude records differently. The two comparator implementations share a design. These checks verify formal proof terms. Evaluating the correspondence between a mathematical question and the statement remains a separate task.
 
+## Combined replay
+
+The [combined check](full/README.md) includes the six supplements, five translation modules and seven files on high moments, analytic estimates and minimum risk, for a total of 483 proof modules. It checks the dependencies of all safe declarations and exports them for three external readers. The table above describes the original library run. The [chronology](../HISTORY.md) gives the scope and date of each check.
+
+The pinned toolchain predates Lean kernel changes on [opaque declarations](https://github.com/leanprover/lean4/pull/14498), [nested auxiliary types](https://github.com/leanprover/lean4/pull/14616), [equality caching](https://github.com/leanprover/lean4/pull/14806) and [proposition checking](https://github.com/leanprover/lean4/pull/14807). The separate replays use the pinned Lean4Lean revision and the external readers distributed with Lean 4.36.0. The release number of the readers refers to the binaries used to check the export.
+
 ## Statement checks
 
 The [manuscript guide](RESULTS.md) links all 19 numbered results to their formal arguments and identifies differences in intermediate estimates and hypotheses.

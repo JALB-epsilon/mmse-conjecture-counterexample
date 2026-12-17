@@ -1,8 +1,8 @@
-# The MMSE conjecture: false in general, true for finite laws
+# A counterexample to the MMSE conjecture
 
 **Jose Antonio Lara Benitez**
 
-[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md)
+[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md)
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -10,17 +10,25 @@ $$M_X(s)=\mathbb E[(X-\mathbb E[X\mid \sqrt{s}X+Z])^2]$$
 
 is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai and Verdú, Conjecture 1](https://arxiv.org/pdf/1004.3332#page=19) states that the whole curve determines a centered law up to reflection.
 
-**General inputs.** Two centered, unit-variance laws can agree for every $s\ge 0$ and remain distinct up to reflection. One construction uses countably many atoms. A second gives strictly positive densities with entire extensions in any total variation neighborhood of the standard Gaussian.
+**General inputs.** Two centered, unit-variance laws can agree for every $s\ge 0$ and remain distinct up to reflection. One construction uses countably many atoms. Gaussian smoothing of this fixed pair gives strictly positive densities with entire extensions in any total variation neighborhood of the standard Gaussian. [The same examples](verification/full/GroupTails.lean#L337) have infinite absolute moments of every real order $p\ge 8000$. Identification for inputs with all moments finite remains open in this work.
 
-**Finite inputs.** Any infinite subset of the positive signal-to-noise ratios determines a finite law up to translation and reflection among all compactly supported competitors. For two arbitrary bounded inputs, agreement to every order along one positive sequence tending to zero determines the entire curve. Whether equality of the curve identifies every compactly supported input remains open here.
+**Finite inputs.** [Akihiro Koide](https://doi.org/10.6084/m9.figshare.34909623.v3) and [Elias Badalov](https://doi.org/10.6084/m9.figshare.35184259.v1) proved identification for two finite laws. Here any infinite subset of the positive signal-to-noise ratios determines a finite law up to translation and reflection among all compactly supported competitors. For two arbitrary bounded inputs, agreement to every order along one positive sequence tending to zero determines the entire curve. Whether equality of the curve identifies every compactly supported input remains open here.
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
-**Origin of the construction.** I have been studying for some time when scalar observations determine a probability law. The idea of cancelling errors across scales while preserving positive masses came from my [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988). [Section 1.4](paper/mmse-conjecture.tex#L273-L316) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted that idea to MMSE.
+**Origin of the construction.** I have been studying for some time when scalar observations determine a probability law. The idea of cancelling errors across scales while preserving positive masses came from my [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988). [Section 1.4](paper/mmse-conjecture.tex#L313-L380) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted that idea to MMSE.
+
+## Finite laws and earlier results
+
+[Koide](https://doi.org/10.6084/m9.figshare.34909623.v3) proved identification from the right derivatives at zero, a uniform bound on the necessary order and the $4N-3$ almost-everywhere sample bound. Proposition 18 checks the pair from his Proposition 12.2 with rational certificates. The pair first differs at order eight. Theorem 17 addresses a different count, the number of positive signal levels. Every seven-tuple fails for some pair of three-site laws. An open set of eight-tuples fails, and almost every nine-tuple succeeds for all such laws.
+
+[Badalov](https://doi.org/10.6084/m9.figshare.35184259.v1) obtained finite identification from the low-signal expansion and from equality at all sufficiently large signal levels. He treated [uniform arithmetic progressions against bounded competitors](https://doi.org/10.6084/m9.figshare.35201416.v1) and [two-point laws and uniform progressions against square-integrable competitors](https://doi.org/10.6084/m9.figshare.35204437.v1). His spacing theorem also reduces a compact competitor to finite support under equality on a whole high-signal tail. Theorem 2 allows an arbitrary infinite set of positive signal levels.
 
 ## Reading the proofs
 
 The [guide to the 19 numbered results](verification/RESULTS.md) links each theorem, corollary, proposition and lemma to its formal argument and records differences in the intermediate bounds and hypotheses. The [statement guide](verification/translation/README.md) compares the published conjecture with two Lean formulations. The [first](verification/translation/PublishedQuestion.lean) uses conditional expectation in separate Gaussian channels. The [second](verification/translation/SourceClaim.lean) minimizes the loss over all Borel estimators. Both formulations use the same counterexample. The [direct disproof](verification/translation/PublishedVerdict.lean) invokes only the countable witness theorem from the library.
+
+A [second calculation of the minimum](verification/full/DensityMinimum.lean#L140) completes the square for each observation. The [corresponding disproof](verification/full/DensityVerdict.lean#L13) uses the same analytic construction. The [dependency trace](verification/full/evidence/dependencies.txt) records which parts of the proof the different formulations share.
 
 The [root module](lean/RConjecture.lean) and its dependencies comprise 465 project modules. Lean audited 6,395 project declarations, with only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The independent Lean4Lean run checked 6,391 declarations. It skips four compiler-generated runtime helpers. The export contains all 3,514 public theorem names and their dependencies.
 
@@ -102,6 +110,8 @@ The first command reconciles source hashes with the archived audit and replay re
 
 To replay the two formulations of the original conjecture, run `python3 verification/translation/verify_translation.py . --fresh` after the library build. The [statement guide](verification/translation/README.md#reproduction) also gives the command for four negative controls.
 
+The [combined replay](verification/full/README.md) covers **483 proof modules**. These comprise the 465 library modules, six supplements, five modules for the two formulations of the conjecture, and seven more files covering high moments, analytic estimates and a second calculation of minimum risk. A separate export includes every safe declaration, including private lemmas and generated proofs.
+
 The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The [manuscript source](paper/mmse-conjecture.tex) is a single self-contained LaTeX file with an inline bibliography, also packed as an [arXiv source](paper/mmse-conjecture-arxiv.zip).
 
 The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. [Theorem 1](verification/TheoremOne.lean) fixes one countably carried pair before quantifying over the smoothing parameter. The same file verifies the rescaling of ambiguous tuples with conditional expectations.
@@ -118,4 +128,4 @@ The Lean and Python files are licensed under the [Apache License, Version 2.0](L
 
 ## AI assistance
 
-I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the Lean development from source and independently restated the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments and statement on AI use](paper/mmse-conjecture.tex#L2363-L2375) on page 29.
+I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the original Lean library from source and supplied a separate formal statement of the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments and statement on AI use](paper/mmse-conjecture.tex#L2435-L2447) on page 30.

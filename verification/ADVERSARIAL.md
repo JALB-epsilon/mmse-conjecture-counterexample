@@ -28,17 +28,23 @@ After building the library, run `python3 verification/statements.py --replay`. T
 3. [AllDecoders.lean](AllDecoders.lean) minimizes the nonnegative integral over **all** Borel estimators, allowing infinite loss. The two sets of attainable risks have the same strictly positive finite least element for each signal level. This formulation avoids conditional expectation in its conclusion.
 4. [TheoremOne.lean](TheoremOne.lean) states Theorem 1 of the paper as printed. The two countably carried inputs, the Gaussian variable used for smoothing and the noise live on one probability space and are fixed before the smoothing parameter. The file also states the rescaling of ambiguous three-site tuples with conditional expectations.
 
-## Two analytic checks
+## Direct calculation of the minimum
+
+[DensityMinimum.lean](full/DensityMinimum.lean#L15) defines attainable risks as integrals of squared losses under the product of the input law and the standard Gaussian law. It proves the minimum formula by completing the square at each observation. [DensityVerdict.lean](full/DensityVerdict.lean#L13) uses the analytic construction to obtain the same minimum for two laws for every nonnegative signal level. For each translation and each sign a half-line separates the two laws. The [dependency check](full/ProofGraph.lean) verifies that this calculation of the minimum uses no library theorem and that the disproof shares the analytic construction.
+
+## Analytic checks
 
 [GaussianExtremality.lean](GaussianExtremality.lean) verifies the equality case of [Guo et al., Proposition 15](https://arxiv.org/pdf/1004.3332#page=13) used in Section 1.4. At any fixed positive signal level, two distinct centered laws of variance one with equal risks must both have risk strictly between zero and $1/(1+s)$. At zero every such law has risk one.
 
 [ResidueCheck.lean](ResidueCheck.lean) uses the residue integrand in equation (5.2). It vanishes at zero. On the moving frequency rectangles of Section 5.3, the log magnitude divided by $N$ tends to $-5/8$ at $z=N$ and to $-1$ for the integral. For every $c<3/8$ and all sufficiently large $N$, the integral has positive magnitude and the point value exceeds it in magnitude by a factor greater than $\exp(cN)$.
 
+[ResidueWindow.lean](full/ResidueWindow.lean#L241) establishes the rate $-5/8$ for the integral of the magnitude over $[N,N+1]$. The ratio to the modulus of the full complex integral has log rate $3/8$. [ExactResidue.lean](full/ExactResidue.lean#L50) checks the constant in the uniform limit. [GroupTails.lean](full/GroupTails.lean#L337) verifies the high-moment conclusion for the fixed witnesses of Theorem 1, before and after each smoothing.
+
 ## Scope of verification
 
 The [build record](clean-build.txt) prints the 24 principal types. Their signatures use only Lean's Init library and Mathlib. The separate negation `MMSE.Audit.disproof` refers to the named proposition `Referee.GaussianChannelConjecture`. The audit includes both declarations.
 
-The paper and the formal proofs establish the same main results. Some intermediate estimates differ. For example, [the uniform estimate](../lean/UPUniform.lean) uses an exponential bound that suffices for the iteration, while the manuscript derives a polynomial bound there. Kernel checking covers the formal declarations. The translation between the article and those declarations requires mathematical review.
+The paper and the formal proofs establish the same main results. Some intermediate estimates differ. For example, [the uniform estimate](../lean/UPUniform.lean) uses an exponential bound that suffices for the iteration, while the manuscript derives a polynomial bound there. The [additional estimate](full/PacketBounds.lean#L185) proves this polynomial bound by splitting the logarithmic coordinate at $\pm 2\log N$. The [contour check](full/LocalContour.lean) treats the local evenness assumption in Lemma 14. Kernel checking covers the formal declarations. The translation between the article and those declarations requires mathematical review.
 
 The [finite reference theorem](../lean/NPublic.lean) assumes a finite reference and a compact competitor. For two arbitrary compact inputs, the [transfer theorem](../lean/NClass.lean) proves equality of curves from flat agreement. Identification of the two laws in that generality remains open here. The three-site results give an open family of ambiguous eight-tuples and almost-everywhere identification at nine samples. Whether an exceptional eight-tuple works for all three-site laws remains open here.
 

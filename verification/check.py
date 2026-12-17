@@ -128,6 +128,100 @@ def check_translation(library_digest):
           " and four negative controls.")
 
 
+def check_combined(library_theorems):
+    from full.verify_all import ADDITIONAL, digest, files
+
+    base = ROOT / "verification/full"
+    records = ("kernel.txt", "readers.txt", "lean4lean.txt", "trust.txt", "coverage.json",
+               "nanoda_bin.txt", "con-ron.txt", "con-leche.txt", "additional-public.txt",
+               "dependencies.txt")
+    paths = ["AllSafeExport.lean", "AuditAll.lean", "PacketBounds.lean", "LocalContour.lean",
+             "GroupTails.lean", "ResidueWindow.lean",
+             "DensityMinimum.lean", "DensityVerdict.lean", "ExactResidue.lean", "ProofGraph.lean",
+             "verify_all.py", "check_readers.py", "inventory.py", "README.md"]
+    paths.extend("evidence/" + name for name in records)
+    checksums = []
+    for name in sorted(paths):
+        p = base / name
+        require(p.is_file() and not p.is_symlink(), f"Missing or linked verification file: {name}")
+        checksums.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {name}\n")
+    require(read("full/SHA256SUMS") == "".join(checksums),
+            "Combined check differs from its manifest.")
+
+    def evidence(name):
+        return read("full/evidence/" + name)
+
+    graph = evidence("dependencies.txt")
+    roots = re.findall(r"^Root (\S+) reaches \d+ declarations, (\d+) project declarations in "
+                       r"(\d+) project modules$", graph, re.M)
+    for name in ("PublishedQuestion.ConjectureOne", "SourceClaim.Conjecture1",
+                 "DensityAudit.witness", "DensityAudit.least"):
+        require((name, "0", "0") in roots, "Library dependency in the separate statement or calculation.")
+    require(len(roots) == 8 and graph.count("Axioms [Quot.sound, Classical.choice, propext]") == 8
+            and "Direct project references #[MMSE.countable_counterexample]\n" in graph
+            and ("TranslationCheck.published_conjecture_false", "1813", "154") in roots
+            and ("TranslationCheck.verdict", "1816", "154") in roots
+            and ("DensityAudit.verified", "1812", "153") in roots
+            and ("MMSE.Audit.disproof", "1824", "159") in roots, "Dependency trace differs.")
+
+    kernel = evidence("kernel.txt")
+    readers = evidence("readers.txt")
+    header = "Lean source SHA-256 " + digest() + "\n"
+    require(kernel.startswith(header) and readers.startswith(header), "Combined proof inputs differ.")
+    require(re.findall(r"^Checking (verification/\S+\.lean)$", kernel, re.M) ==
+            [p.relative_to(ROOT).as_posix() for p in files()[465:]], "Combined build list differs.")
+    require("replaying FullProof with --fresh" in kernel and
+            kernel.endswith("Fresh kernel replay passed for the library and all 18 additional proof modules.\n"),
+            "Missing combined kernel replay.")
+    for source in ADDITIONAL:
+        for short in re.findall(r"^#print axioms (\S+)$", read("full/" + source + ".lean"), re.M):
+            suffix = f"{short}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            require(any(line.endswith("." + suffix) or line == "'" + suffix
+                        for line in kernel.splitlines()),
+                    "Missing axiom report for " + short)
+
+    safe = json.loads(evidence("coverage.json"))
+    count = safe["inventory"]
+    require(count == safe["exported_project_declarations"] == sum(safe["types"].values())
+            and safe["modules"] == len(files()) and not safe["missing_by_kind"]
+            and set(safe["transitive_axioms"]) == {"propext", "Classical.choice", "Quot.sound"},
+            "Incomplete combined export coverage.")
+    extra = evidence("additional-public.txt").splitlines()
+    require(extra == sorted(set(extra)) and set(extra).isdisjoint(library_theorems)
+            and len(extra) + len(library_theorems) == safe["declared_public_theorems"]
+            and {"TranslationCheck.published_conjecture_false", "TranslationCheck.verdict",
+                 "Paper.theorem_one", "Paper.theorem_one_with_tails",
+                 "MMSE.Inverse.heavy_normalized_failure", "MMSE.Inverse.Pattern.Paper.packet_upper",
+                 "MMSE.Inverse.Mellin.ResidueWindow.cancellation_rate",
+                 "DensityAudit.least", "DensityAudit.verified", "ResidueAudit.uniform_limit",
+                 "MMSE.Inverse.Pattern.Paper.residual_upper", "MMSE.Inverse.Pattern.Paper.normalized_gap",
+                 "MMSE.Low.Primitive.Region.small_periods_local"} <= set(extra),
+            "Combined public theorem list differs.")
+    replay = evidence("lean4lean.txt")
+    counts = re.findall(r"^(\w+) (\d+)$", replay, re.M)
+    require("Lean4Lean replayed " + str(count) + " project declarations" in replay
+            and replay.count("Skipping compiler-generated unsafe runtime code") == 4
+            and (("FullProof", "0") in counts) and len(counts) == len(files()) + 1
+            and {m for m, _ in counts} == {p.stem for p in files()} | {"FullProof"}
+            and sum(int(value) for _, value in counts) == count, "Inconsistent combined Lean4Lean inventory.")
+    trust = evidence("trust.txt")
+    require(f"Checked {len(files())} modules, {count} safe roots and "
+            f"{safe['declared_public_theorems']} public theorem names." in trust
+            and trust.count("runtime entry ") == 4 and trust in readers
+            and set(re.findall(r"^runtime entry (\S+)$", trust, re.M)) ==
+            set(re.findall(r"^Skipping compiler-generated unsafe runtime code (\S+)$", replay, re.M))
+            and "transitive axioms [propext, Classical.choice, Quot.sound]" in trust, "Inconsistent dependency audit.")
+    require(safe["sha256"] in readers and
+            readers.endswith("All safe declarations accounted for. All three readers accepted the export.\n"),
+            "Missing combined reader evidence.")
+    for name in ("nanoda_bin", "con-ron", "con-leche"):
+        pattern = (r"Checked \d+ declarations with no errors" if name == "nanoda_bin" else
+                   r"accepted \d+ declarations \(--verified\)")
+        verdict = re.search(pattern, evidence(name + ".txt"))
+        require(verdict and name + " " + verdict.group() in readers, "Reader log mismatch for " + name)
+    print(f"Matched {len(files())} proof modules and all {count} safe declarations in the combined export.")
+
+
 def main():
     check_centers()
     sources = sorted((ROOT / "lean").rglob("*.lean"))
@@ -167,6 +261,7 @@ def main():
     check_paper(names)
     check_statements()
     check_translation(digest.hexdigest())
+    check_combined(names)
     coverage = json.loads(read("coverage.json"))
     require(len(names) == len(set(names)) == coverage["requested_roots"]
             == coverage["exported_roots"], "Public theorem inventory differs.")

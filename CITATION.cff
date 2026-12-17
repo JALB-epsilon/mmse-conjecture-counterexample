@@ -3,8 +3,7 @@ message: >-
   Please cite this repository when using its Lean formalization or verification
   tools. The accompanying manuscript gives the mathematical arguments.
 type: software
-version: "1.0.0"
-title: "The MMSE conjecture: false in general, true for finite laws"
+title: "A counterexample to the MMSE conjecture"
 authors:
   - family-names: Lara Benitez
     given-names: Jose Antonio
@@ -38,3 +37,39 @@ references:
     scope: >-
       This paper supplied the idea of cancelling errors across scales while
       preserving positive atom masses. The MMSE proof is independent.
+  - type: generic
+    title: "MMSE Identification of Finite Distributions and Structured Gaussian Mixtures: Finite Observations and Statistical Limits"
+    authors:
+      - family-names: Koide
+        given-names: Akihiro
+    year: 2026
+    status: preprint
+    doi: 10.6084/m9.figshare.34909623.v3
+    url: https://doi.org/10.6084/m9.figshare.34909623.v3
+  - type: generic
+    title: "Gaussian-channel MMSE identifies finite real laws"
+    authors:
+      - family-names: Badalov
+        given-names: Elias
+    year: 2026
+    status: preprint
+    doi: 10.6084/m9.figshare.35184259.v1
+    url: https://doi.org/10.6084/m9.figshare.35184259.v1
+  - type: generic
+    title: "Identifying finite distributions from Gaussian-channel MMSE"
+    authors:
+      - family-names: Badalov
+        given-names: Elias
+    year: 2026
+    status: preprint
+    doi: 10.6084/m9.figshare.35201416.v1
+    url: https://doi.org/10.6084/m9.figshare.35201416.v1
+  - type: generic
+    title: "High-SNR Gaussian MMSE Identification for Two-Point Laws and Uniform Progressions"
+    authors:
+      - family-names: Badalov
+        given-names: Elias
+    year: 2026
+    status: preprint
+    doi: 10.6084/m9.figshare.35204437.v1
+    url: https://doi.org/10.6084/m9.figshare.35204437.v1

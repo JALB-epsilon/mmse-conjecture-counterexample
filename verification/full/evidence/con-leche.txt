@@ -1,0 +1,10 @@
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: parse done: 64305 fold records — 64297 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.3s (parse 1.3s)
+con-leche: install 0/64305 basis block ConLeche.BasisKind.eqK t=1.3s
+con-leche: install 40000/64305 theorem _private.Mathlib.Topology.Instances.EReal.Lemmas.0.EReal.continuousAt_add_top_top._simp_1_1 t=4.1s
+con-leche: install done: 64305/64305 declarations installed, 63247 checks pending t=5.7s (install 4.3s)
+con-leche: check 40000/63247 theorem Nat.ceil_add_natCast t=13.5s
+con-leche: check done: 63247/63247 t=94.0s (check 88.3s)
+con-leche: done: parse 1.3s, install 4.3s, check 88.3s, 3 workers t=94.0s
+con-leche: environment: 67491 constants from 64305 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+con-leche: accepted 64275 declarations (--verified)

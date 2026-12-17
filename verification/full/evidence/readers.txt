@@ -1,0 +1,16 @@
+Lean source SHA-256 c24b7cdc89dab8742b8ca8fac209ad52cf79cbf2dcf0abb1db8de8bd52da2bdd
+Lean4Lean replayed 6654 project declarations from an empty environment.
+Checked 64279 declarations including dependencies (counting inductive blocks once).
+runtime entry MMSE.Low.Primitive.prim._unsafe_rec
+runtime entry MMSE.Three.Table.fill._unsafe_rec
+runtime entry MMSE.Three.Table.total._unsafe_rec
+runtime entry MMSE.Three.Table.jac._unsafe_rec
+Checked 483 modules, 6654 safe roots and 3606 public theorem names.
+transitive axioms [propext, Classical.choice, Quot.sound], visited 65760 declarations
+Exporting every safe local declaration and its dependencies.
+Matched 6654 of 6654 safe declarations, including 3606 public theorem names.
+SHA-256 cda896384c3c8176472bbabafe9a720e6331da825a1e0374d5478ed167432707
+nanoda_bin Checked 66472 declarations with no errors
+con-ron accepted 64275 declarations (--verified)
+con-leche accepted 64275 declarations (--verified)
+All safe declarations accounted for. All three readers accepted the export.

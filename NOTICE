@@ -1,4 +1,4 @@
-The MMSE conjecture: false in general, true for finite laws
+A counterexample to the MMSE conjecture
 Jose Antonio Lara Benitez
 
 The Lean development and verification programs are distributed under
@@ -19,6 +19,15 @@ for the MMSE construction. Both proofs use Fourier cancellation on a
 logarithmic scale while preserving positive masses. The mathematical
 proofs are independent. See the earlier paper at
 https://arxiv.org/abs/2612.20988.
+
+Koide and Badalov proved identification for finite laws. The manuscript
+and README describe their results, including Koide's three-site example,
+and specify the extensions established here. CITATION.cff lists the
+versions cited.
+
+The supplementary checks in verification/full include the density
+minimization, residue constant and dependency inspection from the
+December 2026 audit of this project.
 
 Audit.lean, verification/Roots.lean, verification/prepare_replay.py
 and verification/external.py adapt verification tools from the author's

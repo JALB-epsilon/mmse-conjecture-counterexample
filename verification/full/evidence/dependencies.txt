@@ -1,0 +1,27 @@
+Only Init or Mathlib in MMSE.countable_counterexample statement
+Only Init or Mathlib in MMSE.Audit.common_noise_counterexample statement
+Root PublishedQuestion.ConjectureOne reaches 33978 declarations, 0 project declarations in 0 project modules
+Direct project references #[]
+Axioms [Quot.sound, Classical.choice, propext]
+Root SourceClaim.Conjecture1 reaches 31979 declarations, 0 project declarations in 0 project modules
+Direct project references #[]
+Axioms [Quot.sound, Classical.choice, propext]
+Root DensityAudit.witness reaches 31977 declarations, 0 project declarations in 0 project modules
+Direct project references #[]
+Axioms [Quot.sound, Classical.choice, propext]
+Root DensityAudit.least reaches 45950 declarations, 0 project declarations in 0 project modules
+Direct project references #[]
+Axioms [Quot.sound, Classical.choice, propext]
+Root TranslationCheck.published_conjecture_false reaches 54095 declarations, 1813 project declarations in 154 project modules
+Direct project references #[MMSE.countable_counterexample]
+Axioms [Quot.sound, Classical.choice, propext]
+Used project modules [UTMoving, UJShape, UCounterexample, UVNodes, UJPole, UJWeights, UCLimit, UJContour, UIPoint, UCNonzero, UCMellin, UDRisk, UWDecay, UMShift, ULRisk, MShift, UJPath, UMKernel, UGSetup, UZSynthesis, UMFubini, UESetup, UJFar, UFConversion, UECauchy, USetup, UNormalized, UYBatch, UTGrid, UAModel, UTSetup, ULWeights, UTKernel, UGProfile, UVOrdinary, UZCut, UJDiff, UCMajorant, UECancel, UBLocal, UGStep, UJJets, UALogistic, UTTail, UACompare, UAWindow, UGRates, UMBase, UDGuard, UBModel, UYLocal, UJLoss, UQMoment, UMAsymptotic, MBlockRisk, UCSmall, UCPacket, UISeed, UZSpectrum, UJNormal, UDReal, UDSetup, UGAggregate, MPosterior, UBWeight, UJScale, MBlock, UYSetup, UJMove, UZBatch, UTGaussian, UTCompact, UCLogistic, UBScore, UGIteration, UMResidue, UICounterexample, MCanonical, UDStrip, UMFrame, UContinuity, UDTail, UMBounds, UQuadrature, UCWeight, UFSetup, UMSetup, UBHigh, UQSeries, UScale, MBase, UMCost, MTransport, UASites, UTWindow, UDAnalytic, UMHorizontal, UBContour, UPSetup, MKernel, UTInverse, UMLower, UJPhase, UFAngle, UDisproof, UFInversion, MJoint, UEGauss, UEVariation, UJLimit, UJLog, UPUniform, UFTransform, UCScaling, UGAffine, UDBasic, UYSingle, UJApprox, UGStage, UBLower, UFStrip, UWPrepared, UZSetup, UJDecay, UPScale, UPRegular, UYFit, UJExpo, UCenter, UBJunction, UYSum, UEEstimate, ULSequence, UVPattern, UAOrigin, UJSegment, UYPair, UGRows, UMRect, UZCloud, UEMatch, UPProfile, UIInteraction, UVAdjust, UJDisk, UJSetup, ULMeasure, UJRay, UDMean, UJBox, UIRates, UWEnvelope, MMinimum, UBTilt]
+Root TranslationCheck.verdict reaches 54106 declarations, 1816 project declarations in 154 project modules
+Direct project references #[]
+Axioms [Quot.sound, Classical.choice, propext]
+Root DensityAudit.verified reaches 54162 declarations, 1812 project declarations in 153 project modules
+Direct project references #[MMSE.mmse, MMSE.congruent, MMSE.Inverse.normalized_failure]
+Axioms [Quot.sound, Classical.choice, propext]
+Root MMSE.Audit.disproof reaches 54322 declarations, 1824 project declarations in 159 project modules
+Direct project references #[Referee.GaussianChannelConjecture, MMSE.Audit.common_noise_counterexample]
+Axioms [Quot.sound, Classical.choice, propext]
