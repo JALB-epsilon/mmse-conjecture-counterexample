@@ -2,7 +2,7 @@
 
 **Jose Antonio Lara Benitez**
 
-[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md)
+[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md) · [arXiv source](paper/mmse-conjecture-arxiv.zip)
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -25,6 +25,8 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 [Badalov](https://doi.org/10.6084/m9.figshare.35184259.v1) obtained finite identification from the low-signal expansion and from equality at all sufficiently large signal levels. He treated [uniform arithmetic progressions against bounded competitors](https://doi.org/10.6084/m9.figshare.35201416.v1) and [two-point laws and uniform progressions against square-integrable competitors](https://doi.org/10.6084/m9.figshare.35204437.v1). His spacing theorem also reduces a compact competitor to finite support under equality on a whole high-signal tail. Theorem 2 allows an arbitrary infinite set of positive signal levels.
 
 ## Reading the proofs
+
+Section 15 of the manuscript links to [proof commit `932913e35f4f`](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/932913e35f4ffc37455bc53dadd2107d3b2f42ec). The [verification history](HISTORY.md) records the checks and the SHA-256 digest of the submission archive.
 
 The [guide to the 19 numbered results](verification/RESULTS.md) links each theorem, corollary, proposition and lemma to its formal argument and records differences in the intermediate bounds and hypotheses. The [statement guide](verification/translation/README.md) compares the published conjecture with two Lean formulations. The [first](verification/translation/PublishedQuestion.lean) uses conditional expectation in separate Gaussian channels. The [second](verification/translation/SourceClaim.lean) minimizes the loss over all Borel estimators. Both formulations use the same counterexample. The [direct disproof](verification/translation/PublishedVerdict.lean) invokes only the countable witness theorem from the library.
 
@@ -128,4 +130,4 @@ The Lean and Python files are licensed under the [Apache License, Version 2.0](L
 
 ## AI assistance
 
-I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the original Lean library from source and supplied a separate formal statement of the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments and statement on AI use](paper/mmse-conjecture.tex#L2435-L2447) on page 30.
+I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the original Lean library from source and supplied a separate formal statement of the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments and statement on AI use](paper/mmse-conjecture.tex#L2437-L2449) on page 30.

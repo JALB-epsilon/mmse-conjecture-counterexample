@@ -1905,11 +1905,13 @@ preserves congruence.
 
 \section{Formal verification}\label{formal}
 
-The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/main}{\texttt{mmse-conjecture-counterexample} repository}
+Commit \texttt{932913e35f4f} of the \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/932913e35f4ffc37455bc53dadd2107d3b2f42ec}{\texttt{mmse-conjecture-counterexample} repository}
 contains the Lean~4 proofs, verification records and a
-\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/RESULTS.md}{guide to the numbered results}.
-The kernel replay covers 465 library modules and 18 supplements,
-using only \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/932913e35f4ffc37455bc53dadd2107d3b2f42ec/verification/RESULTS.md}{guide to the numbered results}.
+The Lean kernel and Lean4Lean replayed the proofs in 465 library modules
+and 18 supplements. Nanoda, con-ron and con-leche checked the exported
+declarations. The only axioms are \id{propext}, \id{Classical.choice}
+and \id{Quot.sound}.
 The proofs import only project modules and Mathlib. The verification
 tools adapt those of the
 \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Gaussian counterexample repository}~\cite{bmsgauss}.
@@ -1929,7 +1931,7 @@ In \texttt{verification/}, \texttt{TheoremOne.lean} proves
 Theorem~\ref{main} with $X,Y$ fixed before $t$, and verifies the
 rescaling in Theorem~\ref{three-sharp}. \texttt{GaussianExtremality.lean}
 checks the equality case in Section~\ref{origin}. The
-\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/main/verification/full}{additional proofs}
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/932913e35f4ffc37455bc53dadd2107d3b2f42ec/verification/full}{additional proofs}
 include the high moments in Section~\ref{iteration} for the same pair,
 the bounds in Lemmas~11 and~12, the two integral rates and the
 constant $4\pi^3(1-\ii)$ in Section~\ref{residuecomparison}, and

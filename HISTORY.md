@@ -14,6 +14,7 @@ The dates below record repository changes and checks. The [manuscript](paper/mms
 | 2026-12-16 15:06:02 | [d9254cf](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/d9254cfa46f125db84dd5cf50aa75348cf896c77) | Gaussian extremality and the pointwise residue comparison. |
 | 2026-12-16 16:21:36 | [09162ca](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/09162cac02a44208b8f04270b7ddaebcb390245b) | Conditional expectation and estimator formulations of the published conjecture. |
 | 2026-12-16 16:33:00 | [f514bf8](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/f514bf88b54f296ad29dfa9c8240444fa863f9eb) | Attribution of the Gaussian idea, acknowledgments and AI disclosure. |
+| 2026-12-16 17:29:54 | [932913e](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/932913e35f4ffc37455bc53dadd2107d3b2f42ec) | Corrected finite-law attribution, counterexample title and combined proof checks. |
 
 ## Verification of the revised manuscript
 
@@ -35,3 +36,5 @@ The times record completion of the local runs. The [reproduction instructions](v
 The [combined source digest](verification/full/evidence/kernel.txt) covers the relative paths and contents of the 483 Lean proof modules. The [manifest](verification/full/SHA256SUMS) covers the additional sources, verification tools and evidence. Run `python3 verification/check.py` from the repository root to compare the sources, records and [arXiv archive](paper/mmse-conjecture-arxiv.zip).
 
 The manuscript credits Koide and Badalov for their earlier finite results. The earlier manuscript snapshot tagged `manuscript-2026-12-16` predates these corrections. The [discussion of prior work](README.md#finite-laws-and-earlier-results) and [citation file](CITATION.cff) identify the versions used.
+
+Section 15 links to [the proof commit](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/932913e35f4ffc37455bc53dadd2107d3b2f42ec). The archive at this revision contains those permanent links. Its SHA-256 digest is `19a994f83b868b41719b75c3da649146e6d273090555b912f7c2fdb680c01d47`.
