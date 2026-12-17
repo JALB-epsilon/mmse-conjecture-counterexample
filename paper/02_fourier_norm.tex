@@ -1,0 +1,168 @@
+\section{Finite positive measures and a weighted Fourier norm}\label{estimates}
+
+For a nonzero finite positive measure $P$ of finite second moment,
+write $|P|$ for its mass, $M_P=|P|M_{P/|P|}$, and
+\[
+       B_P(s)=sM_P(s),\quad b_P(x)=B_P(\e^x).
+\]
+For real $s>0$ use the observation $y=X+Z/\sqrt s$.
+For complex $s$ in the right half-plane use algebraic squares and the
+principal square root wherever the denominators are nonzero and the
+integrals converge. Set
+\begin{align*}
+ D_P(s,y)&=\int \e^{-s(y-u)^2/2}\,\dd P(u),\\
+ m_P(s,y)&=D_P(s,y)^{-1}\int u\e^{-s(y-u)^2/2}\,\dd P(u),\\
+ R_P(s,y)&=\int (u-m_P(s,y))^2\e^{-s(y-u)^2/2}\,\dd P(u).
+\end{align*}
+For real $s>0$ the density of the observation for $P/|P|$ is
+$\sqrt{s/(2\pi)}D_P/|P|$, and its conditional mean is $m_P$.
+It follows that
+\begin{equation}\label{risk}
+                B_P(s)=\frac{s^{3/2}}{\sqrt{2\pi}}
+                            \int_\R R_P(s,y)\,\dd y .
+\end{equation}
+If $P'$ is the image of $wP$ under $u\mapsto c+\e^{-v/2}u$,
+where $w>0$, then
+\begin{equation}\label{copy}
+                 b_{P'}(x)=w b_P(x-v).
+\end{equation}
+Indeed, subtracting the known signal shift leaves a channel with
+ratio $s\e^{-v}$, and the squared loss scales by $\e^{-v}$.
+
+For a finitely supported $P$, the change of variable $s=\e^x$
+turns the Fourier transform of $b_P$ into the Mellin integral
+$\int_0^\infty s^{-\ii u} M_P(s)\,\dd s$ at real frequency $u$.
+Bounded risk at zero and the spacing estimate below ensure absolute
+convergence. For an integrable function $f$ on the line put
+\begin{equation}\label{norm}
+ \wt f(\zeta)=\int_\R \e^{-\ii\zeta x}f(x)\,\dd x,\quad
+ W(u)=\e^{2\sqrt{\pi|u|}},\quad
+ \|f\|_{\G}=\sup_{u\in\R} W(u)|\wt f(u)|.
+\end{equation}
+The complex transform is used when the integral converges absolutely.
+Since $W^{-1}$ is integrable, Fourier inversion gives
+$\|f\|_\infty\le (2\pi)^{-1}\|W^{-1}\|_1\|f\|_{\G}$ for continuous $f$.
+
+A factor $\poly(A)$ is bounded by $C(1+A)^C$, with $C$ independent
+of the number and locations of the atoms. Constants may depend
+on fixed moment orders and strip widths. We write $\|P-Q\|_{\TV}$
+for the total variation mass.
+
+\begin{lemma}[Uniform sector estimates]\label{sector}
+Suppose $P$ is a nonzero finite positive measure with finitely many
+sites, mass at most $2$ and minimum nonzero weight at least $\e^{-A}$.
+For large $A$ put
+\[
+ \mathcal S_A=\{s=S+\ii T:S>0,\ |T|\le \pi S/(A+10\log A)\}.
+\]
+Then $B_P$ is holomorphic near each point of $\mathcal S_A$. On this
+sector, with $\delta\ge0$ any lower bound for the spacing of distinct sites,
+\begin{equation}\label{spacing}
+ |B_P(s)|\le\poly(A)|P|\exp(-|s|\delta^2/128).
+\end{equation}
+If $P=\sum_{j=1}^J P_j$ with each $P_j$ satisfying the same
+mass and minimum weight hypotheses, and distinct groups at distance
+at least $D_0\ge0$, then
+\begin{equation}\label{groups}
+ \left|B_P(s)-\sum_j B_{P_j}(s)\right|
+       \le J^2\poly(A)\exp(-c|s|D_0^2)
+\end{equation}
+for an absolute $c>0$.
+\end{lemma}
+
+\begin{proof}
+Let $d$ be the distance from $y$ to the nearest site, and factor out
+$\e^{-sd^2/2}$ in $D_P$. The terms with
+$E_u=S((y-u)^2-d^2)/2\le A+5\log A$ lie in a sector of opening
+at most $\pi(A+5\log A)/(A+10\log A)$. Projection on its bisector
+retains at least a constant times $A^{-1}$ of their total modulus.
+This total is at least $\e^{-A}$. The sum of the remaining moduli
+is at most $2\e^{-A}A^{-5}$. Consequently
+\begin{equation}\label{guard}
+               |D_P(s,y)|\ge c A^{-1}D_P(S,y).
+\end{equation}
+The argument applies unchanged to a nonempty subset of the sites.
+The margin in the estimate permits a slight enlargement of the
+sector. Gaussian domination on compact subsets justifies holomorphy
+in \eqref{risk}.
+
+With the real posterior weights at $S$, the probability of
+$E_u>v$ is at most $2\e^{A-v}$, so the mean of $E_u$ is $O(A+1)$.
+By \eqref{guard},
+\begin{equation}\label{mean}
+       \sqrt{|s|}\,|m_P-y|
+             \le \poly(A)(1+\sqrt S\,d).
+\end{equation}
+For a nearest site $u_*$ expand the risk around $u_*$ and bound
+the squared first moment by Cauchy--Schwarz. This gives
+\[
+ |R_P|\le\poly(A)\int (u-u_*)^2\e^{-S(y-u)^2/2}\,\dd P(u).
+\]
+For $u\ne u_*$ we have $|u-u_*|\le 2|y-u|$ and
+$|y-u|\ge\delta/2$. Integration and $S\ge |s|/2$ yield
+\eqref{spacing}, including the bound for $\delta=0$.
+
+The difference of the integrands in \eqref{groups} is exactly
+$\sum_{j<k}D_{P_j}D_{P_k}(m_{P_j}-m_{P_k})^2/D_P$.
+The modulus of the quotient of denominators is bounded by
+$\poly(A)\min(D_{P_j}(S,y),D_{P_k}(S,y))$. On the region where
+group $j$ is farther away, its distance $d_j$ is at least $D_0/2$.
+Use its real denominator and bound both means by \eqref{mean} with
+$d_j$. The resulting Gaussian tail gives \eqref{groups} after summing
+over the pairs and using the symmetric estimate on the other region.
+\end{proof}
+
+\begin{lemma}[Local moment cancellation]\label{moments}
+Let $P,Q$ satisfy the hypotheses of Lemma~\ref{sector} with the
+same $A$ and decompose them into
+corresponding pairs of positive groups. Suppose the two measures
+in each pair lie within distance $D$ of a common center and have
+equal moments of degrees $0,\ldots,m-1$. For $s\in\mathcal S_A$
+with $|s|D^2\le 1$,
+\begin{equation}\label{cancel}
+ |B_P(s)-B_Q(s)|\le C_m\poly(A)(\sqrt{|s|}D)^m
+                                  \sum_j\|P_j-Q_j\|_{\TV}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The posterior means of the two full measures give the identity
+\begin{equation}\label{two}
+ R_P-R_Q=\int (u-m_P)(u-m_Q)\e^{-s(y-u)^2/2}\,\dd(P-Q)(u).
+\end{equation}
+Indeed each new cross term integrates to zero. For a pair with
+center $a$ put $v=\sqrt{|s|}(y-a)$ and $w=\sqrt{|s|}(u-a)$.
+Hold both means fixed and expand the integrand in $w$ about zero.
+After multiplication by $|s|$, its $m$th derivative on $|w|\le1$
+is bounded by
+\[
+             C_m\poly(A)(1+|v|)^{m+2}\exp(-c v^2).
+\]
+This follows by differentiating the Gaussian and using \eqref{mean},
+since both nearest-site distances are at most $|y-a|+D$.
+The polynomial part integrates to zero against this pair.
+Integrate the remainder in $v$ and sum over the groups.
+\end{proof}
+
+\subsection{The strip estimate}
+Put $\theta_A=\pi/(A+10\log A+4)$, so that
+$\e^{x+\ii v}\in\mathcal S_A$ when $|v|\le\theta_A$.
+Suppose $f$ is holomorphic on a neighborhood of this strip and
+$\e^{\eta x}f(x+\ii v)$ tends to zero uniformly in $v$ at both ends.
+Assume absolute integrability on the real and boundary lines with
+weight $\e^{\eta x}$. Moving the integration line to the boundary
+with $v=-\theta_A$ for $u\ge0$ and $v=\theta_A$ for $u<0$ gives
+\[
+ |\wt f(u+\ii\eta)|\le \e^{-\theta_A|u|}
+ \max_{v=\pm\theta_A}\int_\R \e^{\eta x}|f(x+\ii v)|\,\dd x .
+\]
+Indeed the two vertical integrals vanish by uniform decay.
+In particular, if $|f(x+\ii v)|\e^{\eta x}\le b\e^{-|x|}$, then
+\begin{equation}\label{horizontal}
+ |\wt f(u+\ii\eta)|\le 2b\e^{-\theta_A|u|},\qquad
+ \sup_u W(u)\e^{-\theta_A|u|}=\e^{\pi/\theta_A}.
+\end{equation}
+The second assertion follows by completing the square in $\sqrt{|u|}$.
+For $\eta=0$ the loss in passing from the pointwise bound to
+$\|f\|_{\G}$ is at most $\e^A\poly(A)$. Bounds with $\eta$ on an
+interval give holomorphy of the Fourier transform in its interior
+by dominated integration.

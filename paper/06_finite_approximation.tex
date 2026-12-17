@@ -1,0 +1,168 @@
+\section{Finite approximation on the frequency axis}\label{approximation}
+
+We finish the proof of Lemma~\ref{synthesis}. On each frequency
+interval we divide $\wt f$ by a nonvanishing transform or a linear
+combination of two. We approximate the localized quotient by a
+finite sum of exponentials $\e^{-\ii vu}$. Multiplying back by
+the transforms turns each term into a translated profile.
+The width of the rectangle controls localization and its height
+controls the largest translation.
+
+\subsection{Inversion on rectangles}
+For a real center $j$ let
+\[
+              R_j=\{u+\ii v: |u-j|\le D,\ |v|\le H\}.
+\]
+Fix a lower threshold $N_0$ large enough for the upper bounds and
+positivity. For all sufficiently large $L$ and $|j|\le61000L^2$
+there are $N_1,N_2\in[N_0,500L]$ and functions $a_1,a_2$ holomorphic
+near $R_j$ with
+\begin{equation}\label{inverse}
+         \sum_{\ell=1}^2 a_\ell t_{N_\ell}=1,\qquad
+         |a_\ell|\le W(j)\e^{L/100}\quad\text{on } R_j.
+\end{equation}
+For $|j|$ above a fixed threshold use $N_1=\sqrt{\pi|j|}\le500L$.
+By \eqref{high} and reality, $t_{N_1}$ has no zero on $R_j$, and
+its reciprocal is bounded by $N_1^JW(j)$. Take $N_2=N_1$ and
+$a_2=0$. For all remaining $j$, take one compact rectangle containing
+their $R_j$ in the strip. By \eqref{low} a fixed linear combination
+of two transforms with fixed parameters at least $N_0$ never vanishes
+on this compact set. Divide both coefficients by that combination.
+The resulting bound is independent of $L$.
+
+Three estimates follow from Lemma~\ref{upper}. For $L$ large,
+\begin{align}
+ W(u)|\wt f(u)|&\le\e^{-4000L}
+                            &&(|u|\ge 30000 L^2),\label{farf}\\
+ W(u)|t_N(u)|&\le\e^{L/100}
+                            &&(u\in\R),\label{allt}\\
+ W(u)|t_N(u)|&\le\e^{-4000L}
+                            &&(|u|\ge4\cdot10^6 L^2),\label{fart}
+\end{align}
+where $N_0\le N\le500L$. For instance in \eqref{farf} bound the
+logarithm by $100L+2\sqrt{\pi|u|}-\pi |u|/(6L)$. This decreases
+for $|u|\ge36L^2/\pi$ and is below $-14000L$ at $|u|=30000L^2$. In \eqref{fart} use
+$N+C\log N\le520L$.
+
+\subsection{A finite partition}
+Let $\alpha=1/(5\cdot10^6)$ and for integers $j$ with
+$|j|\le\lfloor60000L^2\rfloor$ put
+\[
+           \chi_j(z)=\sqrt{\frac{\alpha L}{\pi}}\int_j^{j+1}
+                         \exp(-\alpha L(z-v)^2)\,\dd v .
+\]
+These entire functions are nonnegative on the real axis and sum
+there to at most one. For $|u|\le30000L^2$ the omitted Gaussian
+tails give
+$0\le1-\sum_j\chi_j(u)\le\e^{-3000L}$.
+On $|\im z|\le H$ one has $|\chi_j(z)|\le\e^{2100L}$, and
+$|\chi_j(z)|\le\e^{-5800L}$ if also $|\re z-j|\ge D-2$.
+These follow by taking moduli, since
+$\alpha H^2=2000$ and $\alpha((D-3)^2-H^2)>5800$.
+
+Use \eqref{inverse} separately on each $R_j$. For either choice
+of $\ell$, put
+\[
+                 g(z)=\chi_j(z)\wt f(z)a_\ell(z).
+\]
+This function is holomorphic near $R_j$. It satisfies
+\begin{align}
+ |g(u)|&\le\e^{-.97 L} &&(|u-j|\le D,\ u\in\R),\label{tinyg}\\
+ |g(z)|&\le\e^{3300 L} &&(z\in R_j),\label{bigg}\\
+ |g(z)|&\le\e^{-4100 L} &&(z\in R_j,\ |\re z-j|\ge D-2).\label{edgeg}
+\end{align}
+For \eqref{tinyg} use admissibility and $W(j)/W(u)\le W(D)$.
+For the other bounds use \eqref{prepEst} and $W(j)\le\e^{900L}$.
+
+\begin{lemma}[Local approximation]\label{cauchy}
+The following holds for all sufficiently large $L$, uniformly in $j$
+and $g$. Let $|j|\le61000L^2$, and let $g$ be holomorphic near $R_j$ and
+satisfy \eqref{tinyg}--\eqref{edgeg}. Define $g_0(u)=g(u)$ for
+$|u-j|\le D$ on the real line and $0$ elsewhere. There is an
+exponential sum
+\[
+        E(u)=\sum_{i=1}^r c_i\e^{-\ii v_i u},\quad
+        r\le\e^{L/1000},\quad |v_i|\le L/10,\quad
+                                \sum_i |c_i|\le\e^{-.95L}
+\]
+with complex coefficients and real frequencies, satisfying
+$|E(u)-g_0(u)|\le\e^{-3000L}$ for $|u|\le 4\cdot10^6 L^2$.
+\end{lemma}
+
+\begin{proof}
+For real $u$, integrate $g(z)/(z-u)$ along the two horizontal
+edges of $R_j$, oriented as parts of the positive boundary, and
+divide by $2\pi\ii$. This function of $u$ differs from $g_0(u)$ by
+at most $C\e^{-4100L}$, uniformly even near an endpoint. Indeed each
+vertical side can be left in place or moved inwards by two so its
+real coordinate is at distance at least one from $u$. Cauchy's
+formula gives $g(u)$ or zero on the adjusted rectangle. Any change
+in this choice is bounded by \eqref{edgeg}, as are the integrals on
+the adjusted sides and the short pieces restoring the original
+horizontal edges.
+
+Let $Y=L/10$. For $\im z=\sigma H$, $\sigma\in\{1,-1\}$, use
+\[
+     \frac1{z-u}=-\ii\sigma\int_0^Y
+                      \e^{\ii\sigma(z-u)v}\,\dd v
+                           +O(H^{-1}\e^{-HY}) .
+\]
+The kernel error is at most $\e^{-10000L}$. Replace the integral
+by a positive quadrature on $[0,Y]$ exact for powers through
+$k=\lceil10^9 L^3\rceil$. There is such a rule with at most $k+1$
+nodes, since the normalized vector of moments is in the compact
+convex hull of the curve $v\mapsto(v,\ldots,v^k)$, $0\le v\le Y$,
+and Carath\'eodory's theorem applies.
+For $|u|\le4\cdot10^6 L^2$ we have $|z-u|\le10^7 L^2$ on both
+edges. The Taylor tail of the exponential on the quadrature interval
+is bounded by $\sum_{n>k}(10^6 L^3)^n/n!$. Since $n!\ge(n/\e)^n$,
+the quadrature error, at most $2Y$ times this tail, is below
+$\e^{-10000L}$ for large $L$. Multiplication by the bound
+\eqref{bigg} and integration over the two edges preserve the desired
+accuracy.
+
+The resulting terms have frequencies $\sigma v$ at the quadrature
+nodes. To estimate their coefficients, move each integral of
+$g(z)\e^{\ii\sigma zv}$ from the horizontal edge to the real
+midline. The exponential has modulus at most one during this
+move. The short connecting sides cost at most $2H\e^{-4100L}$,
+and the midline costs at most $2D\e^{-.97L}$. The weights of each
+quadrature sum to $Y$. This proves the required coefficient and
+cardinality bounds.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{synthesis}]
+For each $j$ apply Lemma~\ref{cauchy} to the two functions
+$\chi_j\wt f a_\ell$, $\ell=1,2$. Multiply the resulting sums by the corresponding
+$t_{N_\ell}(u)$ and add. We claim that the error in approximating
+$\chi_j(u)\wt f(u)$, multiplied by $W(u)$, is at most $\e^{-2500L}$
+on the whole real line.
+
+Indeed, on $|u|\le4\cdot10^6 L^2$ the approximation errors contribute
+at most $2\e^{-3000L+L/100}$ by \eqref{allt}. When $|u-j|\le D$
+the target identity follows from \eqref{inverse}. Outside this
+interval the target is bounded after weighting by
+$\e^{-5800L}\|f\|_{\G}$. For $|u|>4\cdot10^6 L^2$ use \eqref{farf}
+and \eqref{fart}, together with the coefficient bound of
+Lemma~\ref{cauchy}.
+
+There are $O(L^2)$ windows. Sum over them, using the partition
+estimate on $|u|\le30000L^2$ and \eqref{farf} beyond it.
+After changing sign we have approximated $-\wt f$ with weighted
+error at most $\e^{-2200L}$ by terms $c\e^{-\ii vu}t_N(u)$.
+Project any resulting transform $\psi$ to
+$(\psi(u)+\overline{\psi(-u)})/2$. Since $f,T_N$ are real and $W$ is
+even, this takes real parts of the coefficients without increasing
+the error.
+
+Normalize $P_N,Q_N$ by dividing by $1+q_N$ and multiply the real
+coefficients by this same factor. These normalized measures have
+minimum weight at least $\e^{-1000L}$ since $N\le500L$, and all
+the required geometric and moment properties with $d=m+1$. The absolute values of
+the coefficients sum to at most $O(L^2)\e^{-.95L}$. There are at
+most $\e^{L/100}$ terms. Discard coefficients smaller in absolute
+value than $\e^{-2000L}$. By \eqref{allt} this costs at most
+$\e^{-2000L+2L/100}$. We obtain \eqref{sizes} and \eqref{batch}
+by the Fourier translation identity. This proves
+Lemma~\ref{synthesis} and completes the proof of Theorem~\ref{main}.
+\end{proof}

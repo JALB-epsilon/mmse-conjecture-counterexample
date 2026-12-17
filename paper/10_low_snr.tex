@@ -1,0 +1,34 @@
+\section{Low-SNR resolution and a uniform order}
+
+The constants that vanished under flat agreement now measure
+the first difference between two curves. Keep the recursion
+\eqref{primitive} for an arbitrary pair of finite laws, including
+point masses, and put $d_j=F_j(0)-A'_j(0)$. The identity valid
+without a vanishing assumption is
+\[
+ E_sG_j=d_j E_s+s E_sG_{j+1}+s(E_s A_{j+1})'.
+\]
+On a sufficiently small real interval the residual for any fixed
+number of steps stays bounded as $s\downarrow0$. Integration and
+the exponential tail bound after \eqref{representation} therefore give
+the asymptotic expansion
+\begin{equation}\label{jets}
+ \Delta(s)=\tfrac12\sum_{j=0}^r d_j s^j+O(s^{r+1})\qquad(r\ge0).
+\end{equation}
+If all the $d_j$ vanish then condition~4 holds and the inputs are
+congruent. This proves the low-SNR asymptotic in Theorem~\ref{rates}.
+
+For each input use $N$ sites and $N$ weights, padding with zero weights
+as necessary. The sites need not be centered, since
+\eqref{representation}, the tail bound after it and \eqref{jets} hold for
+every translate. The coefficients $d_j$ are polynomial functions in the
+resulting $4N$ coordinates on the two mass-one hyperplanes. Indeed
+the mixed Taylor coefficients of $P_A$ at the origin are polynomial.
+The constant term of $P_{A,0}$ is one, so the coefficients of its
+reciprocal are polynomial as well. Differentiating in $z$ and
+removing a zero constant term before dividing by $z$ preserve this
+property in \eqref{primitive}. By the Hilbert basis theorem the
+ascending chain of ideals $(d_0,\ldots,d_r)$ in this coordinate ring
+stabilizes. At a point where $d_0,\ldots,d_{K(N)}$ vanish for a
+stabilization index $K(N)$, every $d_j$ vanishes. This proves the
+uniform bound.

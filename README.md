@@ -2,7 +2,9 @@
 
 **Jose Antonio Lara Benitez**
 
-[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX source](paper/mmse-conjecture.tex) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md) · [arXiv source](paper/mmse-conjecture-arxiv.zip)
+[Manuscript](paper/mmse-conjecture.pdf) · [LaTeX sources](paper/) · [Lean sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [Paper to Lean](verification/RESULTS.md) · [History](HISTORY.md) · [arXiv source](paper/mmse-conjecture-arxiv.zip)
+
+Manuscript revision [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3) includes the 31-page PDF, the arXiv source archive and the Lean proofs. The [history](HISTORY.md#manuscript-revisions) distinguishes the earlier drafts.
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
@@ -16,7 +18,7 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 **Entropy and finite samples.** The counterexamples have equal entropy at every positive time along Gaussian heat flow. Infinitely many heat times identify a finite reference among compactly supported laws. For laws on at most three sites, nine is the sharp almost-everywhere sampling threshold. The appendix gives explicit rational certificates for the three-site results.
 
-**Origin of the construction.** I have been studying for some time when scalar observations determine a probability law. The idea of cancelling errors across scales while preserving positive masses came from my [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988). [Section 1.4](paper/mmse-conjecture.tex#L313-L380) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted that idea to MMSE.
+**Origin of the construction.** I have been studying for some time when scalar observations determine a probability law. The idea of cancelling errors across scales while preserving positive masses came from my [Gaussian counterexample for absolute moments of partial sums](https://arxiv.org/abs/2612.20988). [Section 1.4](paper/01_introduction.tex#L229-L294) and the [comparison below](#connection-to-the-gaussian-counterexample) explain how I adapted that idea to MMSE.
 
 ## Finite laws and earlier results
 
@@ -26,7 +28,7 @@ is the minimum mean-square error at signal-to-noise ratio $s$. [Guo, Wu, Shamai 
 
 ## Reading the proofs
 
-The [manuscript](paper/mmse-conjecture.pdf) and [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) use the same [LaTeX source](paper/mmse-conjecture.tex). Section 15 identifies the 483 Lean source files by their [SHA-256 digest](verification/full/evidence/kernel.txt), which begins with `c24b7cdc89dab874`. The [verification history](HISTORY.md#source-and-archive-identity) gives the complete digests of the sources and the ZIP.
+The [manuscript](paper/mmse-conjecture.pdf) and [arXiv ZIP](paper/mmse-conjecture-arxiv.zip) use the same [LaTeX files](paper/). Section 15 identifies the 483 Lean source files by their [SHA-256 digest](verification/full/evidence/kernel.txt), which begins with `c24b7cdc89dab874`. The [verification history](HISTORY.md#source-and-archive-identity) gives the complete digests of the sources and the ZIP.
 
 The [guide to the 19 numbered results](verification/RESULTS.md) links each theorem, corollary, proposition and lemma to its formal argument and records differences in the intermediate bounds and hypotheses. The [statement guide](verification/translation/README.md) compares the published conjecture with two Lean formulations. The [first](verification/translation/PublishedQuestion.lean) uses conditional expectation in separate Gaussian channels. The [second](verification/translation/SourceClaim.lean) minimizes the loss over all Borel estimators. Both formulations use the same counterexample. The [direct disproof](verification/translation/PublishedVerdict.lean) invokes only the countable witness theorem from the library.
 
@@ -114,11 +116,30 @@ To replay the two formulations of the original conjecture, run `python3 verifica
 
 The [combined replay](verification/full/README.md) covers **483 proof modules**. These comprise the 465 library modules, six supplements, five modules for the two formulations of the conjecture, and seven more files covering high moments, analytic estimates and a second calculation of minimum risk. A separate export includes every safe declaration, including private lemmas and generated proofs.
 
-The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse. The self-contained LaTeX file includes the bibliography.
+The [verification guide](verification/README.md) describes Lean4Lean and the separate checks of the public-theorem export with Nanoda, con-ron and con-leche. The [notice](NOTICE) records reuse.
 
 The [independent restatement](verification/Restatement.lean) gives a counterexample on one probability space. The [forward implication](verification/Direct.lean) uses nonnegative SNRs and the original order of the laws. The [estimator formulation](verification/AllDecoders.lean) takes the minimum over every Borel decoder, including decoders of infinite risk. [Theorem 1](verification/TheoremOne.lean) fixes one countably carried pair before quantifying over the smoothing parameter. The same file verifies the rescaling of ambiguous tuples with conditional expectations.
 
 Two further checks cover the [Gaussian equality case at one positive SNR](verification/GaussianExtremality.lean) in Section 1.4 and the [pointwise and integrated residue estimates](verification/ResidueCheck.lean) in Section 5.3. All six files use the library and are separate from the 465 project modules.
+
+## Manuscript files
+
+The [master file](paper/mmse-conjecture.tex) loads twenty numbered files, from the [abstract](paper/00_abstract.tex) through the [references](paper/19_references.tex). To build the paper from the repository, run
+
+```sh
+cd paper
+latexmk -pdf mmse-conjecture.tex
+```
+
+The [arXiv archive](paper/mmse-conjecture-arxiv.zip) contains these same 21 files at the top level. The bibliography is included. The repository PDF was compiled with pdfLaTeX from the extracted archive.
+
+To check the advertised revision in a clean clone, run the following command from the repository root.
+
+```sh
+python3 verification/release.py --zip paper/mmse-conjecture-arxiv.zip
+```
+
+This compares local and GitHub main with the annotated tag in [CITATION.cff](CITATION.cff), checks the manuscript files against the ZIP and verifies the recorded digests. Replace the ZIP path to check a separate copy. Use `--local` for an offline comparison of the local refs and files.
 
 ## Citation
 
@@ -130,4 +151,4 @@ The Lean and Python files are licensed under the [Apache License, Version 2.0](L
 
 ## AI assistance
 
-I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the original Lean library from source and supplied a separate formal statement of the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments and statement on AI use](paper/mmse-conjecture.tex#L2439-L2451) on page 30.
+I used large language models extensively throughout this work. Their help made it possible for me to turn the idea from my Gaussian counterexample into a proof of Theorem 1. I used OpenAI’s Astra, OpenAI Codex and Anthropic’s Claude Fable to develop and check the mathematics. I relied heavily on Codex to formalize proofs in Lean, write verification scripts, and draft and revise the paper. Claude Fable 5.2 rebuilt the original Lean library from source and supplied a separate formal statement of the negation of the conjecture. I take full responsibility for the results and their presentation. See the [acknowledgments](paper/17_acknowledgments.tex) and [statement on AI use](paper/18_ai_use.tex) on page 30.

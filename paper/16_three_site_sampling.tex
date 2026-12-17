@@ -1,0 +1,453 @@
+\appendix
+
+\section{Sharp sampling for three-site laws}\label{three-atoms}
+
+For laws on at most three sites, Koide's bound
+\cite[Theorem~8.3]{koide} in Theorem~\ref{design} gives simultaneous
+identification up to congruence at almost every tuple of nine
+positive levels. We show that nine is sharp for this
+almost-everywhere assertion.
+
+Call a tuple of positive levels \emph{ambiguous} if two incongruent
+laws, each with exactly three sites, have the same MMSE at all its
+entries. The pair may depend on the tuple.
+
+\begin{samepage}
+\begin{theorem}[Three sites]\label{three-sharp}
+Let $U$ be any neighborhood of zero in $\R$.
+\begin{enumerate}
+\item Every tuple of at most seven positive levels is ambiguous.
+\item A nonempty open subset of $\{0<t_1<\cdots<t_8\}$ consists
+entirely of ambiguous tuples.
+\end{enumerate}
+In both assertions the two supports can be required to lie in $U$. The
+open set in part~2 then depends on $U$.
+With unrestricted supports, every common positive multiple of an
+ambiguous tuple is ambiguous.
+\end{theorem}
+\end{samepage}
+
+Thus the least size of a design that works for all laws on at most
+three sites lies in $\{8,9\}$. The assertion that Lebesgue almost
+every positive $q$-tuple identifies the entire class holds exactly
+when $q\ge9$. Indeed part~1 excludes $q\le7$, the open set in part~2
+excludes $q=8$, and for $q\ge9$ one can use the first nine entries.
+
+The next proposition uses the pair of Koide
+\cite[Proposition~12.2]{koide}. We certify it in Jacobi coordinates
+to obtain the nonsingular derivative needed for the seven prescribed
+levels in Theorem~\ref{three-sharp}.
+
+\begin{prop}[Order at zero]\label{three-order}
+There are incongruent three-site laws of mean zero and variance one
+for which
+\[
+ \lim_{s\downarrow0}\frac{M_X(s)-M_Y(s)}{s^8}=\gamma,
+ \qquad -139<\gamma<-138 .
+\]
+In particular, any uniform order $K(3)$ in Theorem~\ref{rates}
+satisfies $K(3)\ge8$.
+\end{prop}
+
+Our construction uses two pairs of laws. At the first pair, the
+eight matching coefficients of degrees zero through seven give
+seven independent equations. Perturbing these equations gives exact
+matches at seven prescribed levels. At the second pair, we can
+match six low levels while varying the difference of the two minimum
+spacings. Its sign determines which input has larger MMSE at high
+levels. A common dilation supplies the last parameter.
+
+\subsection{Coordinates and Taylor coefficients}\label{three-jets}
+
+For $a,c\in\R$ and $b>0$ let $X_{a,b,c}$ have the spectral measure
+at the first coordinate of
+\[
+ J=\begin{pmatrix}
+  0&1&0\\ 1&a&\sqrt b\\ 0&\sqrt b&c
+ \end{pmatrix}.
+\]
+Its characteristic polynomial and the probabilities of its sites are
+\begin{align*}
+ G_{a,b,c}(t)&=(t-c)(t^2-at-1)-bt,\\
+ p_{a,b}(t)&=\frac{b}{W_{a,b}(t)},\qquad
+ W_{a,b}(t)=b(1+t^2)+(t^2-at-1)^2.
+\end{align*}
+Indeed any eigenvector has nonzero first coordinate. Normalizing this
+coordinate to one gives the vector
+$(1,t,(t^2-at-1)/\sqrt b)$. Thus each eigenspace is one-dimensional,
+and the spectral theorem gives three distinct real roots with the
+stated positive probabilities. The sites and masses are smooth
+functions of the parameters locally.
+
+Write $m_n=(J^n)_{11}$. The moments can be computed without square
+roots. Start with $(u_0,v_0,w_0)=(1,0,0)$ and use
+\begin{equation}\label{three-moments}
+ (u_{n+1},v_{n+1},w_{n+1})
+     =(v_n,u_n+a v_n+b w_n,v_n+c w_n),\qquad m_n=u_n .
+\end{equation}
+In fact $J^n(1,0,0)^{\mathsf T}=(u_n,v_n,\sqrt b\,w_n)^{\mathsf T}$.
+In particular $m_1=0$, $m_2=1$ and $m_3=a$.
+
+Let $C_j(a,b,c)$ denote the coefficient of $s^j$ in the expansion
+at zero of $M_{X_{a,b,c}}(s)$. We give a short recurrence for the
+polynomials needed below. Write $\phi$ for the standard normal
+density. For $X=X_{a,b,c}$ put
+\[
+ A(\lambda,z)=\E\,\e^{\lambda Xz-\lambda^2X^2/2},\qquad
+ B(\lambda,z)=\E[X\e^{\lambda Xz-\lambda^2X^2/2}].
+\]
+As in \eqref{representation}, the output density at $z$ is $\phi(z)A$
+and the posterior mean is $B/A$. Since $\E X^2=1$, for $\lambda>0$
+we obtain
+\[
+ M_X(\lambda^2)=1-\int_\R\frac{B(\lambda,z)^2}{A(\lambda,z)}
+                              \phi(z)\dd z .
+\]
+Reflection of $z$ gives the same formula for negative $\lambda$,
+and at zero it follows from $\E X=0$.
+The integral is smooth jointly in $\lambda,a,b,c$. Locally, a single
+positive mass gives $A\ge c_1\e^{-c_2|z|}$ with $c_1,c_2>0$.
+All derivatives of the quotient of any fixed order are therefore
+bounded by $C\e^{C|z|}$. Smoothness follows by integration against
+$\phi$, and evenness gives expansions to every finite order in $s$.
+
+Let $H_0=1$, $H_1=z$ and $H_{n+1}=zH_n-nH_{n-1}$ be the Hermite
+polynomials. Since $\e^{tz-t^2/2}=\sum_n H_n(z)t^n/n!$, the
+$n$th derivatives of $A,B$ at $\lambda=0$ are $A_n=m_nH_n$ and
+$B_n=m_{n+1}H_n$. Write $L_n$ for the corresponding derivatives of
+$B^2/A$. Differentiating $A(B^2/A)=B^2$ and using $A_0=1$ gives
+\begin{align}
+ L_n&=\sum_{i=0}^n\binom ni B_iB_{n-i}
+           -\sum_{i=1}^n\binom ni A_iL_{n-i},\label{three-rec}\\
+ C_j&=\mathbf 1_{\{j=0\}}-\frac{\E L_{2j}(Z)}{(2j)!},
+       \qquad Z\sim N(0,1).\label{three-coeff}
+\end{align}
+In particular $C_0=1$, $C_1=-1$ and $C_2=1-a^2/2$.
+
+\subsection{Two regular zeros}\label{three-contacts}
+
+Take two triples $(a,b,c)$ and $(a,d,e)$ with common third moment
+and write
+\[
+ D_j=C_j(a,b,c)-C_j(a,d,e).
+\]
+The first three differences vanish identically. Put
+$G_L=G_{a,b,c}$, $G_R=G_{a,d,e}$ and define two polynomial maps,
+with subscripts indicating their dimensions,
+\begin{align}
+ F_5(a,b,c,d,e)&=(D_3,D_4,D_5,D_6,D_7),\label{three-five}\\
+ F_9(a,b,c,d,e,u,v,x,y)
+   &=\big(D_3,D_4,D_5,D_6,G_L(u),G_L(v),\notag\\[-2pt]
+   &\hspace{50pt}G_R(x),G_R(y),(v-u)-(y-x)\big).\label{three-nine}
+\end{align}
+
+\begin{lemma}\label{three-regular}
+Both maps have zeros with invertible derivative and $a,b,d>0$.
+The zeros can be chosen with the following properties.
+\begin{enumerate}
+\item At the zero of $F_5$ one has $-139<D_8<-138$.
+\item At the zero of $F_9$ one has $D_7<0$. The sites $u<v$ and
+$x<y$ are the unique closest pairs in their respective laws, with
+equal spacing and
+\begin{equation}\label{three-product}
+ p_{a,b}(u)p_{a,b}(v)>p_{a,d}(x)p_{a,d}(y).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+We give the rational certificates in Section~\ref{three-cert}.
+The zero of $F_5$ proves Proposition~\ref{three-order}. Indeed
+\eqref{three-coeff} gives a difference $D_8s^8+O(s^9)$.
+Its nonzero leading coefficient rules out congruence.
+
+\subsection{Replacing coefficients by samples}\label{three-interpolate}
+
+For $r>0$ set $\eta=(r,h,a,b,c,d,e)$ and take the pair
+\[
+ X_\eta=rX_{a+h,b,c},\qquad Y_\eta=X_{a,d,e}.
+\]
+We use the identity
+\begin{equation}\label{three-scale}
+ M_{\sigma X}(s)=\sigma^2 M_X(\sigma^2s)\qquad(\sigma>0),
+\end{equation}
+which follows from the conditional expectation definition. For the
+difference $\Delta_\eta=M_{X_\eta}-M_{Y_\eta}$ let
+\[
+ c_j=r^{2j+2}C_j(a+h,b,c)-C_j(a,d,e),\qquad
+ E_\eta(s)=(1+(r^2+1)s)\Delta_\eta(s).
+\]
+Then $c_j$ is the coefficient of $s^j$ in $\Delta_\eta$. Write
+$e_j$ for the corresponding coefficient in $E_\eta$. We have
+\begin{equation}\label{three-triangular}
+ e_0=r^2-1,\qquad e_j=c_j+(r^2+1)c_{j-1}\quad(j\ge1).
+\end{equation}
+The factor defining $E_\eta$ removes the degree-one term, since
+$c_1=1-r^4$. Also $e_2=-ah-h^2/2$ on the slice $r=1$.
+
+Denote by $\eta_5$ and $\eta_9$ the parameters obtained from the
+respective zeros of Lemma~\ref{three-regular} by taking $r=1$,
+$h=0$ and retaining $a,b,c,d,e$. Near $\eta_9$ continue $u,v$ as
+roots of $G_{a+h,b,c}$ and $x,y$ as roots of $G_{a,d,e}$. Simplicity
+gives smooth branches. The strict spacing inequalities persist, so
+\[
+ g(\eta)=(y-x)-r(v-u)
+\]
+is the minimum spacing of $Y_\eta$ minus that of $X_\eta$.
+The maps
+\begin{equation}\label{three-inverse}
+ \eta\longmapsto(e_0,e_2,e_3,e_4,e_5,e_6,e_7),\qquad
+ \eta\longmapsto(e_0,e_2,e_3,e_4,e_5,e_6,g)
+\end{equation}
+vanish at $\eta_5,\eta_9$, respectively, with invertible derivatives.
+Indeed a kernel vector has $\dot r=0$ by the first row, then
+$\dot h=0$ by the second, since $a>0$. On this subspace the remaining
+coefficient rows give $\dot D_3,\dot D_4,\ldots$ by the triangular
+relation \eqref{three-triangular}, starting with $\dot D_2=0$.
+For the first map the five remaining coordinates therefore lie in
+the kernel of $F_5'$. For the second map append to these coordinates
+the differentials of the four root branches. The resulting vector
+annihilates all rows of $F_9'$, including the last one by $\dot g=0$.
+Lemma~\ref{three-regular} now gives the assertion.
+
+Let $m=6$ or $7$ and $I_m=\{0,2,\ldots,m\}$. At distinct positive
+levels $\tau_1,\ldots,\tau_m$ the matrix
+$V=(\tau_i^j)_{1\le i\le m,\,j\in I_m}$ is invertible. Indeed a
+polynomial of degree at most $m$ with these roots is a multiple of
+$\prod_i(s-\tau_i)$. Its linear coefficient can vanish only for the
+zero multiple since $\sum_i\tau_i^{-1}>0$.
+For $j\in I_m$ define
+\begin{equation}\label{three-project}
+ R_j(\lambda,\tau,\eta)
+     =\lambda^{-2j}\sum_{i=1}^m(V^{-1})_{ji} E_\eta(\lambda^2\tau_i)
+     \qquad(\lambda\ne0).
+\end{equation}
+Each row extends smoothly across $\lambda=0$ with value $e_j$.
+In fact the numerator is jointly smooth by Section~\ref{three-jets}
+and smooth dependence of $V^{-1}$. Its Taylor polynomial through
+degree $2m$ in $\lambda$ is exactly $\lambda^{2j}e_j$ by $e_1=0$.
+For $j>0$ Taylor's formula with integral remainder at order $2j-1$
+gives smooth divisibility by $\lambda^{2j}$ jointly in all
+parameters. For $\lambda\ne0$ vanishing of all the rows is
+equivalent to $\Delta_\eta(\lambda^2\tau_i)=0$ for every $i$.
+
+\begin{proof}[Proof of Theorem~\ref{three-sharp}, part~1]
+Enlarge the set of distinct prescribed levels to seven distinct
+positive levels $\tau_i$. Use $m=7$ in \eqref{three-project}.
+At $\lambda=0$ the row map is the first map in
+\eqref{three-inverse}. The implicit function theorem gives a smooth
+$\eta(\lambda)$ near $\lambda=0$
+such that $\eta(0)=\eta_5$ and all seven rows vanish. For small
+$\lambda>0$, the laws of $\lambda X_{\eta(\lambda)}$ and
+$\lambda Y_{\eta(\lambda)}$ agree in MMSE at the prescribed levels
+by \eqref{three-scale}. Their supports lie in $U$ for small enough
+$\lambda$ by local boundedness of the sites. The original difference
+$\Delta_{\eta_5}$ is nonzero at some fixed positive level by
+Proposition~\ref{three-order}. Continuity preserves this strict
+inequality near $\eta_5$, so the laws remain incongruent after
+dilation.
+\end{proof}
+
+\subsection{Two additional levels}\label{three-edges}
+
+We first record how a unique closest pair determines the leading
+MMSE at high levels. For sites $x_1<\cdots<x_n$ with masses $p_i$,
+suppose the shortest spacing $\delta$ is unique and its endpoints
+have masses $p,q$. Then
+\begin{equation}\label{three-leading}
+ \lim_{s\to\infty}\sqrt s\,\e^{s\delta^2/8}M_X(s)
+          =\frac{\pi}{\sqrt{2\pi}}\,\delta\sqrt{pq}.
+\end{equation}
+Indeed set $f_i(z)=p_i\phi(z-\sqrt s\,x_i)$. Expanding the
+conditional variance gives
+\[
+ M_X(s)=\sum_{i<j}(x_j-x_i)^2
+                  \int_\R\frac{f_i(z)f_j(z)}{\sum_k f_k(z)}\dd z .
+\]
+For one summand write $\ell=x_j-x_i$ and substitute
+$z=\sqrt s\,(x_i+x_j)/2+t/\sqrt s$. After multiplication by
+$\sqrt s\,\e^{s\ell^2/8}$ its integrand in $t$ is bounded above by
+\[
+ \frac{\ell^2}{\sqrt{2\pi}}\,
+ \frac{p_i p_j}{p_i\e^{-\ell t/2}+p_j\e^{\ell t/2}} .
+\]
+This follows by keeping only $f_i+f_j$ in the denominator and
+using $\e^{-t^2/(2s)}\le1$. For the shortest pair, every other
+site is strictly farther from its midpoint, so the bound is also
+the pointwise limit. It integrates to
+$\pi\ell\sqrt{p_i p_j}/\sqrt{2\pi}$ by the substitution
+$w=\e^{\ell t/2}\sqrt{p_j/p_i}$. All longer pairs vanish at the
+scale in \eqref{three-leading}. Dominated convergence proves
+the formula.
+
+We will use the Poincar\'e--Miranda theorem in dimension two and
+include a proof. Let $f,g$ be
+continuous on a closed rectangle,
+with $f<0$ on the left and $f>0$ on the right, and $g<0$ on the
+bottom and $g>0$ on the top. If they have no common zero, then
+$\min(|f|+|g|)>0$. On a sufficiently fine rectangular grid put
+$F=\mathbf 1_{\{f>0\}}$, $G=\mathbf 1_{\{g>0\}}$ at the vertices.
+Uniform continuity makes at least one of $F,G$ constant on the
+four vertices of each cell. At a given vertex, either $|f|$ or
+$|g|$ is at least half the positive minimum, and each function
+varies by less than this within a cell. Give an edge from
+$P$ to $Q$ the value $G(P)(F(Q)-F(P))$. The sums along the two
+paths from the lower left to the upper right of a cell are equal.
+They vanish when $F$ is constant and telescope when $G$ is constant.
+Summing across a row gives equal horizontal sums at successive
+heights, since the two outside vertical edges contribute zero.
+The bottom sum is zero and the top sum is one, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{three-sharp}, part~2]
+At $\eta_9$ the MMSE difference is $D_7s^7+O(s^8)$ at zero, with
+$D_7<0$. The spacings agree, so \eqref{three-product} and
+\eqref{three-leading} give a positive difference at all sufficiently
+large levels. Fix
+$0<s_-<s_+$ such that
+\begin{equation}\label{three-cross}
+ \Delta_{\eta_9}(s_-)<0<\Delta_{\eta_9}(s_+).
+\end{equation}
+
+Use $m=6$ in \eqref{three-project} and fix
+$\tau^0=(1,2,\ldots,6)$. By invertibility of the derivative of
+the second map in \eqref{three-inverse}, the equations
+\[
+ R_j(\lambda,\tau,\eta)=0\quad(j\in I_6),\qquad g(\eta)=w
+\]
+have a smooth local solution $\eta=\eta(\lambda,\tau,w)$ with
+$\eta(0,\tau^0,0)=\eta_9$. Choose $\epsilon>0$ small enough that
+this solution exists near the segment $\{(0,\tau^0,w):|w|\le\epsilon\}$
+and both strict signs in \eqref{three-cross} persist there.
+
+At $\eta_-=\eta(0,\tau^0,-\epsilon)$ the second law has smaller
+minimum spacing. At $\eta_+=\eta(0,\tau^0,\epsilon)$ the first
+has smaller minimum spacing. Formula~\eqref{three-leading} gives
+$\Delta_{\eta_-}(s)<0<\Delta_{\eta_+}(s)$ for all sufficiently
+large $s$. Choose $T>1$ so that
+\begin{equation}\label{three-far}
+ \Delta_{\eta_-}(\rho T)<0<\Delta_{\eta_+}(\rho T)
+                     \qquad(s_-\le\rho\le s_+).
+\end{equation}
+This step uses only the two fixed pairs $\eta_-,\eta_+$.
+
+For $(\lambda,\tau,t_7,t_8)$ close to $(0,\tau^0,1,T)$, consider
+the rectangle $s_-\le\rho\le s_+$, $|w|\le\epsilon$. On it put
+\[
+ \eta'=\eta(\lambda\sqrt\rho,\tau,w),\qquad
+ f_i(\rho,w)=\Delta_{\eta'}(\rho t_i)\quad(i=7,8).
+\]
+At $(0,\tau^0,1,T)$ we have $\eta'=\eta(0,\tau^0,w)$ independently
+of $\rho$. Thus $f_7$ has opposite signs at $\rho=s_-,s_+$ by the
+choice of $\epsilon$, and $f_8$ has opposite signs at
+$w=-\epsilon,\epsilon$ by \eqref{three-far}. By compactness all four strict signs persist
+for nearby tuples, as does $\Delta_{\eta'}(s_-)<0$ on the whole
+rectangle. The preceding rectangle argument gives a common zero
+$(\rho,w)$.
+
+For $\lambda>0$ the six projected equations at this zero give
+$\Delta_{\eta'}(\rho\lambda^2\tau_i)=0$. Thus the pair
+$\sqrt\rho\,X_{\eta'}$, $\sqrt\rho\,Y_{\eta'}$ agrees in MMSE at
+\[
+ (\lambda^2\tau_1,\ldots,\lambda^2\tau_6,t_7,t_8)
+\]
+by \eqref{three-scale}. The strict inequality at $s_-$ before
+dilation proves incongruence. Fixing any sufficiently small positive
+$\lambda$ and varying $(\tau,t_7,t_8)$ near $(\tau^0,1,T)$ gives
+a nonempty open set of strictly increasing tuples.
+
+We may shrink the parameter neighborhood to have compact closure
+inside the region of the construction. All sites are then bounded
+uniformly, including the factor $\sqrt\rho$. A further common
+dilation by a fixed sufficiently small $\sigma>0$ places both supports
+in $U$. By \eqref{three-scale} it divides every observation level
+by $\sigma^2$, preserving openness. The same identity for arbitrary
+$\sigma>0$ proves the assertion about common positive multiples.
+\end{proof}
+
+\subsection{Rational certificates}\label{three-cert}
+
+\begin{proof}[Proof of Lemma~\ref{three-regular}]
+Use the sup norm and its induced matrix norm, the maximum absolute
+row sum. For $F=(f_1,\ldots,f_n)=F_n$ from \eqref{three-five} or
+\eqref{three-nine} take the center $q=q_n$ given by the integers below.
+\[
+\begin{array}{c|r|r}
+ &10^{12}q_5&10^{12}q_9\\ \hline
+ a& 423012229028& 147607693886\\
+ b&2053063769382&2228823046395\\
+ c&2332527458924&1542350509739\\
+ d&1589057538802&1727600891016\\
+ e&-528393903177&-1269762968943
+\end{array}
+\qquad
+\begin{array}{c|r}
+ &10^{12}q_9\\ \hline
+ u&-1357577363962\\
+ v&434840237540\\
+ x&-2188879379921\\
+ y&-396461778419
+\end{array}
+\]
+Write $J_0=F'(q)$ and $P=J_0^{-1}$. For a polynomial
+$L=\sum_\alpha L_\alpha X^\alpha$ put
+\[
+ B_k(L)=\sum_{|\alpha|\ge k}|L_\alpha|\,
+        \frac{|\alpha|!}{(|\alpha|-k)!}\,3^{|\alpha|-k}.
+\]
+This bounds the sum of the absolute values of the ordered partial
+derivatives of order $k$ on $[-3,3]^n$. The following bounds use
+rational arithmetic.
+\begin{equation}\label{three-bounds}
+\begin{array}{c|c|c}
+ & n=5 & n=9\\ \hline
+ \det J_0&(-23,-22)&(-91,-90)\\
+ \|P\|_\infty & <205 & <89\\
+ \|P F(q)\|_\infty & <10^{-12} & <10^{-12}\\
+ \max_i B_2(f_i)& <17\,000\,000 & <520\,000
+\end{array}
+\end{equation}
+For the probability comparison set
+\[
+ L_*=b^2W_{a,d}(x)W_{a,d}(y)-d^2W_{a,b}(u)W_{a,b}(v).
+\]
+The remaining evaluations give
+\begin{equation}\label{three-checks}
+ -138.10<D_8(q_5)<-138.09,\quad
+ -5<D_7(q_9)<-4,\quad
+ 274<L_*(q_9)<275.
+\end{equation}
+Each of these three polynomials has $B_1<3\cdot10^8$.
+
+For reproducibility, compute $m_0,\ldots,m_{17}$ by
+\eqref{three-moments} and $H_0,\ldots,H_{16}$ by their recurrence.
+In \eqref{three-rec} use polynomial arithmetic in $a,b,c,z$ up
+to $n=16$. In \eqref{three-coeff} replace each $z^{2i}$ by
+$(2i)!/(2^i i!)$ and each odd power by zero. Subtract a copy with
+$b,c$ replaced by $d,e$ and collect equal monomials before computing
+$B_k$. For the first three rows of \eqref{three-bounds}, form
+$J_0$ by differentiating these polynomials and the displayed cubic
+and spacing equations. Row reduction of $(J_0\mid I\mid F(q))$
+over the rationals gives $(I\mid P\mid P F(q))$. The product of the pivots,
+with one sign reversal per row exchange, gives the determinant.
+
+Both closed cubes $\|X-q\|_\infty\le r_0=10^{-11}$ lie in
+$[-3,3]^n$. On either cube the map $X\mapsto X-PF(X)$ has
+derivative norm bounded by
+\[
+ \|P\|_\infty\,r_0\max_i B_2(f_i)<1/20.
+\]
+Its displacement at the center is less than $r_0/10$. It is
+therefore a contraction of the cube into itself. The fixed point
+is a zero of $F$, and the derivative of $F$ is invertible throughout
+the cube since $\|I-PF'(X)\|_\infty<1$. Both cubes have $a,b,d>0$.
+The three values in \eqref{three-checks} change by less than
+$3\cdot10^{-3}$, proving the required signs and the interval for
+$D_8$. In particular $L_*>0$ gives \eqref{three-product} after
+division by the four positive denominators.
+
+Finally, on the nine-dimensional cube $v-u>1$, $y-x>1$,
+$a+c-3v>0.3$ and $a+e-3y>0.06$ by the table. At the zero of $F_9$
+the third root of $G_L$ is $a+c-u-v$ by the trace. Its distance to the
+right of $v$ exceeds $v-u$ by $a+c-3v$. The corresponding excess
+for the other law is $a+e-3y$. This proves the strict closest-pair
+assertions, and the last row of $F_9$ gives equal spacings.
+\end{proof}

@@ -1,0 +1,48 @@
+\section{Simultaneous finite sampling}
+
+Theorem~\ref{finite} rules out identical curves for any fixed pair
+of incongruent finite laws. For Theorem~\ref{design} we need one
+tuple of levels that works for all such pairs within the support
+bounds. We estimate the dimension of the set of failing tuples.
+
+Consider an open parameter domain $U\subset\R^D$ and a smooth
+function $F:U\times(0,\infty)\to\R$ analytic in its second variable.
+For a positive integer $q$ let $\mathcal B$ consist of the tuples
+$(s_1,\ldots,s_q)\in(0,\infty)^q$ for which some $p\in U$ satisfies
+\[
+ F(p,\cdot)\not\equiv0,\qquad F(p,s_i)=0\quad(1\le i\le q).
+\]
+Then $\dim_{\rm H}\mathcal B\le D$. Indeed, stratify the incidence
+set of all such $(p,s_1,\ldots,s_q)$ by the exact orders $l_i$ of
+the zeros, finite and positive by analyticity. At each point of a
+stratum the equations
+$\partial_s^{l_i-1}F(p,s_i)=0$ have invertible diagonal derivative
+in the $q$ sample variables. The implicit function theorem puts the
+stratum locally in a smooth graph over $p$. Second countability and
+local Lipschitz continuity bound the Hausdorff dimension of its
+projection by $D$. There are countably many order vectors. In
+particular $\mathcal B$ has Lebesgue measure zero for $q>D$.
+Sontag's theorem assumes a jointly analytic family. Here we use
+analyticity in the sample variable and smooth dependence on the
+parameters, including at coincident sites.
+
+For a law with at most $N$ atoms fix the first site at zero by
+translation and use $N-1$ free sites and $N-1$ probabilities.
+The remaining probability is determined by normalization. Require
+all probabilities to be positive and allow repeated sites, so that
+splitting masses represents every smaller support. In these
+coordinates the MMSE is jointly smooth for $s>0$. In the Gaussian
+observation coordinate $y$, each term after removing the standard
+normal density is built from
+$p_i\exp(\sqrt s\,x_i y-sx_i^2/2)$ and powers of $x_i$. Locally in
+the parameters and $s$, every derivative of fixed order is bounded
+by $C\e^{C|y|}$, with $C$ depending on the order. Indeed one
+positive term bounds the denominator from below by
+$c\e^{-C|y|}$, and differentiation gives only polynomial factors
+and further products and quotients. The standard normal density
+then permits all differentiations under the integral.
+
+Apply the dimension bound to the difference of two responses with
+$D=2N+2M-4$. Theorem~\ref{finite} ensures nontriviality for every
+incongruent pair. Fixing the first law reduces $D$ to $2M-2$.
+This proves Theorem~\ref{design}.

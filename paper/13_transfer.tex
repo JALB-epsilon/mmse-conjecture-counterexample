@@ -1,0 +1,117 @@
+\section{From flatness to equality of curves}\label{transfersec}
+
+For a general compact support we can no longer isolate two atoms
+at its extremes. Under flat agreement the local argument in
+Section~\ref{contoursec} gives a primitive on each bounded interval
+of the real axis for sufficiently small nonzero $s$.
+We use it to prove Theorem~\ref{propagation} by letting the interval
+grow. For either law define the
+vector $P_A$ as in \eqref{representation}, using an integral for
+an infinite support. Abbreviate $Q_A(s,z)=\loss(P_A(s,z))$.
+The argument uses a growth bound and joint holomorphy. Near each real $a\ge0$ there
+exist $d,C>0$ and $B\ge0$ with $2aB<1$ such that
+\begin{equation}\label{analyticcontrol}
+ |Q_A(s,z)|\le C\e^{Bz^2}\qquad (|s-a|\le d,\ z\in\R),
+\end{equation}
+and $Q_A$ is jointly holomorphic near every point of this set.
+At $a>0$ this gives real analyticity of $M_A$. Shrink $d$ so
+$\re(1/(2s))>B$ by a uniform positive amount, and integrate
+\eqref{representation}.
+
+For $|X|\le R$, the three coordinates are entire by local uniform
+domination. The terms in $P_{A,0}$ have phases within
+$[-\pi/3,\pi/3]$ for real $z$ and small $|\im s|$.
+Their real parts dominate half their moduli. The two higher
+coordinates are bounded by the integrals of these moduli times
+$R$ and $R^2$ respectively. Thus $|Q_A(s,z)|\le C\e^{R|z|}$ locally
+in $s$, implying \eqref{analyticcontrol} with any small $B>0$.
+
+A Gaussian component with mean $v$ and variance $b$ contributes
+to $P_{A,0}$, before multiplication by its weight, the function
+\[
+     (1+bs)^{-1/2}
+        \exp\left(\frac{bz^2+2vz-sv^2}{2(1+bs)}\right).
+\]
+Take the disc small enough that $\re(1+bs)>0$ for every component.
+Local uniform domination then gives the other two coordinates by
+differentiating in $z$. Take the branch positive at $s=a$ and
+combine identical components.
+For $z\to+\infty$ the component with largest variance and,
+among those, largest mean dominates. For $z\to-\infty$ take the
+smallest mean at the largest variance. Indeed $b/(1+ba)$ is
+strictly increasing in $b$, and the linear coefficients at a tie
+are ordered by $v$. These strict comparisons of real parts persist
+on a sufficiently small disc about $a$. In either tail, the modulus
+of the leading weighted term exceeds twice the sum of remaining
+moduli. On the intervening compact real segment, positivity at
+$a$ ensures nonvanishing after shrinking the disc. The two
+derivatives cost at most $C(1+z^2)$ relative to the leading term,
+and the squared first derivative has the same polynomial cost
+after division. Choose $B$ strictly larger than the largest
+$b/(2(1+ba))$ with $2aB<1$. Reducing the disc again absorbs the
+polynomial and linear exponential factors. This proves
+\eqref{analyticcontrol}.
+
+\begin{proof}[Proof of Theorem~\ref{propagation}]
+Use the even difference $F$ defined before \eqref{flat}. Choose a common disc of radius $d$ at zero and
+common bounds $B,C$ for $F$. For small positive $s$, the tails
+of the Gaussian integral outside $[-r,r]$ are exponentially small
+in $1/s$ for each fixed $r>0$. Hence \eqref{flatcurve} gives
+\eqref{flat}. The constants removed in \eqref{primitive} vanish
+by the proof of Lemma~\ref{period}. For any fixed $R>0$ the
+derivative and coefficient bounds in that proof hold on $[-R,R]$,
+with constants allowed to depend on $R$.
+
+On $0<|s|<d$ consider
+\[
+            J_R(s)=\e^{R^2/(2s)}
+                 \int_{-R}^R E_s(z)F(s,z)\,\dd z .
+\]
+The singularity at zero is removable. Indeed, iterate
+\eqref{recursion} under the integral. For each fixed sufficiently
+small $s\ne0$, the remainder after $n$ steps tends to zero because
+the residuals $G_n$ grow at most geometrically on this fixed
+interval. The endpoint Gaussians cancel the prefactor and leave
+\[
+       J_R(s)=\sum_{j\ge1}s^j\big(A_j(R)-A_j(-R)\big).
+\]
+This converges in a disc about zero, possibly depending on $R$.
+On $|s|=d/2$ we have
+\[
+             |J_R(s)|\le 2CR\exp\big((B+1/d)R^2\big).
+\]
+The maximum principle now gives this bound throughout $|s|\le d/2$
+with a radius independent of $R$. For real $0<s<d/2$ with
+$1/(2s)>B+1/d$ this forces
+$\int_{-R}^R E_s F\,\dd z\to0$ as $R\to\infty$.
+Therefore the MMSEs agree on an interval, hence everywhere on the
+positive axis by analyticity.
+
+Finally a bounded infinite set of positive levels has
+a finite accumulation point. At a positive accumulation point
+apply analyticity directly. At zero use \eqref{flatcurve}.
+\end{proof}
+
+\subsection{Finite reference and compact competitor}\label{compactsec}
+Suppose $X$ has finite support and $d>0$ is no larger than any gap
+between distinct sites. The nearest-site bound in Section~\ref{highsec} gives
+$M_X(s)=O(\e^{-sd^2/8})$.
+If $Y$ has infinite compact support, choose two of its support
+points a distance $0<g<d$ apart. Take $\epsilon>0$ with
+$2\epsilon<g$ and $g+2\epsilon<d$, and write $b$ for their midpoint.
+
+For $|y-\sqrt{s}b|\le1$, the Gaussian likelihood of the observation
+$y$ at each input in the two $\epsilon$-neighborhoods is at least
+$\phi_1(\sqrt{s}(g/2+\epsilon)+1)$, with $\phi_1$ the standard normal
+density. Every estimate is at distance
+at least $g/2-\epsilon$ from all inputs in one neighborhood.
+Both neighborhoods have positive mass. Integration over this interval
+therefore gives
+\[
+ M_Y(s)\ge c\,\phi_1(\sqrt{s}(g/2+\epsilon)+1),
+\]
+contradicting equality along any unbounded set. Thus agreement on
+an unbounded set forces $Y$ to be finite. Agreement on a bounded
+infinite set, or \eqref{flatcurve}, gives equality for all positive
+$s$ by Theorem~\ref{propagation} and yields the same conclusion.
+The finite result proves Theorem~\ref{finite} in full.

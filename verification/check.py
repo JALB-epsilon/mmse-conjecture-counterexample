@@ -20,9 +20,36 @@ def read(name):
     return (ROOT / "verification" / name).read_text(encoding="utf-8")
 
 
-def check_centers():
+def manuscript():
+    """Read the master and its numbered inputs in the order used by TeX."""
+    directory = ROOT / "paper"
+    master = "mmse-conjecture.tex"
+    paths = {p.name: p for p in directory.glob("*.tex")}
+    require(master in paths and all(p.is_file() and not p.is_symlink() for p in paths.values()),
+            "Missing or linked manuscript source.")
+    sources = {k: p.read_bytes() for k, p in paths.items()}
+    text = sources[master].decode("utf-8")
+    pattern = re.compile(r"^\\input\{(\d\d_[a-z_]+\.tex)\}$", re.M)
+    parts = pattern.findall(text)
+    require([p[:2] for p in parts] == [f"{i:02d}" for i in range(20)] and
+            set(sources) == {master, *parts}, "Check the ordered inputs 00 through 19.")
+    full = pattern.sub(lambda m: sources[m[1]].decode("utf-8"), text)
+    require(not re.search(r"\\(?:input|include|includegraphics|bibliography|write18|openout)\b", full),
+            "Unexpected additional input or output in the manuscript.")
+    archive = directory / "mmse-conjecture-arxiv.zip"
+    with zipfile.ZipFile(archive) as z:
+        require(z.namelist() == [master, *parts] and
+                all(z.read(k) == v for k, v in sources.items()),
+                "The arXiv ZIP does not match the manuscript.")
+    digest = hashlib.sha256()
+    for name, data in sorted(sources.items()):
+        digest.update(name.encode("utf-8") + b"\0" + hashlib.sha256(data).digest())
+    print(f"Matched all {len(sources)} LaTeX sources to the arXiv ZIP.")
+    return full, digest.hexdigest()
+
+
+def check_centers(paper):
     """Reconcile the printed witness coordinates, the Python check and Lean."""
-    paper = (ROOT / "paper/mmse-conjecture.tex").read_text(encoding="utf-8")
     table = paper.split(r"\label{three-cert}", 1)[1].split("Write $J_0", 1)[0]
     values = [int(n) for n in re.findall(r"-?\d{12,}", table)]
     require(len(values) == 14, "The three-site certificate table has changed.")
@@ -45,15 +72,11 @@ def check_centers():
     print("Both Lean witness cubes are inside the corresponding printed cubes.")
 
 
-def check_paper(names):
+def check_paper(names, tex, tex_hash):
     path = ROOT / "paper" / "mmse-conjecture.tex"
     from full.verify_all import digest as combined_digest
 
     archive = path.with_name("mmse-conjecture-arxiv.zip")
-    with zipfile.ZipFile(archive) as z:
-        require(z.namelist() == [path.name] and z.read(path.name) == path.read_bytes(),
-                "The arXiv ZIP does not match the manuscript.")
-    tex = path.read_text(encoding="utf-8")
     proof_hash = combined_digest()
     formal = tex.partition(r"\section{Formal verification}")[2].partition(r"\appendix")[0]
     require(r"\texttt{" + proof_hash[:16] + "}" in formal, "Stale Lean digest in Section 15.")
@@ -65,11 +88,12 @@ def check_paper(names):
             "Check the manuscript links to the MMSE repository.")
     history = (ROOT / "HISTORY.md").read_text(encoding="utf-8")
     require(proof_hash in history, "Unexpected combined source hash in HISTORY.md.")
-    for item in (path, path.with_suffix(".pdf"), archive):
+    require(tex_hash in history, "The LaTeX source digest differs from HISTORY.md.")
+    for item in (path.with_suffix(".pdf"), archive):
         checksum = hashlib.sha256(item.read_bytes()).hexdigest()
         require(checksum in history, "Update HISTORY.md for " + item.name)
     print("Combined Lean source SHA-256", proof_hash)
-    ids = {s.replace(r"\_", "_") for s in re.findall(r"\\id\{([^}]+)\}", path.read_text())}
+    ids = {s.replace(r"\_", "_") for s in re.findall(r"\\id\{([^}]+)\}", tex)}
     special = {"propext", "Classical.choice", "Quot.sound", "MMSE",
                "Referee.GaussianChannelConjecture"}
     cited = {"MMSE." + name for name in ids - special}
@@ -242,7 +266,8 @@ def check_combined(library_theorems):
 
 
 def main():
-    check_centers()
+    tex, tex_hash = manuscript()
+    check_centers(tex)
     sources = sorted((ROOT / "lean").rglob("*.lean"))
     files = sources + [ROOT / file for file in (
         "Audit.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json", "verify.py"
@@ -277,7 +302,7 @@ def main():
             "Native and Lean4Lean coverage do not reconcile.")
     names = read("theorems.txt").splitlines()
     require(set(principal) <= set(names), "Missing a principal export.")
-    check_paper(names)
+    check_paper(names, tex, tex_hash)
     check_statements()
     check_translation(digest.hexdigest())
     check_combined(names)

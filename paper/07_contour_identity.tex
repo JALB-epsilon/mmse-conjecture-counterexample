@@ -1,0 +1,119 @@
+\section{Gaussian integration and a contour identity}\label{contoursec}
+
+Each correction in Theorem~\ref{main} places new atoms beyond the
+previous support. A finite law has two extreme sites unless it is a
+point mass. Centering those sites about zero makes their Gaussian
+weights $\e^{xz+tx^2/2}$ dominate as $t\to\infty$ for fixed $z$.
+To use this observation we derive a contour identity from flat
+agreement at zero and continue the contour integral to $s=-t$.
+
+For two finite laws the identity gives $4\Rightarrow1$ in
+Theorem~\ref{finite}. We then rule out infinitely many crossings
+as $s\to\infty$. Section~\ref{transfersec} treats compact
+competitors.
+
+For a finite law $A$, translate the midpoint of its extreme sites to
+zero. Write $p_A(x)$ for the mass at $x$, extended by zero off the
+support, and $[-R_A,R_A]$ for its convex hull. As $s\downarrow0$,
+$M_A(s)\to\Var(A)$ by the Gaussian formula below and dominated
+convergence. Thus in the last condition of Theorem~\ref{finite} a
+constant input forces the other to be constant. We henceforth suppose
+both radii positive.
+
+For complex $s,z$ define the vector
+\[
+ P_A(s,z)=\sum_x p_A(x)\e^{xz-sx^2/2}(1,x,x^2),\qquad
+ \loss(v)=v_2-\frac{v_1^2}{v_0}
+ \quad (v=(v_0,v_1,v_2)).
+\]
+For real $s>0$ the density of $\sqrt{s}X+Z$ at $y$ equals the
+standard normal density times $P_{A,0}(s,\sqrt{s}y)$. Dividing the
+other two coordinates by the first gives the first two conditional
+moments. Therefore
+\begin{equation}\label{representation}
+ M_A(s)=\frac{1}{\sqrt{2\pi s}}\int_{\R}\e^{-z^2/(2s)}
+                    \loss(P_A(s,z))\dd z .
+\end{equation}
+For real $s\ge0$ and $z$ we have $0\le\loss(P_A(s,z))\le R_A^2\e^{R_A|z|}$.
+This proves the limit at zero after $z=\sqrt{s}y$. For any fixed
+$r>0$, the part with $|z|>r$ in \eqref{representation} is
+exponentially small in $1/s$. For a second law $B$ let
+\[
+ \sym_A(s,z)=\loss(P_A(s,z))+\loss(P_A(s,-z)),\qquad
+ F(s,z)=\sym_A(s,z)-\sym_B(s,z).
+\]
+If $A$ and $B$ are the laws of $X$ and $Y$, condition~4 gives, at
+$s=s_k$ and for every $n\ge0$,
+\begin{equation}\label{flat}
+ \int_{-r}^r \e^{-z^2/(2s)} F(s,z)\dd z=o(s^n).
+\end{equation}
+We seek a primitive in $z$ for $\e^{-z^2/(2s)}F(s,z)$.
+At each order in $s$ the construction leaves one constant to
+determine. Flatness forces these constants to vanish. A geometric
+bound on the remainders makes the resulting contour identity exact.
+
+\begin{lemma}\label{period}
+Let $U\subset\C$ be a connected open set containing $0$ and a circle
+$\Gamma$ of positive radius. Suppose $F$ is jointly holomorphic near
+$\{0\}\times U$, even in $z$ near the origin, and satisfies
+\eqref{flat} along some $s_k\downarrow0$, for every $n$ and all
+sufficiently small fixed $r>0$.
+Then for all sufficiently small complex $s\ne0$,
+\begin{equation}\label{periodzero}
+ \oint_{\Gamma}\e^{-z^2/(2s)} F(s,z)\dd z=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $F(s,z)=\sum_{j\ge0}s^j F_j(z)$ near $\{0\}\times U$. Set
+$A_0=0$ and define holomorphic functions on $U$ by
+\begin{equation}\label{primitive}
+ A_{j+1}(z)=\frac{A_j'(z)-F_j(z)-[A_j'(0)-F_j(0)]}{z}
+\end{equation}
+with the singularity at zero removed. Each $A_j$ is odd near zero.
+We show that the constants in brackets all vanish. The recurrence then
+solves $E_sF=\partial_z(E_s\sum_{j\ge1}s^jA_j)$ order by order, with
+$E_s$ as below. Put
+\[
+ T_j(s,z)=\sum_{k\ge0}s^k F_{j+k}(z),\qquad
+ G_j(s,z)=T_j(s,z)-A_j'(z),\qquad E_s(z)=\e^{-z^2/(2s)}.
+\]
+Then $G_0=F$. Whenever $G_j(0,0)=0$, \eqref{primitive} gives
+\begin{equation}\label{recursion}
+ E_s G_j=s E_s G_{j+1}+s(E_s A_{j+1})'.
+\end{equation}
+Suppose the real integral of $E_s G_j$ satisfies \eqref{flat}.
+Dividing by $\sqrt{2\pi s}$ and setting $z=\sqrt{s}y$ gives the
+limit $G_j(0,0)$ by continuity and Gaussian domination on the fixed
+local interval. Thus $G_j(0,0)=0$. The boundary term from
+\eqref{recursion} is exponentially small and the same flatness holds
+for $G_{j+1}$. This proves the claim by induction.
+
+To control the recursion on $\Gamma$, join zero to the circle by
+a compact path in $U$. On a fixed neighborhood of the path and circle,
+Cauchy's estimates in $s$ give $|F_j(z)|\le C B^j$ with $B\ge1$.
+Choose $\delta>0$ so that the closed discs of radius $\delta$ about
+all points of this compact set lie in the neighborhood.
+At a center $w$ write $a_{jk}=[u^k]A_j(w+u)$ and set
+$b_k=\sup_j B^{-j}\delta^k |a_{jk}|$, with $b_{-1}=0$.
+Since $A'_j=F_j+zA_{j+1}$, Cauchy's estimate in $z$ yields
+\[
+ (k+1)b_{k+1}\le \delta C+\delta B(|w|b_k+\delta b_{k-1}).
+\]
+If $b_0$ is finite, this bounds all $b_k$ uniformly. Indeed each
+term is finite by induction and, for large $k$, the right side
+divided by $k+1$ is at most $\max(1,b_k,b_{k-1})$. Summing the
+Taylor series extends $|A_j|\le C'B^j$ to the disc $|u|\le\delta/2$.
+Start at
+zero, where all $A_j(0)$ vanish, and use finitely many such steps.
+We obtain a common geometric bound on $\Gamma$ for $A_j$ and hence
+for $A'_j$.
+
+For $|s|B<1/2$ we have $|G_j(s,z)|\le C''B^j$ on $\Gamma$.
+Integrating \eqref{recursion} around the circle and iterating gives
+\[
+ \oint_\Gamma E_s F\dd z=s^n\oint_\Gamma E_s G_n\dd z.
+\]
+For each fixed such $s\ne0$ the right side tends to zero. This
+proves \eqref{periodzero}.
+\end{proof}

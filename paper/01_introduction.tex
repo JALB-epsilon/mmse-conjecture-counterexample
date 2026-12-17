@@ -1,0 +1,294 @@
+\section{Identification in Gaussian noise}
+
+Let $X$ be real with finite second moment and $Z$ an independent
+standard Gaussian. The minimum mean-square error (MMSE) for $X$ is
+\[
+ M_X(s)=\E[(X-\E[X\mid \sqrt{s}X+Z])^2],\qquad s\ge0 .
+\]
+The curve is invariant under $X\mapsto b+\eta X$ for $b\in\R$ and
+$\eta\in\{-1,1\}$ by symmetry of the noise. Call laws related by
+such a map \emph{congruent}. Guo, Wu, Shamai and Verd\'u
+\cite[Conjecture~1]{guo} conjectured that equality of the curves for
+centered inputs forces equality in law up to reflection.
+
+\begin{theorem}\label{main}
+There are incongruent laws of mean zero and variance one, each
+carried by a countable subset of $\R$, such that
+\[
+                            M_X(s)=M_Y(s)\qquad(0\le s<\infty).
+\]
+Fix this pair $X,Y$ and let $G$ be a standard Gaussian independent
+of $(X,Y)$. For every $0<t<1$, the laws of $\sqrt{1-t}\,X+\sqrt t\,G$
+and $\sqrt{1-t}\,Y+\sqrt t\,G$ are incongruent, centered and of
+variance one. Their MMSEs agree at every $s\ge0$. Their densities
+are strictly positive, bounded by $(2\pi t)^{-1/2}$ and extend to
+entire functions. For $t\ge1/2$ their laws are each within $1-t$
+of $N(0,1)$ in total variation distance $\sup_E |P(E)-Q(E)|$.
+\end{theorem}
+
+At any fixed $s>0$, only the standard Gaussian attains
+$M_X(s)=1/(1+s)$ among centered laws of variance one
+\cite[Theorem~12]{wv}. Yet every total variation neighborhood of
+the Gaussian contains two incongruent laws with identical MMSE curves.
+
+We start with two finite laws whose largest atom masses differ.
+We add widely separated groups of atoms to both measures, matching
+moments within each pair of groups. The error curves converge to
+the same limit while the largest atom masses remain unequal.
+Section~\ref{origin} traces this idea to my Gaussian counterexample~\cite{bmsgauss}.
+
+Finiteness of the support changes the conclusion. For two finite
+laws, Koide \cite[Theorem~4.5]{koide} proved identification from
+the right derivatives at zero. Badalov \cite[Theorem~1]{badalov}
+proved it from the full expansion at zero or from agreement at all
+sufficiently large $s$. The latter hypothesis also constrains
+arbitrary competitors. If the reference law has minimum gap $d>0$,
+the competing support has spacing at least $d$ \cite[Theorem~2]{badalovtail}. A compact competitor is then
+finite. We show that any infinite set of positive levels suffices.
+
+\begin{theorem}[Finite reference]\label{finite}
+Let $X$ have finite support and $Y$ compact support in $\R$.
+Fix any infinite set $S\subset(0,\infty)$. The following conditions
+are equivalent.
+\begin{enumerate}
+\item The laws are congruent.
+\item $M_X(s)=M_Y(s)$ for every $s>0$.
+\item $M_X(s)=M_Y(s)$ for every $s\in S$.
+\item For some sequence $s_k>0$ tending to zero and every integer $n\ge0$,
+\begin{equation}\label{flatcurve}
+ M_X(s_k)-M_Y(s_k)=o(s_k^n)\qquad(k\to\infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+We call \eqref{flatcurve} \emph{flat agreement} at zero. The same
+sequence must work for every order. In particular, two incongruent
+finite laws agree at only finitely many positive levels. The step
+from flat agreement to equality of curves holds more generally.
+
+\begin{theorem}[Transfer from zero]\label{propagation}
+Suppose each input is either compactly supported or a finite mixture
+of one-dimensional Gaussian laws, allowing zero component variances.
+If \eqref{flatcurve} holds, then $M_X(s)=M_Y(s)$ for all $s>0$.
+The same conclusion holds under exact agreement on a bounded infinite
+subset of $(0,\infty)$.
+\end{theorem}
+
+The distinction between equality of curves and equality of laws
+remains important for bounded inputs. Koide \cite[Theorem~3.3]{koide}
+proves identification for two compactly supported laws if both
+centered laws are symmetric or if one moment generating function
+has only imaginary zeros. Badalov treats uniform arithmetic
+progressions against bounded competitors \cite[Theorem~6]{badalovfinite}
+and both two-point laws and uniform progressions against arbitrary
+square-integrable competitors \cite[Theorem~1]{badalovtail}.
+The examples in Theorem~\ref{main} can be chosen with infinite
+absolute moments of every order $p\ge8000$ (Section~\ref{iteration}).
+Identification remains open here for two arbitrary bounded inputs
+and for inputs with all moments finite.
+
+Koide \cite[Theorems~5.1, 6.1 and~6.2]{koide} also obtains identification
+from the right derivatives at zero when each Gaussian mixture has a
+common component variance, when each has a unique component of
+maximal variance, or when each has collinear variance--mean pairs.
+In the next theorem only the reference needs a common variance
+for the identification conclusion.
+
+\begin{theorem}[Finite Gaussian mixtures]\label{mixture}
+Let $X$ and $Y$ be finite mixtures of Gaussian laws with positive
+weights and nonnegative component variances. If \eqref{flatcurve}
+holds or the curves agree on an infinite set of positive ratios, then
+the smallest component variances coincide and the total weights at
+that variance agree. If $X$ has a common component variance $a$,
+then every variance of $Y$ equals $a$ and the two discrete laws of
+component means are congruent.
+\end{theorem}
+
+\subsection{Entropy along Gaussian heat flow}
+For $u>0$ let $h_X(u)=h(X+\sqrt u\, Z)$, with differential entropy
+in nats. The bounded output density gives a finite lower bound on
+entropy. The variance gives a finite upper bound. Since
+$h_X(u)=h(Z)+\frac12\log u+I(X;X/\sqrt u+Z)$, the
+I--MMSE identity \cite{immse} gives
+\begin{equation}\label{immse}
+ h_X(u)-h_Y(u)=\frac12\int_0^{1/u}(M_X(s)-M_Y(s))\,\dd s.
+\end{equation}
+
+\begin{corollary}\label{entropy}
+The incongruent laws in Theorem~\ref{main} have equal entropy at
+every positive heat time. If $X$ has finite support and $Y$ has
+compact support, equality of $h_X$ and $h_Y$ at infinitely many
+positive times forces congruence. The latter conclusion also holds
+when $X$ is a finite Gaussian location mixture with common variance
+and $Y$ is any finite Gaussian mixture.
+\end{corollary}
+
+\begin{proof}
+For the first assertion use \eqref{immse}. For the others take a
+strictly monotone sequence of times of equality. Rolle's theorem
+between successive times gives infinitely many distinct positive
+ratios with equal MMSE. Indeed both curves are continuous
+(Section~\ref{iteration}), so
+$(h_X-h_Y)'(u)=-(M_X(1/u)-M_Y(1/u))/(2u^2)$.
+Apply Theorem~\ref{finite} or Theorem~\ref{mixture}.
+\end{proof}
+
+Other questions about entropy along heat flow concern the shape
+of a single curve. In our sign convention, Gu and Sellke \cite{gs}
+give a law on $\R$ for which the fifth derivative of $h_X$ is
+negative at some time. Zou, Fan, Gao and Wang \cite{hex} give a
+density on $\R^2$ whose Fisher information along the flow fails
+to be log-convex.
+
+\subsection{Resolution and sampling for finite laws}
+Write $\Delta(s)=M_X(s)-M_Y(s)$. In this subsection \emph{both}
+laws have finite support.
+
+\begin{theorem}\label{rates}
+For incongruent finite inputs there exist nonzero real $c_0,c_\infty$,
+a number $H>0$, and integers $j,k\ge0$ such that
+\[
+ \Delta(s)\sim c_0 s^j \quad(s\downarrow0),\qquad
+ \Delta(s)\sim c_\infty s^{-k/2}\e^{-Hs}\quad(s\to\infty).
+\]
+Here $k$ is zero or odd. If each law has at most $N$ atoms,
+then $j\le K(N)$ for a finite integer $K(N)$ independent of the
+locations and probabilities.
+\end{theorem}
+
+Koide \cite[Theorem~7.2]{koide} used the Hilbert basis theorem to
+prove the existence of the uniform order $K(N)$. The next result
+concerns a different way to make finitely many observations.
+We sample the curve at positive levels chosen once for the entire
+class of input laws.
+
+\begin{theorem}\label{design}
+For Lebesgue almost every tuple of $4N-3$ positive ratios, the MMSE
+values distinguish all laws with at most $N$ atoms simultaneously,
+up to congruence. For two support bounds $N,M\ge1$, the count is
+$2N+2M-3$. For a fixed finite reference law and all competitors with
+at most $M$ atoms, $2M-1$ samples suffice almost everywhere.
+\end{theorem}
+
+Koide \cite[Theorem~8.3]{koide} obtained the count $4N-3$ following
+Sontag \cite[Theorem~2]{sontag}. We also treat unequal support bounds
+and a fixed reference. For $N=3$, Koide's bound gives nine samples.
+We prove sharpness for the almost-everywhere assertion. Every
+seven-tuple fails for some pair of three-site laws, and the failing
+eight-tuples contain a nonempty open set. Appendix~\ref{three-atoms}
+gives the examples and rational certificates, including a verification
+of Koide's bound $K(3)\ge8$ for the expansion at zero
+\cite[Proposition~12.2]{koide}.
+
+\subsection{Identification from infinitely many levels}
+Every infinite set of levels in Theorem~\ref{finite} contains a
+sequence of distinct points tending to zero, to a positive finite
+limit, or to infinity.
+At a positive finite limit real analyticity gives equality of the
+curves. The two ends of the positive axis require different arguments.
+
+At zero, agreement along the sequence implies flat agreement.
+Ledoux \cite{ledoux} expresses the derivatives of the MMSE through
+conditional cumulants and obtains identification within
+the class of centered, moment-determinate laws with nonnegative
+cumulants \cite[Corollary~8]{ledoux}. Mansanarez, Poly and Swan \cite{mps}
+refine these formulas and give identification results for symmetric
+moment-determinate laws under additional cumulant conditions, covering
+the Rademacher and uniform laws. Zhang \cite{zhang} relates
+analyticity of a single MMSE at zero to complex zeros of the moment
+generating function under a square-exponential moment assumption.
+
+For finite laws, Koide \cite{koide} recovers contour amplitudes from
+Borel singularities of the expansion at zero. Badalov \cite{badalov}
+uses a Borel--Leroy transform and continues residues at the zeros to
+negative heat parameters. We continue a contour integral of the
+difference itself to negative values of $s$. There the extremes of the support
+dominate the Gaussian weights. A pole test first identifies the two
+extreme masses after a possible reflection. At each subsequent
+exponential scale a first or a mixed second variation detects the
+outermost difference. Their poles have different orders, so they
+remain distinguishable even when their exponential rates coincide.
+
+For a compact competitor the same local argument gives a way
+to pass from flat agreement to equality of the curves. After
+removing a Gaussian boundary factor, a truncated integral extends
+holomorphically through zero. The maximum principle on a disc
+independent of the truncation radius then gives equality of the
+full curves. This proves Theorem~\ref{propagation} without assuming
+convergence of the MMSE Taylor series.
+
+At infinity, an infinite compact support has arbitrarily close
+points, which make the error decay more slowly than for a finite
+input. This reduces the problem to two finite laws. The leading
+high-SNR asymptotic of Alvarado, Br\"annstr\"om, Agrell and Koch
+\cite[Theorem~2]{alv} depends on the minimum gap and the masses
+at the ends of all such gaps. Two incongruent laws can share these
+data. We expand the difference with a remainder estimate that
+isolates the first term surviving cancellation.
+
+\subsection{From absolute moments to MMSE}\label{origin}
+For some time I have studied when scalar observations determine
+a probability law. The idea for Theorem~\ref{main} came from my
+Gaussian counterexample for absolute moments of partial
+sums~\cite{bmsgauss}. There I constructed a purely atomic law
+whose independent copies satisfy
+$\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}$ for every $n\ge1$.
+Peaks of the characteristic function at distant frequencies
+compensate for a change near zero. Geometric spacing makes the
+normalized model sum periodic in the logarithm of the rescaled
+sample size. Conjugate complex rates cancel its nonconstant Fourier
+modes. A common law on the $5$-adic units coordinates the phases
+across scales. Bounding each correction relative to the mass of its
+residue class preserves positivity.
+
+The Gaussian itself is identifiable from a single MMSE value once
+the mean and variance are fixed. For a centered input of
+variance one and any fixed $s>0$, the linear estimator gives
+\[
+ M_X(s)\le \frac{1}{1+s},
+ \qquad
+ M_X(s)=\frac{1}{1+s}\ \Longleftrightarrow\ X\sim N(0,1)
+\]
+by \cite[Proposition~15]{guo} and \cite[Theorem~12]{wv}. In particular both laws
+in Theorem~\ref{main} must be non-Gaussian.
+
+The argument here is independent of \cite{bmsgauss}. The corrections
+now act on the whole line $x=\log s$. Write $b_X(x)=\e^x M_X(\e^x)$.
+Dilation gives $b_{aX}(x)=b_X(x+2\log a)$ for $a>0$. Thus we can
+translate an error profile to any position on this line. For a pair
+of groups $A,C$ the proposed correction is a translate of
+$b_A-b_C$. Interchanging $A$ and $C$ reverses its sign while
+adding positive mass to both measures. We choose finitely many
+such corrections whose sum approximates $-(b_X-b_Y)$.
+
+Two estimates make this procedure possible. First, we must bound
+the error made by computing the risks of the groups separately.
+The MMSE depends nonlinearly on the input law. At high $s$, Gaussian
+localization separates the groups. At low $s$, equal moments within
+each pair control the error independently of the distances between
+groups. Second, the mass needed to cancel a given frequency depends
+on the size of the Fourier transform of the correcting profile
+there. We need a lower bound at every frequency.
+
+To see the scale of this bound, consider a perturbation of size
+$\e^{-N}$ on a fixed set of sites. With minimum atom mass $\e^{-A}$,
+a sector estimate gives a logarithmic strip of half-width
+$\pi/(A+O(\log A))$. For the sites in Section~\ref{packets} we
+also control the change in risk caused by the perturbation.
+Taking $A=N+O(1)$ gives a Fourier upper bound of a polynomial in
+$N$ times
+\[
+             \exp\{-N-\pi|\omega|/(N+O(\log N))\}.
+\]
+For a given frequency $\omega$, the leading exponential factor
+is largest near $N=\sqrt{\pi|\omega|}$. At this choice it equals
+$\exp(-2\sqrt{\pi|\omega|})$ up to polynomial factors. We attain
+this rate by placing a rare atom at $0$ between sites at $-1$ and $1$.
+A residue calculation gives the required lower bound on complex
+rectangles. The reciprocal rate gives the weight in
+\eqref{norm}.
+
+Section~\ref{iteration} shows how to turn one linear approximation
+into a pair of positive measures and then iterate with a summable
+increase in second moment. Sections~\ref{packets}--\ref{approximation}
+construct the approximation.

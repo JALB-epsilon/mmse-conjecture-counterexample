@@ -1,0 +1,166 @@
+\section{The moving frequency estimate}\label{residue}
+We prove \eqref{high} uniformly for
+$|\omega-N^2/\pi|\le K$, $|\eta|\le K$, where $\zeta=\omega+\ii\eta$.
+All complex powers of $s$ use the logarithm on $\re s>0$.
+The first pole of the logistic factor in \eqref{model} below the
+real axis is $2(N+\log\cosh z-\pi\ii)$. At $z=0$ its argument is
+$-\arctan(\pi/N)$, so the modulus of $s^{-\ii\omega}$ there is
+$\e^{-N+o(1)}$. Together with $q_N$ this accounts for the scale
+$\e^{-2N}$. The factor $\tanh^2 z$ vanishes at zero. We must
+integrate the residue over $z$ and show that its leading term
+survives cancellation.
+
+\subsection{A truncated contour shift}
+Put $b=3N/2$, $\beta=5\pi/b$ and let $\Gamma$ run vertically
+from $b-5\pi\ii$ to $b$ and then rightwards to $+\infty$.
+With $\lambda=-1/2-\ii\zeta$ define
+\[
+ I_N(\zeta)=\int_\Gamma\int_\R
+        \frac{s^\lambda\e^{-z^2/(2s)}\tanh^2 z}
+        {1+\exp(s/2-N-\log\cosh z)}\,\dd z\,\dd s .
+\]
+We first show
+\begin{equation}\label{reduction}
+             t_N(\zeta)=\frac{q_N}{\sqrt{2\pi}} I_N(\zeta)
+                                       +O(\e^{-9N/4}).
+\end{equation}
+The Mellin integral for $t_N$ has integrand
+$s^{-1-\ii\zeta}(B_{P_N}-B_{Q_N})(s)$. Replace the interval
+$(0,b)$ by $s=(1-\ii\beta)r$, $0<r<b$, followed by the vertical
+segment. For large $N$ the slope $\beta$ is less than $c_0$.
+The denominator bounds in the proof of \eqref{replacement} give
+holomorphy and uniformly bounded means throughout this deformation.
+Near zero the proof of \eqref{cancel} with fixed sites gives
+$O(|s|^{m/2})$. The arc of radius $\epsilon$ therefore contributes
+$O(\epsilon^{m/2+\eta})$, which tends to zero also for negative
+$\eta$. On the sloping
+part the factor from the argument of $s$ is
+\[
+ \exp(-\omega\arctan\beta)=\exp(-(10/3+o(1))N).
+\]
+All remaining factors after integration cost at most a fixed power
+of $N$, by \eqref{cancel} near zero and bounded means on the rest.
+
+Only on $\Gamma$ do we split the difference into $G_N+H_N$.
+The ordinary part $H_N$ has a fixed sector and exponential decay
+there, by \eqref{spacing}. Its integral on $\Gamma$ can be rotated
+to the continuation of the sloping line from $r=b$ to infinity,
+and obeys the same exponential estimate. For $G_N$ on $\Gamma$,
+\eqref{replacement} gives an integrated error at most
+$q_N\poly(N)\e^{-3N/2}$. All three errors are $O(\e^{-9N/4})$,
+which proves \eqref{reduction}.
+
+\subsection{The first pole}
+For real $z$ let $A_z=N+\log\cosh z$ and let
+$p(z)=2(A_z-\pi\ii)$. Move $\Gamma$ to $s=x-5\pi\ii$, $x\ge b$,
+for each $z$. In the half-strip $\re s>b$, $-5\pi<\im s<0$ the
+logistic factor has exactly one pole, at $p(z)$, since
+$2A_z\ge2N>b$. The next lower pole has imaginary part $-6\pi$. The derivative of the denominator at $p(z)$ is
+$-1/2$. Clockwise orientation therefore gives
+\begin{equation}\label{firstpole}
+ I_N(\zeta)=4\pi\ii\int_\R
+       p(z)^\lambda\e^{-z^2/(2p(z))}\tanh^2 z\,\dd z
+                                     +O(\e^{-1.06N}).
+\end{equation}
+
+For completeness, the double integral over $\Gamma\times\R$ converges
+absolutely, so the order of integration may be interchanged. On the
+bounded part of $\Gamma$, the denominator stays away from
+zero and the Gaussian dominates in $z$. For large positive $s$ the
+logistic factor gives exponential decay where $|z|\le s/4$, and
+the Gaussian supplies exponential decay on the complement. For
+each fixed $z$ the closing vertical side vanishes as its real part
+tends to infinity.
+
+On the displaced line the denominator has modulus at least
+$\max(1,\exp(x/2-A_z))$. The argument of $s$ contributes
+$-\omega\arctan(5\pi/x)\le-4.9N^2/x$ to the logarithm of the
+modulus for large $N$. Also $\re(1/(2s))\ge .49/x$. Using
+$\log\cosh z\le|z|$ and absorbing powers of $x$ by an exponential,
+the logarithm of the modulus of the shifted integrand is at most
+\begin{align*}
+ & C_K+x/1000-4.9N^2/x-.49z^2/x-.3(x/2-N-|z|)\\
+ &\hspace{35mm}\le C_K-1.06N-(x+|z|)/1000 .
+\end{align*}
+For the last inequality maximize the quadratic in $|z|$ after
+moving $|z|/1000$ to the left, then use the arithmetic-geometric
+mean inequality in $x$. This bounds the shifted integral absolutely
+and gives the remainder in \eqref{firstpole}.
+
+\subsection{The residue integral}\label{residuecomparison}
+Write $f_N$ for the integrand in \eqref{firstpole} and
+$J_N=\int_\R f_N(z)\,\dd z$. Uniformly for $N\le z\le N+1$,
+$\re p(z)=4N+O(1)$ and $\im p(z)=-2\pi$, so
+\[
+ \frac{\log|f_N(z)|}{N}
+ =\frac{\omega}{N}\arg p(z)-\frac{z^2}{2N}\re\frac1{p(z)}+o(1)
+ \longrightarrow -\frac12-\frac18=-\frac58 .
+\]
+Thus $\int_N^{N+1}|f_N(z)|\,\dd z=\e^{(-5/8+o(1))N}$, whereas
+\eqref{firstpole} and \eqref{limit} will give
+$|J_N|=\e^{(-1+o(1))N}$. To capture this cancellation we deform the path.
+
+Since $f_N$ is even, we work on the positive half-line and
+continue $\log\cosh z$ by
+\[
+        L(z)=z+\log\big((1+\e^{-2z})/2\big),\qquad
+        p(z)=2(N+L(z)-\pi\ii).
+\]
+The logarithm on the right is principal and regular on $\re z>0$
+and near zero. Deform the path to $z=(1-\ii)r$, $0\le r\le2\pi$,
+followed by $z=r-2\pi\ii$, $r\ge2\pi$. In the intervening region
+$\re p(z)>0$ for large $N$. This follows from compactness on the
+bounded triangle and $\re L(z)=r+O(1)$ on the remaining half-strip
+$\re z=r\ge2\pi$. On the closing edge $z=R+\ii v$, $-2\pi\le v\le0$,
+we have $p(z)=2R+O_N(1)$ and
+$\re(z^2/(2p(z)))=R/4+O_N(1)$, uniformly in $v$.
+Thus the integral on this edge vanishes as $R\to\infty$ for
+fixed $N,\zeta$.
+
+On the horizontal part, $L(r-2\pi\ii)=\log\cosh r-2\pi\ii$,
+so $\im p=-6\pi$. Uniformly in $r\ge2\pi$,
+\[
+ \re\frac{z^2}{2p(z)}\ge .24\frac{r^2}{N+r}-1,\qquad
+ \omega\arg p(z)\le-2.9\frac{N^2}{N+r}
+\]
+for large $N$. The first bound follows by multiplying by
+$\overline{p(z)}$ and using $r-\log 2\le\log\cosh r\le r$.
+The second uses $\arctan v/v\to1$ at zero.
+Since $(2.9+.24u^2)/(1+u)\ge1.2+.02u$ for $u\ge0$, the integral
+over this part is $O(\e^{-1.1N})$ even after the polynomial factors
+from $\eta$.
+
+On the segment $z=(1-\ii)r$ the imaginary part of $L(z)$ is
+strictly negative for $r>0$. Indeed, the last logarithm in $L$ has
+imaginary part in $(-\pi/2,\pi/2)$, proving the claim for
+$r\ge\pi/2$. For $0<r<\pi/2$ use
+$\im\cosh((1-\ii)r)=-\sinh r\sin r<0$ and continuity from zero.
+Furthermore $L((1-\ii)r)=-\ii r^2+O(r^4)$.
+
+Put $p_0=2(N-\pi\ii)$ and $\kappa(r)=L((1-\ii)r)/r^2$ with $\kappa(0)=-\ii$.
+Uniformly on the segment,
+\[
+ \frac{\lambda}{Nr^2}\log\frac{p((1-\ii)r)}{p_0}
+  =\frac{\lambda}{N(N-\pi\ii)}\kappa(r)
+           \frac{\log(1+w)}w\longrightarrow -\frac{\ii}{\pi}\kappa(r),
+ \quad w=\frac{L((1-\ii)r)}{N-\pi\ii}.
+\]
+The quotient at zero is taken by continuity. The real part of the
+limit is strictly negative on the compact segment. After division
+by $p_0^\lambda$, the integrand is thus bounded by
+$Cr^2\e^{-cNr^2}$. Rescale $r=v/\sqrt N$ and use
+$\tanh z=z+O(z^3)$. Dominated convergence, uniformly on the stated
+frequency rectangles, gives
+\begin{equation}\label{limit}
+       \frac{N^{3/2}}{p_0^\lambda}I_N(\zeta)
+        \longrightarrow
+    8\pi\ii(1-\ii)^3\int_0^\infty v^2\e^{-v^2/\pi}\,\dd v
+    =4\pi^3(1-\ii).
+\end{equation}
+Indeed
+$|p_0^\lambda|=|p_0|^{\eta-1/2}\exp(-\omega\arctan(\pi/N))$
+is bounded below by $\e^{-N}$ times an inverse polynomial in $N$.
+Hence both exponential error terms vanish after this normalization.
+Together \eqref{limit} and \eqref{reduction} prove \eqref{high},
+completing Lemma~\ref{nonvanish}. Reality also gives the bound near
+$-N^2/\pi$ by $t_N(-\bar\zeta)=\overline{t_N(\zeta)}$.

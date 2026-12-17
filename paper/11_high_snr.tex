@@ -1,0 +1,148 @@
+\section{High-SNR resolution}\label{highsec}
+
+Two finite laws can have the same shortest gap and the same sum
+of geometric means of the endpoint masses over all shortest gaps.
+Their leading MMSE terms then cancel \cite[Theorem~2]{alv}. We
+expand the difference to increasing exponential orders. A bound
+on the remainder, uniform in the order of expansion, will show
+that cancellation at every order forces equality on a ray.
+
+For later use, let $X$ have finite support and take $d>0$ no larger
+than any gap between distinct sites. The nearest-site estimator is
+correct when $|Z|<\sqrt{s}\,d/2$, and its squared loss is bounded
+by the squared diameter. Hence $M_X(s)=O(\e^{-sd^2/8})$.
+
+\subsection{A criterion for a first nonzero term}
+Call a function on $[1,\infty)$ an admissible coefficient if it has
+the form
+\begin{equation}\label{wave}
+ A(s)=c+\int_\R \e^{-st^2/2}g(t)\dd t
+\end{equation}
+with $g$ bounded, even and real analytic on $\R$. Such coefficients
+form a vector space. If $A$ is nonzero then $A(s)\sim C s^{-k/2}$
+for some $C\ne0$, with $k=0$ or $k$ odd. For $c\ne0$ this follows
+from the bound on $g$. Otherwise the first nonzero Taylor term
+of $g$ at zero has degree $2j$. The quotient $g(t)/t^{2j}$ extends
+to a bounded function, so Gaussian scaling and dominated convergence
+give $k=2j+1$.
+
+Suppose there exist fixed $\delta>0$, $C\ge1$ such that for every
+integer $m\ge1$ a function $f$ admits a finite approximation
+\begin{equation}\label{approx}
+ f(s)=\sum_{H\in S_m}\e^{-Hs} A_H(s)+R_m(s),\qquad
+ S_m\subset[0,\infty)\text{ finite},
+\end{equation}
+with admissible coefficients and, for all $s\ge1$,
+\[
+ \sum_{H\in S_m}|A_H(s)|\le C^{m+1},\qquad
+ |R_m(s)|\le C^{m+1}\e^{-\delta ms}.
+\]
+These properties are preserved by finite linear combinations.
+If some approximation has a nonzero coefficient below $\delta m$,
+take the smallest such $H$. Its term gives the leading asymptotic
+of $f$. Otherwise $|f(s)|\le 2C(C\e^{-\delta s})^m$ for every $m$.
+Sending $m$ to infinity at fixed sufficiently large $s$ shows that
+$f$ vanishes on a ray. In this argument neither the sets $S_m$ nor
+their coefficients need to be consistent as $m$ varies.
+
+\subsection{Local integrals}
+We prove \eqref{approx} for every finite-input MMSE. Write $x_i$ for
+the distinct sites, $p_i$ for their masses and $D_i(x)=(x-x_i)^2/2$.
+Expanding the conditional variance into pairs and dividing the
+observation by $\sqrt s$ gives
+\begin{equation}\label{pair}
+ M_X(s)=\sqrt{\frac{s}{2\pi}}\sum_{i<j}p_i p_j(x_i-x_j)^2
+ \int_\R\frac{\e^{-s(D_i+D_j)}}{\sum_\ell p_\ell\e^{-sD_\ell}}\dd x .
+\end{equation}
+Partition the line at the sites and at the midpoints of consecutive
+sites. On a half-gap of length $L=d/2$, use distance $y$ from the
+midpoint toward the nearest site $x_h$, where $d$ is the gap.
+Factor $p_h\e^{-sD_h}$ from the denominator. Up to constant factors,
+each integral including the $\sqrt{s}$ becomes
+\begin{equation}\label{local}
+ \sqrt{s}\int_0^L\frac{\e^{-s q(y)}}{E+R}\dd y,\qquad
+ q(y)=H+a y+y^2/2,\quad
+ E=1+r\e^{-sdy},\quad R=\sum_\ell w_\ell\e^{-s b_\ell(y)} .
+\end{equation}
+Here $q=D_i+D_j-D_h\ge0$, $r$ is the mass at the other end of the
+gap divided by $p_h$, and $w_\ell>0$. Each other site gives an affine
+function $b_\ell=D_\ell-D_h\ge\delta_0>0$ on the closed half-gap.
+On an exterior ray use distance from the extreme site, $L=\infty$,
+$r=0$, and $a\ge0$. The remaining affine functions are nondecreasing
+with strictly positive initial values. Take any $\delta_0>0$
+when the sum is empty.
+
+\subsection{Expansion with a controlled remainder}
+Write $Q(q)=\e^{-sq(y)}$. Starting at $j=0$, apply
+\[
+ \frac{Q(q)}{E^j(E+R)}
+ =\frac{Q(q)}{E^{j+1}}
+ -\sum_\ell w_\ell\frac{Q(q+b_\ell)}{E^{j+1}(E+R)}
+\]
+to the terms still containing $E+R$, stopping after $m$ steps.
+The sum of absolute multipliers is at most $(1+\sum w_\ell)^m$.
+Every remaining numerator above a denominator containing $E+R$ has
+phase at least $m\delta_0$. For a quadratic $q$ with second
+derivative one on an interval and constrained minimum at $y_*$,
+$q(y)\ge q(y_*)+(y-y_*)^2/2$. Each remaining integral is thus
+bounded by $\sqrt{2\pi}\e^{-sm\delta_0}$ before its multiplier.
+
+Consider the retained terms $Q(q)/E^j$, reusing $q$ for the new
+phase. It is nonnegative on the interval and its linear coefficient
+$a$ satisfies $|a|\le D(m+1)$ for a fixed $D$. For a bounded interval
+apply
+\[
+ \frac{Q(q)}{E^j}=\frac{Q(q)}{E^{j-1}}-
+                  r\frac{Q(q+dy)}{E^j}
+\]
+while $j>0$ and $a<m+1$. Each step decreases $j$ or increases
+$a$ by $d$, so the maximum depth is at most
+$m+\lceil (1+D)(m+1)/d\rceil$. Thus the absolute multipliers
+sum to at most $(1+r)^{m+\lceil(1+D)(m+1)/d\rceil}$. On the exterior rays $E=1$
+and this step is unnecessary.
+
+If $a\ge m+1$, extend the integral to the infinite ray. The added
+part is bounded by $\sqrt{2\pi}\e^{-smL}$, since $H=q(0)\ge0$
+and $E\ge1$. On the full ray, whenever $a>0$, put $v=sy$ and
+$R_0(v)=\e^{-av}/(1+r\e^{-dv})^j$. Gaussian Fourier inversion gives
+\begin{align}
+ \sqrt s\int_0^\infty \frac{Q(q)}{E^j}\dd y
+ &=\e^{-sH}\frac1{\sqrt s}\int_0^\infty \e^{-v^2/(2s)}R_0(v)\dd v\notag\\
+ &=\e^{-sH}\int_\R\e^{-st^2/2}
+  \left(\frac1{\sqrt{2\pi}}\int_0^\infty R_0(v)\cos(tv)\dd v\right)\dd t.
+ \label{cosine}
+\end{align}
+The inner transform is bounded, even and analytic by the exponential
+decay of $R_0$. The first line bounds the coefficient by
+$\sqrt{\pi/2}$ independently of $a>0$.
+
+For denominator one, split the interval at the vertex if it is
+inside. Orient each part in the direction of increasing phase.
+Its integral is the difference of two ray integrals starting at the
+endpoints, or just one on an exterior ray. Each ray starts at a
+nonnegative height and has nonnegative initial slope. A positive
+slope gives \eqref{cosine} with $j=0$, and zero slope gives the
+constant coefficient $\sqrt{\pi/2}$. A vertex outside the interval
+never introduces a negative height.
+
+These bounds give \eqref{approx} with a fixed $C$ and $\delta>0$,
+by taking the minimum of the positive cutoffs over finitely many
+intervals. The same conclusion holds for $\Delta$.
+
+\subsection{Completion of the infinite sampling theorem}
+For each $s_0>0$, \eqref{representation} is holomorphic in $s$ near
+$s_0$. For real $z$ the phases $-\im(s)x^2/2$ of the denominator
+terms stay within $[-\pi/3,\pi/3]$. Its modulus is therefore at
+least half the sum of their moduli. Taking $\re(1/s)$ bounded
+away from zero gives an integrable majorant $C\e^{-c z^2+R_A|z|}$
+for the integrand including the prefactor. This proves real
+analyticity on $(0,\infty)$.
+
+If $\Delta$ vanishes on a ray, analyticity gives condition~2 and
+hence condition~4 of Theorem~\ref{finite}. For incongruent inputs
+\eqref{approx} thus gives the asserted leading term. The nearest-site
+bound at the start of this section implies $H>0$. This proves
+Theorem~\ref{rates}. The two asymptotics
+confine all positive zeros of a nontrivial difference to a compact
+subinterval of $(0,\infty)$. Analyticity makes this set finite,
+proving Theorem~\ref{finite} for two finite laws.

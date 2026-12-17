@@ -1,0 +1,75 @@
+\section{Testing a pole}
+
+We can continue \eqref{periodzero} along the negative real axis
+as long as the denominators stay nonzero on the circle. The zeros
+inside may move or coalesce. We will detect a leading pole inside
+the circle by testing the integral against the Gaussian factor.
+
+\begin{lemma}\label{test}
+Suppose \eqref{periodzero} holds for small negative $s$, and $F$ is
+holomorphic near every $(-t,z)$ with $t>0$, $z\in\Gamma$. Let $w$
+be inside $\Gamma$ and $-w$ outside its closed disc.
+Suppose that for real $a$ and $b>0$, uniformly on $\Gamma$,
+\begin{equation}\label{lim}
+ \e^{at} F(-t,z)=\frac{N(z)}{D(z)}+O(\e^{-bt})\qquad(t\to\infty),
+\end{equation}
+where $N,D$ are entire, $D$ is even, $D(w)=0$ and $D$ has no zeros
+on $\Gamma$. Then $N(w)=0$.
+\end{lemma}
+
+\begin{proof}
+Analytic continuation of the integral in $t$ gives
+$\oint_\Gamma \e^{z^2/(2t)} F(-t,z)\dd z=0$ for all $t>0$.
+The function
+\[
+ H(u)=\oint_\Gamma \e^{uz^2/2}\frac{N(z)}{D(z)}\dd z
+\]
+is entire and $H(u)=O(\e^{-b/u})$ for positive $u\downarrow0$ by
+\eqref{lim}. All its Taylor coefficients vanish. Thus the integral of
+$N/D$ against any even polynomial is zero, and by uniform convergence
+the same holds for every even entire function. Use the test function
+$D(z)/(z^2-w^2)$, with removable singularities filled in. Cauchy's
+formula gives $0=2\pi\ii N(w)/(2w)$.
+\end{proof}
+
+Write $R=R_A$ and $p=p_A(-R)$, $q=p_A(R)$. Define
+\[
+ E(z)=p\e^{-Rz}+q\e^{Rz},\qquad
+ w=\frac{\log(p/q)+\ii\pi}{2R}.
+\]
+The zero $w$ of $E$ is simple. Write $E_B$ for the analogous
+function of the second law. Reflection of a law $A$ will be denoted
+by $A^*$, so $E_{A^*}(z)=E(-z)$. Since $\loss$ is even in $v_1$,
+also $\loss(P_{A^*}(s,z))=\loss(P_A(s,-z))$.
+
+\begin{lemma}\label{circle}
+One can choose a circle $\Gamma$ as in Lemma~\ref{test} for this $w$,
+with \eqref{periodzero} valid under \eqref{flat}, such that
+$P_{J,0}(-t,z)$ and $E_J(z)$ are nonzero on $\Gamma$ for every
+$t\ge0$ and $J=A,A^*,B,B^*$.
+\end{lemma}
+
+\begin{proof}
+Outside a vertical strip $|\re z|\le M$ one extreme atom dominates
+the sum of the other terms in modulus, uniformly in $t\ge0$.
+Indeed on the right, after division by the rightmost term, each
+other term has modulus at most $(p_A(x)/q)\e^{-(R-x)\re z}$.
+The other side and the remaining sums give the same conclusion.
+
+Choose $\eta>0$ smaller than $\im w$, sufficiently small that
+$|2\eta x|<1/4$ for every site of the four laws.
+There are arbitrarily large $H$ such that
+$\cos(2Hx)>1/2$ for all these sites. This follows by recurrence
+of the integer multiples of a point of a finite-dimensional torus, or by taking
+large differences of indices along a convergent subsequence.
+Take the circle of center $\ii H$ and radius $H-\eta$. For
+sufficiently large such $H$ it contains $w$ in the interior and its
+closed disc misses $-w$. Its portions in the strip have heights
+within $2\eta$ of $0$ or $2H$, by the circle equation. Every term
+there has positive real part, since $|\cos u-\cos v|\le |u-v|$.
+The segment from zero to $\ii\eta$ has the same positivity.
+At $t=0$ the segment and circle therefore lie in one connected open
+region of holomorphy for the four quotients. Lemma~\ref{period}
+applies. Joint holomorphy near each point of the circle for $t>0$
+follows from the same nonvanishing.
+\end{proof}

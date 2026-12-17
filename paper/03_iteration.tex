@@ -1,0 +1,165 @@
+\section{Closing the iteration}\label{iteration}
+Each step adds atoms of smaller mass at greater distances. The
+discrepancy must decrease fast enough to offset both changes.
+We measure the discrepancy at scale $L$ by $\e^{-L}$ and aim for
+$\e^{-1000L}$. The stronger accuracy $\e^{-1500L}$ in
+\eqref{batch} leaves room for the interaction between groups.
+Fix $m=10^6$. Matching $m$ moments means equality in degrees $0$
+through $m-1$. For a large parameter $L$ call a pair $P,Q$ of
+nonzero finitely supported positive measures \emph{admissible} if
+it matches $m$ moments and satisfies the following conditions.
+\begin{enumerate}
+\item Its common mass belongs to $[1,2]$. Every atom has mass
+at least $\e^{-5L}$.
+\item The sites lie in $[-\e^{L/3000},\e^{L/3000}]$, with spacing
+at least $\e^{-L/3000}$ within each measure.
+\item The discrepancy $f=b_P-b_Q$ satisfies $\|f\|_{\G}\le\e^{-L}$.
+\end{enumerate}
+
+\begin{lemma}[Finite approximation]\label{synthesis}
+There is a fixed $d\ge1$ such that, for all large $L$ and every
+admissible pair, there are $n\le\e^{L/100}$ pairs $A_i,C_i$ of
+finite probability laws matching $m$ moments, supported on $[-d,d]$
+with spacing at least one and minimum atom mass at least
+$\e^{-1000L}$. There are real $w_i,v_i$ such that
+\begin{align}
+  &|v_i|\le L/10,\qquad |w_i|\ge\e^{-2000L},\qquad
+              \sum_i|w_i|\le\e^{-9L/10},\label{sizes}\\
+  &\left\|f+\sum_i w_i(b_{A_i}-b_{C_i})(\,\cdot-v_i)\right\|_{\G}
+                                         \le\e^{-1500L}.\label{batch}
+\end{align}
+\end{lemma}
+
+We prove this lemma in Sections~\ref{packets}--\ref{approximation}.
+Here we show how its linear combination produces genuine measures.
+
+\begin{proof}[Proof of Theorem~\ref{main} given Lemma~\ref{synthesis}]
+\emph{Initial pair.}
+At the sites $j-1$, $0\le j\le m$, put masses $1/(2(m+1))$ and
+add $1/2$ at the last site. Perturb by a small positive multiple of
+$(-1)^{m-j}\binom mj$ to obtain the second law. An $m$th finite
+difference annihilates polynomials of degree below $m$. The largest
+atom masses differ and remain greater than $1/2$.
+
+For any sufficiently large starting value $L_0$ the multiple can
+be chosen nonzero so the pair is admissible. Indeed all weights
+remain bounded below by a fixed positive number. On a fixed sector
+the profile difference tends to zero pointwise on the boundary rays
+as the multiple tends to zero. Equations \eqref{spacing} and
+\eqref{cancel} give integrable domination in $\log|s|$. Shifting as
+in \eqref{horizontal} bounds the norm by a fixed constant times the
+larger of the two boundary $L^1$ norms.
+
+\emph{Addition of the groups.}
+For an admissible pair at $L$, use Lemma~\ref{synthesis}. For $1\le
+i\le n$, set
+\[
+                  c_i=3i\e^{L/4},\qquad u\longmapsto c_i+\e^{-v_i/2}u .
+\]
+If $w_i>0$, add the images of $|w_i|A_i$ and $|w_i|C_i$ to $P$
+and $Q$ respectively. Interchange the two images if $w_i<0$.
+Call the enlarged measures $P',Q'$. Each pair still matches $m$
+moments by the binomial formula. Equation \eqref{copy} gives
+precisely the terms in \eqref{batch} when the risks of the groups
+are computed separately.
+
+Include the old sites as group zero. All groups have radii at most
+$D=\e^{3L/50}$ about their centers, and distances between groups
+are at least $\e^{L/4}$. All sites are within $\e^{L/3}$ of zero,
+spacings are at least $\e^{-L/3}$, and minimum masses are at least
+$\e^{-5000L}$. These are the required geometric bounds for
+$L'=1000L$. The mass increment is at most $\e^{-9L/10}$, and
+the second moment increment at most $\e^{-9L/10+2L/3}$.
+Both bounds are summable along $L_j=1000^jL_0$. Taking $L_0$
+large at the outset keeps the total mass below $2$ and each new
+atom smaller than the original largest atoms.
+
+\emph{Interactions.}
+Let $H$ be $b_{P'}-b_{Q'}$ minus the function inside the norm
+in \eqref{batch}. Work on $\mathcal S_{5000L}$. When $|s|\le\e^{-L/3}$,
+apply \eqref{cancel} both to the enlarged pair and to the group
+pairs separately. On either displaced line the integral of $|H|$
+over $x=\log|s|\le-L/3$ is bounded by
+\[
+             \poly(L)(D\e^{-L/6})^m\le\e^{-100000L}.
+\]
+For $|s|\ge\e^{-L/3}$ use \eqref{groups} separately for the two
+enlarged laws. The bound after integration is at most
+$2(n+1)^2\poly(L)\exp(-c'\e^{L/6})$. The same pointwise estimates
+give uniform decay at both ends of the strip. By \eqref{horizontal}
+the weight $W$ costs a factor at most $\e^{5000L}\poly(L)$. The
+boundary integral bound preceding \eqref{horizontal} therefore gives
+$\|H\|_{\G}\le\e^{-2000L}$. Together with \eqref{batch} this proves
+admissibility at $1000L$.
+
+\emph{Limit.}
+The measures increase on each side. Their limits have equal finite
+mass and finite second moments. Every site added at stage $j$ is at
+least $3\e^{L_j/4}-\e^{3L_j/50}$, which tends to infinity. Hence
+the union of the sites on each side is locally finite and closed,
+and the limiting supports are countable. Their largest
+atom masses differ, as the new sites never meet an old site.
+For fixed $s>0,y\in\R$, the zeroth, first and second Gaussian-weighted
+moments converge to those of the limits. Hence the risks converge
+pointwise. They increase, since a minimum of integrated nonnegative
+losses can only increase under addition of mass. Thus \eqref{risk}
+passes to the limit by monotone convergence. Fourier inversion bounds
+the discrepancy at every $x$ by $C\e^{-L_j}$, so the limiting
+curves agree. Divide both measures by the common final mass.
+
+\emph{Standardization and smoothing.}
+If $\E X^2<\infty$, then $M_X$ is continuous on $[0,\infty)$.
+In the coordinates of the observation $\sqrt{s}X+Z$ the three
+Gaussian-weighted moments depend continuously on $s$ at fixed
+observation, by domination. The minimized risk density and its
+difference from the risk density of the zero estimator are continuous
+pointwise. The minimized risk and the gain over the zero estimator
+are both nonnegative and their integrals sum to $\E X^2$. Fatou's
+lemma for both therefore gives continuity of both integrals.
+Thus our laws have the same variance $M_X(0)=M_Y(0)$. It is positive
+since two point masses would be congruent. Center the laws and
+divide by the common standard deviation. Equation \eqref{copy}
+preserves equality of the curves, and the original discrepancy
+between the largest atom masses persists.
+
+For independent standard Gaussian $G$ and any $t>0$ one has
+\begin{equation}\label{heat}
+ M_{U+\sqrt t G}(s)=\frac{t}{1+st}+
+                \frac{1}{(1+st)^2}M_U\left(\frac{s}{1+st}\right).
+\end{equation}
+Indeed given $U$ and the observation $y$, the conditional mean is
+$(U+t\sqrt s\,y)/(1+st)$ and the variance is $t/(1+st)$.
+Apply the conditional variance formula, dividing the observation
+by $\sqrt{1+st}$ for the remaining estimation problem.
+Take $U=\sqrt{1-t}X$ and $\sqrt{1-t}Y$ for the standardized pair.
+Equality follows from \eqref{copy} and \eqref{heat}. Congruence of
+the smoothed laws would imply congruence of the original pair by
+cancellation of $\exp(-t\xi^2/2)$ in their characteristic functions.
+Each new density is a positive average of translated Gaussian
+densities. Its entire extension follows by integration, since on a
+horizontal strip the integrand is bounded by
+$(2\pi t)^{-1/2}\exp((\im z)^2/(2t))$ independently of the shift.
+
+Write $\phi_t$ for the density of $N(0,t)$ for $t>0$.
+For $1/2\le t<1$ the new density at each real $x$ satisfies
+\begin{align*}
+ \E\phi_t(x-U)
+ &=\phi_t(x)\E \exp\big((2xU-U^2)/(2t)\big)\\
+ &\ge \phi_t(x)\left(1-\frac{1-t}{2t}\right)\ge t\phi_t(x).
+\end{align*}
+We used $\e^v\ge1+v$. Also $\phi_1\ge\sqrt{t}\phi_t\ge t\phi_t$.
+Subtracting the common subprobability $tN(0,t)$ gives the claimed
+total variation bound.
+\end{proof}
+
+\emph{High moments of the examples.}
+We may take $n\ge1$ at every stage. If the sum in \eqref{batch} is
+empty, take $A_1=C_1=\delta_0$, $v_1=0$ and $w_1=\e^{-2000L}$.
+This preserves \eqref{sizes} and \eqref{batch}. Before normalization
+the first new group on each side has mass at least $\e^{-2000L_j}$,
+and all its sites have distance at least $2\e^{L_j/4}$ from zero.
+Its contribution to the absolute moment of order $p\ge8000$ is at least
+$2^p\e^{(p/4-2000)L_j}$. The groups are disjoint over the stages, so
+the moment diverges. Normalization and any affine change with nonzero
+slope preserve divergence. Conditioning on $G$ gives the same conclusion
+for each smoothed law with $0<t<1$.

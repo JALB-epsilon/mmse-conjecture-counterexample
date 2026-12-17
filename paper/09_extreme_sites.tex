@@ -1,0 +1,115 @@
+\section{Reconstruction from the extreme sites}
+
+For the rest of the proof all estimates are uniform on the circle of
+Lemma~\ref{circle}. Write
+\[
+ X_A(t,z)=\e^{-tR^2/2}P_A(-t,z),\qquad
+ P(z)=(E(z),E'(z),E''(z)).
+\]
+Then $X_A=P+O(\e^{-bt})$ for some $b>0$, since a site $x$ contributes
+at rate $(R^2-x^2)/2$. Any such rate $b$ may decrease from one
+estimate to the next. We use the same notation for the other laws,
+each normalized at its own radius. The endpoint vector has
+\[
+ \loss(P)=\frac{4R^2pq}{E},\qquad E'(w)\ne0.
+\]
+
+\subsection{Radii and endpoint masses}
+By homogeneity of $\loss$,
+\begin{equation}\label{outer}
+ \e^{-tR^2/2}\sym_A(-t,z)
+ =4R^2pq\left(\frac1{E(z)}+\frac1{E(-z)}\right)+O(\e^{-bt}).
+\end{equation}
+The main term has a simple pole at $w$. For $p\ne q$, $E(-w)\ne0$,
+so clearing the even denominator $E(z)E(-z)$ leaves a nonzero
+numerator at $w$. For $p=q$, use just $E(z)$ as the even denominator.
+If $R_B<R$ the $B$ term at this scale decays exponentially and
+Lemma~\ref{test} gives a contradiction. Interchanging the two inputs
+gives $R=R_B$.
+
+At a common radius, if neither $E_B(w)$ nor $E_B(-w)$ vanishes,
+the difference of the two leading terms in \eqref{outer} still has
+a nonzero numerator at $w$ after multiplication by the same
+denominator and $E_B(z)E_B(-z)$. Thus one vanishes. Reflect $B$ if
+necessary to make $E_B(w)=0$. Its endpoint masses then have the
+same ratio as $p,q$ and are $\lambda p,\lambda q$ with $\lambda>0$.
+The main term for $B$ is $\lambda$ times that for $A$. The same test
+forces $\lambda=1$.
+
+\subsection{First unequal interior masses}
+For any nonzero signed difference of masses supported strictly
+inside $[-R,R]$, let $r$ be its largest absolute site and let
+$\gamma=(R^2-r^2)/2$. Its normalized vector is
+\begin{equation}\label{shell}
+ \e^{-\gamma t}\big(U(z)+O(\e^{-bt})\big),\qquad U_0(w)\ne0,
+\end{equation}
+with $U$ entire coordinatewise. Indeed if $r=0$ the first coordinate
+is a nonzero constant. Otherwise it is
+$u_+\e^{rz}+u_-\e^{-rz}$ with real coefficients, at least one
+nonzero. At $w$, the argument of $\e^{2rw}$ is $\pi r/R\in(0,\pi)$,
+which precludes cancellation.
+
+We use the first and mixed second derivatives of $\loss$ at $P$,
+writing $L=E'$,
+\begin{align}
+ D\loss_P[U]&=U_2-2LU_1/E+L^2U_0/E^2,\label{first}\\
+ D^2\loss_P[U,V]&=-2(EU_1-LU_0)(EV_1-LV_0)/E^3.\label{second}
+\end{align}
+If two vectors tend exponentially to $P$ and their difference is
+\eqref{shell}, their values of $\loss$ differ by
+$\e^{-\gamma t}(D\loss_P[U]+O(\e^{-bt}))$. This follows by integrating
+the derivative along their difference. Uniform bounds hold since the
+first coordinates stay away from zero on the compact circle.
+
+Suppose first that $p\ne q$ and that the oriented laws differ.
+Apply \eqref{shell} to $A-B$. After multiplication by
+$\e^{(\gamma-R^2/2)t}$ the leading term of $F(-t,z)$ is \eqref{first} plus its reflection in $z$.
+The reflected term is regular at $w$. After multiplication by
+$E(z)^2E(-z)^2$ the numerator at $w$ is
+$E(-w)^2L(w)^2 U_0(w)\ne0$. This contradicts Lemma~\ref{test}.
+
+\subsection{Equal endpoint masses}
+Suppose now $p=q$. The leading endpoint vector $P$ is common to all
+four orientations. Write $X=X_A$, $X'=X_{A^*}$, $Y=X_B$ and
+$Y'=X_{B^*}$, where the primes on these four letters indicate
+reflection. Assume for a contradiction that $A$ differs from both
+$B$ and $B^*$. The two differences $X-Y$ and $X-Y'$ have the form
+\eqref{shell}, say with rates $\alpha,\beta$ and vectors $U,V$.
+Set $T=Y+Y'-X$. Its first coordinate tends to $E$ uniformly on
+$\Gamma$. For all large $t$ we therefore have the exact decomposition
+\begin{align}
+ \e^{-tR^2/2}F(-t,z)
+ &=\big[\loss(X)+\loss(T)-\loss(Y)-\loss(Y')\big]\notag\\
+ &\quad+\big[\loss(X')-\loss(T)\big].\label{decomp}
+\end{align}
+The first bracket is a mixed difference based at $T$, with increments
+$X-Y$ and $X-Y'$. Integrating the second derivative over the
+parallelogram, and using the common exponential convergence to $P$,
+gives
+\[
+ \e^{-(\alpha+\beta)t}
+ \big(D^2\loss_P[U,V]+O(\e^{-bt})\big).
+\]
+The second bracket vanishes identically if $X+X'=Y+Y'$.
+Otherwise $X'-T$ is a signed difference of the form \eqref{shell}
+with rate $\gamma$ and vector $W$, and the bracket equals
+\[
+ \e^{-\gamma t}\big(D\loss_P[W]+O(\e^{-bt})\big).
+\]
+Use $\gamma=\infty$ for a vanishing second bracket.
+
+If $\gamma<\alpha+\beta$, the leading term comes from the second
+bracket. It has denominator $E^2$ and numerator $L(w)^2W_0(w)\ne0$
+at $w$.
+If $\gamma\ge\alpha+\beta$, multiply the leading expression by
+$E^3$. By \eqref{second} its value at $w$ is
+\[
+ -2 L(w)^2 U_0(w)V_0(w)\ne0.
+\]
+This also holds at equality of the two rates, since the term
+\eqref{first} has at most a double pole. In either case
+\eqref{lim} holds with
+$a=\min(\alpha+\beta,\gamma)-R^2/2$ and the indicated even
+denominator. Lemma~\ref{test} again gives a contradiction. Hence
+$A=B$ or $A=B^*$, proving that condition~4 implies condition~1 for two finite laws.
+\hfill$\square$

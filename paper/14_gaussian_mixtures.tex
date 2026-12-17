@@ -1,0 +1,46 @@
+\section{Recovering a common Gaussian component}\label{mixproof}
+
+Subtracting the smallest component variance from both mixtures
+creates an atom in at least one of them. We can read the total
+mass of the atoms from the high-SNR limit. For a finite Gaussian
+mixture $U$ write $\rho_U$ for the weight
+in components of positive variance. The MMSE dimension formula
+of Wu and Verd\'u \cite[Theorem~15]{dim} gives
+\begin{equation}\label{dimlimit}
+                     \lim_{s\to\infty}sM_U(s)=\rho_U.
+\end{equation}
+We include a direct argument. Revealing the component label can
+only decrease the risk. A Gaussian component of variance $b$
+has risk $b/(1+sb)$, giving the lower bound.
+For the upper bound write $W=\sqrt s U+Z$ and estimate the noise
+$Z$. Its minimum squared loss equals $sM_U(s)$. For fixed $K>0$
+use $W-\sqrt{s}a$ when $|W-\sqrt{s}a|\le K$ for an atomic site
+$a$, and zero elsewhere. The intervals for distinct atomic sites
+are disjoint for all large $s$. For a realization $(U,Z)$ with $U$ equal to an atomic
+site, the estimator eventually returns $Z\mathbf1_{\{|Z|\le K\}}$.
+For any other value of $U$ it eventually returns zero. Domination
+by $(|Z|+K)^2$ gives the limiting risk
+$\rho_U+(1-\rho_U)\E[Z^2\mathbf1_{\{|Z|>K\}}]$.
+Letting $K\to\infty$ proves the upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{mixture}]
+By Theorem~\ref{propagation} we may suppose the set of positive
+levels of agreement is unbounded. Let $c$ be the smallest component
+variance occurring in either mixture. Subtract $c$ from every
+component variance to define residual mixtures $U,V$. If $c>0$,
+\eqref{heat} gives agreement of $M_U,M_V$ at the levels
+$s/(1+cs)$. These form a bounded infinite set, so
+Theorem~\ref{propagation} gives equality everywhere. If $c=0$,
+the residual laws already have agreement on an unbounded set.
+In both cases \eqref{dimlimit} gives $\rho_U=\rho_V$. At least one
+residual mixture has atoms. Thus both have the same positive
+weight at variance zero, which proves the assertion about the
+minimum variance.
+
+If all components of $X$ have the same variance, that variance
+must equal $c$. The residual laws are both finite, and their
+agreement at infinitely many levels gives congruence by
+Theorem~\ref{finite}. They are the discrete laws of component
+means, with repeated sites combined. Restoring the common Gaussian
+preserves congruence.
+\end{proof}

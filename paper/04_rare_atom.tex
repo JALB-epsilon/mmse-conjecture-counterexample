@@ -1,0 +1,213 @@
+\section{The effect of a rare central atom}\label{packets}
+We now construct the pairs in Lemma~\ref{synthesis}. In one
+measure we insert a small atom between two neighbors. In the other
+we change the masses at the existing sites to match its moments.
+Use the sites $j-1$, $0\le j\le m$. Call the $m$ nonzero sites
+\emph{ordinary}. Let
+$P_0$ be uniform on them, and put
+\[
+ \Delta=\sum_{j=0}^m(-1)^{m-j}\binom mj\delta_{j-1},\qquad
+ V=\delta_0-\Delta/\Delta(\{0\}).
+\]
+The signed measure $V$ is carried by the ordinary sites and matches
+the first $m$ moments of $\delta_0$ in our convention. Let
+$a=2P_0(\{1\})=2/m$, and for large real $N$ define
+\[
+ q_N=a\e^{-N},\qquad P_N=P_0+q_N\delta_0,\qquad Q_N=P_0+q_NV.
+\]
+Both measures are positive with mass $1+q_N$. Write $T_N=b_{P_N}-
+b_{Q_N}$ and $t_N=\wt T_N$. We postpone normalization until the
+end of the approximation. In particular, no factor $(1+q_N)^{-1}$
+occurs in the transforms below. The inversion in
+Section~\ref{approximation} uses rectangles of half-width $D$ and
+half-height $H$. We prove transform estimates on the larger scale
+$K$, with $K+2<m/2$ so that moment cancellation controls the strip.
+Fix
+\[
+              K=250000,\qquad D=200000,\qquad H=100000 .
+\]
+
+\begin{lemma}[Upper bounds]\label{upper}
+For all sufficiently large $N$, $t_N$ is holomorphic on a neighborhood
+of $|\im\zeta|\le K$, and there is a constant $C$ such that
+\begin{equation}\label{packetEst}
+ |t_N(u+\ii\eta)|\le\poly(N)\e^{-N}
+               \exp\{-\pi |u|/(N+C\log N)\},\quad |\eta|\le K .
+\end{equation}
+In particular $\|T_N\|_{\G}\le\poly(N)$.
+For all sufficiently large $L$, uniformly over the admissible pairs,
+$f=b_P-b_Q$ satisfies
+\begin{equation}\label{prepEst}
+ |\wt f(u+\ii\eta)|\le\exp\{100L-\pi |u|/(6L)\},\qquad |\eta|\le H,
+\end{equation}
+with holomorphy on a neighborhood of that strip.
+\end{lemma}
+
+\begin{proof}
+For \eqref{packetEst} take $A=N+O(1)$ in Lemma~\ref{sector}.
+For $|s|\le d^{-2}$ with $d=m+1$, \eqref{cancel} gains the factor
+$q_N$ from the variation of the perturbation. For
+$d^{-2}\le |s|\le 256N$, use \eqref{two}. Both posterior means
+are bounded by $\poly(A)d$ by \eqref{guard}. Integrating the resulting
+bound costs at most $q_N\poly(A)|s|$. For $|s|\ge256N$ use
+\eqref{spacing} and split $\exp(-|s|/128)$ into two equal factors.
+One is at most $\e^{-N}$, and the other absorbs every fixed power
+of $|s|$. Since $m/2>K+2$, throughout the logarithmic strip we have
+\[
+ |T_N(x+\ii v)|\e^{(K+1)|x|}
+                 \le \poly(N)\e^{-N}\e^{-|x|}.
+\]
+Equation \eqref{horizontal} gives the result.
+
+For \eqref{prepEst} use $A=5L$ and divide the real $x$-axis at
+$\pm 2L/3000$. On the middle interval use \eqref{spacing} with
+$\delta=0$. To the left use \eqref{cancel} with $D=\e^{L/3000}$.
+To the right the spacing bound gives the additional factor
+$\exp(-\e^{x-2L/3000}/128)$. After multiplication by
+$\e^{(H+2)|x|}$ the resulting uniform bound is
+$\poly(L)\e^{2(H+2)L/3000}$. This is less than $\e^{99L}$ for
+large $L$. Now $\theta_{5L}\ge\pi/(6L)$, giving \eqref{prepEst}.
+\end{proof}
+
+A translate $T_N(\cdot-v)$ contributes $\e^{-\ii vu}t_N(u)$ at
+frequency $u$. To cancel $\wt f(u)$ at small cost in mass we seek
+a transform of size at least $W(u)^{-1}$ up to powers of $N$.
+At $u=N^2/\pi$ this is $\e^{-2N}$. At bounded frequencies we use
+a fixed combination of two transforms. Both estimates must hold
+on rectangles so that we can control the translations in the
+approximation following \eqref{inverse}.
+
+\begin{lemma}[Two lower bounds]\label{nonvanish}
+There is a constant $J$ such that, for large $N$,
+\begin{equation}\label{high}
+ |t_N(\zeta)|\ge N^{-J}\e^{-2N}
+ \quad\text{if}\quad
+ |\re\zeta-N^2/\pi|\le K,\quad |\im\zeta|\le K.
+\end{equation}
+For every compact set $E$ in the strip $|\im\zeta|\le K$, some
+$h>1$ has the property that for all sufficiently large $N$
+\begin{equation}\label{low}
+ \frac{t_N(\zeta)}{q_N}-\frac{t_{hN}(\zeta)}{q_{hN}}\ne0
+                             \qquad(\zeta\in E).
+\end{equation}
+\end{lemma}
+
+We first derive the response of the central sites, then prove
+\eqref{low}. Section~\ref{residue} proves \eqref{high}.
+
+\subsection{Insertion of the central site}\label{insert}
+For a fixed $N$, abbreviate $q=q_N$ and write
+\[
+ T_N(\log s)=G_N(s)+H_N(s),\quad
+ G_N=B_{P_N}-B_{P_0},\quad H_N=B_{P_0}-B_{Q_N}.
+\]
+For $s>0$ set $z=sy$ and
+\[
+                 \Phi(z)=\int\e^{uz-su^2/2}\,\dd P_0(u).
+\]
+Completing the square after adding the atom gives
+\begin{equation}\label{G}
+ G_N(s)=\frac{q\sqrt s}{\sqrt{2\pi}}\int_\R
+ \e^{-z^2/(2s)}\left(\frac{\Phi'(z)}{\Phi(z)}\right)^2
+                      \frac{\Phi(z)}{\Phi(z)+q}\,\dd z .
+\end{equation}
+Keeping only the sites $\pm1$ in $\Phi$ gives $a\e^{-s/2}\cosh z$.
+Denote the corresponding expression by
+\begin{equation}\label{model}
+ G^*_N(s)=\frac{q\sqrt s}{\sqrt{2\pi}}\int_\R
+      \frac{\e^{-z^2/(2s)}\tanh^2 z}
+           {1+\exp(s/2-N-\log\cosh z)}\,\dd z .
+\end{equation}
+
+For $s>0$ and also for $s=S+\ii T$ with $0<S\le 3N/2$ and
+$|T|\le c_0 S$ for a sufficiently small fixed $c_0$, one has
+\begin{equation}\label{replacement}
+                 |G_N(s)-G^*_N(s)|\le Cq |s|\,\e^{-S}.
+\end{equation}
+Here and below the constants in these bounds may depend on the
+fixed set of ordinary sites. To prove this use the original coordinate
+$y$, so $\Phi$ is evaluated at $sy$. The denominators of $P_0$ and of
+its restriction to $\{-1,1\}$ satisfy \eqref{guard} with a fixed $A$ and, after factoring out the
+Gaussian in $y$, have modulus at least $c a\e^{-S/2+S|y|}$.
+In particular, we can work in the truncated sector of fixed
+aperture even though the mass of the new atom tends to zero. Indeed
+the nearer of the two unit sites gives
+\[
+ q|\e^{-sy^2/2}|
+ \le 2\e^{-N+S/2-S|y|}D_{P_0}(S,y)
+ \le 2\e^{-N/4}D_{P_0}(S,y).
+\]
+Choose $c_0$ smaller than the slope of a common sector for the
+ordinary sites, the adjusted ordinary sites and the pair $\{-1,1\}$. By
+\eqref{guard} and the triangle inequality,
+\[
+ |D_{P_N}(s,y)|\ge(c-2\e^{-N/4})D_{P_0}(S,y).
+\]
+This also holds with only the two unit sites retained in $P_0$.
+Thus $|q/\Phi(sy)|=O(\e^{-N/4})$ in both cases, and the integrals in
+the original coordinate are holomorphic near this truncated sector.
+On the entire positive ray use positivity instead. The squared means and the last factor in \eqref{G} are
+uniformly bounded. For $|y|\le3/2$, the ordinary sites with
+$|u|\ge2$ have total modulus at most
+$C\e^{S(|y|-3/2)}$ times the larger unit-site modulus, since
+\[
+              (|u|-1)|y|-(u^2-1)/2\le |y|-3/2 .
+\]
+This bounds the change in the product of the last two factors in
+\eqref{G}. Indeed let $\Phi_*$ be the sum over $\pm1$ and
+$R=\Phi-\Phi_*$. The quotient $\Phi'/\Phi$ changes by
+$(R'\Phi_*-\Phi_*'R)/(\Phi\Phi_*)$ and the last factor by
+$qR/((\Phi+q)(\Phi_*+q))$. The same bound holds trivially for $|y|>3/2$. Finally
+\[
+   \int_\R\e^{-Sy^2/2+S|y|}\,\dd y
+               \le 2\sqrt{2\pi/S}\,\e^{S/2},
+\]
+which proves \eqref{replacement}. The real-$z$ integral in
+\eqref{model} agrees with the expression in the original coordinate on
+the truncated sector by holomorphy and equality on the real interval.
+Indeed the logistic denominator there is bounded away from zero.
+
+\subsection{Bounded frequencies}
+Write $U_N(s)=T_N(\log s)/(q_Ns)$ for $s>0$. We claim that for
+each fixed $h>1$ the following convergence is uniform on $E$.
+\begin{equation}\label{gate}
+ N^{-1+\ii\zeta}\left(\frac{t_N(\zeta)}{q_N}
+             -\frac{t_{hN}(\zeta)}{q_{hN}}\right)
+      \longrightarrow -\int_2^{2h} v^{-\ii\zeta}\,\dd v .
+\end{equation}
+By $s=Nv$ the left side equals the integral of
+$v^{-\ii\zeta}(U_N(Nv)-U_{hN}(Nv))$ over $v>0$.
+Put $z=\sqrt s\,w$ in \eqref{model}. For $v\ne 2$, dominated
+convergence gives $G^*_N(Nv)/(q_N Nv)\to\mathbf 1_{\{v<2\}}$.
+Equation \eqref{replacement} transfers this limit to $G_N$.
+The ordinary weights of $Q_N$ differ from those of $P_0$ by a
+relative $O(q_N)$. The minimum of each weighted squared loss changes
+by at most the same relative amount. Thus
+$|H_N(s)|\le Cq_N\e^{-s/128}$ by \eqref{spacing}. The asserted
+pointwise limit follows off $2,2h$.
+
+Here are bounds justifying uniform convergence. From \eqref{two},
+$U_N$ is bounded uniformly on the whole positive ray by the fixed
+support and the total variation of $\delta_0-V$. For $s\le N$ the
+posterior means of $P_N$ and $Q_N$ differ from
+the unperturbed mean by at most $C\e^{-N/2}$. For $P_N$
+this uses $\Phi(sy)\ge a\e^{-s/2}$, and for $Q_N$ it
+uses the relative change of weights. Dividing \eqref{two} by the
+perturbation size leaves the same signed measure $\delta_0-V$ for
+both $N$ and $hN$, so
+$|U_N(s)-U_{hN}(s)|\le C\e^{-N/2}$. On $0<s\le1$ a further
+bound is $Cs^{m/2-1}$ by \eqref{cancel}. Here the real denominators
+satisfy \eqref{guard} with constant one and the proof of
+\eqref{cancel} uses only bounded support. The bound extends from
+$s\le d^{-2}$ to $s\le1$ by adjusting $C$. Combining these last
+two bounds with exponents $1/3$ and $2/3$ respectively gives
+$|U_N(s)-U_{hN}(s)|\le C\e^{-N/6}s^{(m-2)/3}$. Since $(m-2)/3>K$,
+this makes the integral on $s\le1$ tend to zero even after multiplication by
+$\max(v^K,v^{-K})$. The interval $1\le s\le N$ costs only a
+polynomial in $N$ times $\e^{-N/2}$. On $v\ge 256h$,
+\eqref{spacing} for the individual measures gives an integrable
+exponential bound after division by $q_{hN}$, uniformly for large
+$N$. This proves \eqref{gate} by dominated convergence on the
+remaining region. Taking $h$ close enough to $1$ makes the real
+part of $v^{-\ii\zeta}/2^{-\ii\zeta}$ positive on $[2,2h]$
+uniformly for $\zeta\in E$, proving \eqref{low}.

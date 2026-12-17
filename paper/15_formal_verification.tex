@@ -1,0 +1,78 @@
+\section{Formal verification}\label{formal}
+
+The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample}{\texttt{mmse-conjecture-counterexample} repository}
+contains this manuscript, the Lean~4 proofs and a
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/RESULTS.md}{guide to the numbered results}.
+The Lean kernel and Lean4Lean replayed the proofs in 465 library modules
+and 18 supplements. The \href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/verification/full/evidence/kernel.txt}{SHA-256 digest}
+of these sources begins with \texttt{c24b7cdc89dab874}.
+Nanoda, con-ron and con-leche checked the exported declarations.
+The only axioms are \id{propext}, \id{Classical.choice}
+and \id{Quot.sound}.
+The proofs import only project modules and Mathlib. The verification
+tools adapt those of the
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/4c8149c4e0dba3d13af1f0c624f595b44a06b40b}{Gaussian counterexample repository}~\cite{bmsgauss}.
+
+The public statements use conditional expectation given the noisy
+observation. Theorem \id{posterior\_integral} proves the Gaussian
+integral formula on arbitrary probability spaces. The proposition
+\id{Referee.GaussianChannelConjecture}, stated using Mathlib alone,
+asks for identification on one space with square-integrable inputs and
+standard Gaussian noise independent of the pair. For the counterexample
+both inputs attain the same minimum risk over all Borel estimators,
+with $0<M_X(s)=M_Y(s)\le (1+s)^{-1}$ for $s\ge0$ and $M_X(0)=1$.
+A separate proof minimizes the risk by completing the square at each
+observation.
+
+In \texttt{verification/}, \texttt{TheoremOne.lean} proves
+Theorem~\ref{main} with $X,Y$ fixed before $t$, and verifies the
+rescaling in Theorem~\ref{three-sharp}. \texttt{GaussianExtremality.lean}
+checks the equality case in Section~\ref{origin}. The
+\href{https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/main/verification/full}{additional proofs}
+include the high moments in Section~\ref{iteration} for the same pair,
+the bounds in Lemmas~11 and~12, the two integral rates and the
+constant $4\pi^3(1-\ii)$ in Section~\ref{residuecomparison}, and
+the local evenness argument in Lemma~14.
+The table uses the namespace \id{MMSE}.
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Result & Lean declaration\\
+\hline
+Negation on a common space & \id{Audit.disproof}\\
+Common noise and minimum risk & \id{Audit.common\_noise\_counterexample}\\
+Negation for standardized laws & \id{conjecture\_one\_false}\\
+Theorem~\ref{main}, countable carriers & \id{countable\_counterexample}\\
+Theorem~\ref{main}, smoothing at one $t$ & \id{analytic\_counterexample}\\
+Theorem~\ref{finite} & \id{finite\_compact\_iff}\\
+Theorem~\ref{propagation} & \id{bounded\_transfer}\\
+Theorem~\ref{mixture} & \id{gaussian\_mixture\_recovery}\\
+Identity~\eqref{immse} & \id{entropy\_area}\\
+Corollary~\ref{entropy}, countable laws & \id{countable\_counterexample\_entropy}\\
+Corollary~\ref{entropy}, smoothing at one $t$ & \id{analytic\_counterexample\_entropy}\\
+Corollary~\ref{entropy}, finite reference & \id{finite\_compact\_entropy}\\
+Corollary~\ref{entropy}, mixtures & \id{gaussian\_mixture\_recovery}\\
+Theorem~\ref{rates} & \id{finite\_two\_limits}, \id{bounded\_power}\\
+Theorem~\ref{design} & \id{generic\_design}, \id{fixed\_design}\\
+Theorem~\ref{three-sharp}, part 1 & \id{three\_site\_sample\_example}\\
+Theorem~\ref{three-sharp}, part 2 & \id{three\_site\_bad\_eight\_example}\\
+Almost-everywhere threshold & \id{three\_site\_generic\_channel}\\
+Proposition~\ref{three-order} & \id{Audit.normalized\_three\_site\_example}\\
+\hline
+\end{tabular}
+\end{center}
+\smallskip
+
+The contour argument uses \id{Low.flat\_contour} and
+\id{Low.pole\_test}. The transfer argument uses
+\id{Low.flat\_identity}. The proof of the entropy identity
+differentiates the entropy of the standardized output and uses
+continuity at zero signal strength. The library also gives the
+heat-time derivative and the limit of the entropy difference at
+infinite heat time.
+The rational certificates in Appendix~\ref{three-atoms} use exact
+arithmetic. The Lean proofs check the signs on smaller boxes
+inside the displayed ones.
