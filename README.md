@@ -10,7 +10,9 @@
 
 **Lean library:** [sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [History](HISTORY.md)
 
-The release [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6) contains version 2 of [arXiv:2612.27963](https://arxiv.org/abs/2612.27963). Every numbered statement of that version has a formal proof, and the links in its margin lead to this release. The Lean library, the first manuscript and their verification records are unchanged from [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5), which is arXiv version 1. The description below follows the numbering of the first version. The [guide](journal/README.md#correspondence-of-numbered-results) compares the two.
+**Current release: [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6).** It contains version 2 of [arXiv:2612.27963](https://arxiv.org/abs/2612.27963). Every numbered statement of the article has a formal proof, and the links in its margin lead to this release.
+
+The Lean library and the files of the first version (arXiv version 1) are unchanged. Earlier releases are listed in the [history](HISTORY.md). The description below follows the numbering of the first version, and the [guide](journal/README.md#correspondence-of-numbered-results) compares the two.
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 
