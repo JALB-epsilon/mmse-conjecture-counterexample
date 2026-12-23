@@ -2,7 +2,7 @@
 
 **Jose Antonio Lara Benitez**
 
-**Second version (current):** [article](journal/paper/mmse-conjecture.pdf) · [LaTeX sources](journal/paper/) · [Lean files for this version](journal/lean/) · [guide and changes](journal/README.md) · [arXiv source](journal/paper/mmse-conjecture-arxiv.zip)
+**Second version (current):** [article](version2/paper/mmse-conjecture.pdf) · [LaTeX sources](version2/paper/) · [Lean files for this version](version2/lean/) · [guide and changes](version2/README.md) · [arXiv source](version2/paper/mmse-conjecture-arxiv.zip)
 
 **DOI of the paper:** [10.48550/arXiv.2612.27963](https://doi.org/10.48550/arXiv.2612.27963), which always leads to the newest version
 
@@ -12,7 +12,7 @@
 
 **Current release: [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6).** It contains version 2 of [arXiv:2612.27963](https://arxiv.org/abs/2612.27963). Every numbered statement of the article has a formal proof, and the links in its margin lead to this release.
 
-The Lean library and the files of the first version (arXiv version 1) are unchanged. Earlier releases are listed in the [history](HISTORY.md). The description below follows the numbering of the first version, and the [guide](journal/README.md#correspondence-of-numbered-results) compares the two.
+The Lean library and the files of the first version (arXiv version 1) are unchanged. Earlier releases are listed in the [history](HISTORY.md). The description below follows the numbering of the first version, and the [guide](version2/README.md#correspondence-of-numbered-results) compares the two.
 
 Let $Z$ be standard Gaussian noise independent of a real input $X$. The function
 

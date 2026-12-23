@@ -20,7 +20,7 @@ Run these commands from the root of the repository. `readers` is the `bin` direc
 
 ```sh
 work="$(mktemp -d)"; root="$PWD"
-(cd journal/lean && lake exe cache get && lake build)
+(cd version2/lean && lake exe cache get && lake build)
 git clone https://github.com/digama0/lean4lean.git "$work/lean4lean"
 git -C "$work/lean4lean" checkout --detach 9e068dc21e6bebb8642e00c91305d03794355c46
 python3 verification/prepare_replay.py "$work/lean4lean"
@@ -28,10 +28,10 @@ python3 verification/prepare_replay.py "$work/lean4lean"
 git clone https://github.com/leanprover/lean4export.git "$work/export"
 git -C "$work/export" checkout --detach cb4cd708e90f35252735c662bc97b55980d780a4
 mkdir "$work/driver"
-cp "$work/export/Export.lean" journal/verification/JournalExport.lean journal/verification/lakefile.toml lean-toolchain "$work/driver"
+cp "$work/export/Export.lean" version2/verification/JournalExport.lean version2/verification/lakefile.toml lean-toolchain "$work/driver"
 (cd "$work/driver" && lake build journal_export)
 
-cd journal/lean
+cd version2/lean
 modules="$(ls *.lean | sed 's/\.lean$//' | grep -v '^Journal$')"
 lake env leanchecker -v Journal $modules
 lake env "$work/lean4lean/.lake/build/bin/project_replay" Journal $modules

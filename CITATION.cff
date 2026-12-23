@@ -9,7 +9,7 @@ authors:
   - family-names: Lara Benitez
     given-names: Jose Antonio
 repository-code: https://github.com/JALB-epsilon/mmse-conjecture-counterexample
-url: https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/journal/paper/mmse-conjecture.pdf
+url: https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/version2/paper/mmse-conjecture.pdf
 abstract: >-
   This Lean 4 development constructs two centered unit-variance laws, distinct
   even up to reflection, with equal minimum mean-square error at every

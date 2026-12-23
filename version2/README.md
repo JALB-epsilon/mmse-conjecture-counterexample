@@ -2,6 +2,8 @@
 
 This is the second version of the article, with the Lean proofs written for it. The first version is [arXiv:2612.27963v1](https://arxiv.org/abs/2612.27963v1), identical to the release [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). The main theorems are the same. The exposition is new, and every numbered statement has a formal proof in Lean 4.
 
+In the release `manuscript-2026-12-23-r6`, to which the links in the article lead, this folder is called `journal/`. The article and the Lean files are the same.
+
 ## Files
 
 | Path | Content |

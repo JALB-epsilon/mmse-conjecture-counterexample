@@ -4,7 +4,7 @@ The dates below record repository changes and checks. The [manuscript](paper/mms
 
 ## Manuscript revisions
 
-The current revision is [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6). It adds the second version of the article and the Lean proofs written for it in [`journal/`](journal/README.md) and leaves the library, the first manuscript and their records unchanged. The preceding revision is [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). It traces the main idea to my answer to the Gaussian characterization question of Braverman, Mallows and Shepp. It also cites Yamana’s Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
+The current revision is [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6). It adds the second version of the article and the Lean proofs written for it in [`version2/`](version2/README.md) and leaves the library, the first manuscript and their records unchanged. The preceding revision is [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). It traces the main idea to my answer to the Gaussian characterization question of Braverman, Mallows and Shepp. It also cites Yamana’s Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
 
 | Revision | Contents |
 |---|---|
