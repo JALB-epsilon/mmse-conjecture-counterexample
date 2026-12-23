@@ -1,0 +1,51 @@
+% Cancellation of waves. Each panel shows the old difference f, a new wave g=-f+e*h, and their exact sum e*h.
+% The next panel starts from h, the sum enlarged by 1/e (e=.12, frames of half-height .126 and 1.05).
+\begin{tikzpicture}[x=1cm,y=1cm,
+  declare function={
+   bump(\x,\s)=exp(-(\x-1.8)*(\x-1.8)/(2*\s*\s));
+   fone(\x)=.92*bump(\x,.62)*cos(deg(3.1*(\x-1.62)));
+   ftwo(\x)=.92*bump(\x,.64)*sin(deg(7.2*(\x-1.62)));
+   fthree(\x)=.92*bump(\x,.66)*cos(deg(14*(\x-1.7)));
+   ffour(\x)=.92*bump(\x,.68)*sin(deg(24*(\x-1.7)));},
+  wv/.style={line width=1pt,line join=round},
+  own/.style={wv,ink}, opp/.style={wv,rust,densely dashed}, sum/.style={wv,black},
+  base/.style={black!35,line width=.4pt},
+  every plot/.style={domain=0:3.6,samples=180,variable=\x}]
+ % enlargement of the small sum of one panel into the next one
+ \foreach \k in {0,1} {
+  \fill[black!7] ({4.55*\k+3.6},-1.774)--({4.55*\k+4.55},1.05)--({4.55*\k+4.55},-1.05)--({4.55*\k+3.6},-2.026)--cycle;
+  \draw[black!30,line width=.4pt] ({4.55*\k},-2.026) rectangle ({4.55*\k+3.6},-1.774);
+  \draw[black!30,line width=.4pt] ({4.55*\k+3.6},-1.774)--({4.55*\k+4.55},1.05) ({4.55*\k+3.6},-2.026)--({4.55*\k+4.55},-1.05);
+ }
+ \foreach \k in {1,2} {\draw[black!30,line width=.4pt,fill=white] ({4.55*\k},-1.05) rectangle ({4.55*\k+3.6},1.05);}
+ % first step
+ \draw[base] (0,0)--(3.6,0) (0,-1.9)--(3.6,-1.9);
+ \fill[ink!14] plot (\x,{fone(\x)})--(3.6,0)--(0,0)--cycle;
+ \draw[own] plot (\x,{fone(\x)});
+ \draw[opp] plot (\x,{-fone(\x)+.12*ftwo(\x)});
+ \draw[sum] plot (\x,{-1.9+.12*ftwo(\x)});
+ % second step
+ \begin{scope}[xshift=4.55cm]
+  \draw[base] (0,0)--(3.6,0) (0,-1.9)--(3.6,-1.9);
+  \fill[ink!14] plot (\x,{ftwo(\x)})--(3.6,0)--(0,0)--cycle;
+  \draw[own] plot (\x,{ftwo(\x)});
+  \draw[opp] plot (\x,{-ftwo(\x)+.12*fthree(\x)});
+  \draw[sum] plot (\x,{-1.9+.12*fthree(\x)});
+ \end{scope}
+ % third step
+ \begin{scope}[xshift=9.1cm]
+  \draw[base] (0,0)--(3.6,0) (0,-1.9)--(3.6,-1.9);
+  \fill[ink!14] plot[samples=300] (\x,{fthree(\x)})--(3.6,0)--(0,0)--cycle;
+  \draw[own] plot[samples=300] (\x,{fthree(\x)});
+  \draw[opp] plot[samples=300] (\x,{-fthree(\x)+.12*ffour(\x)});
+  \draw[sum] plot[samples=400] (\x,{-1.9+.12*ffour(\x)});
+  \node at (4,-1.9) {$\cdots$};
+ \end{scope}
+ % labels
+ \node[figlabel,anchor=base] at (1.8,1.3) {first step};
+ \node[figlabel,anchor=base] at (6.35,1.3) {second step};
+ \node[figlabel,anchor=base] at (10.9,1.3) {third step};
+ \node[figlabel,anchor=east,align=right] at (-.2,0) {{\color{ink}difference}\\ {\color{rust}new wave}};
+ \node[figlabel,anchor=east] at (-.2,-1.9) {their sum};
+ \foreach \k in {0,1} {\node[figlabel,anchor=north,black!65] at ({4.55*\k+4.08},-2.05) {enlarged};}
+\end{tikzpicture}

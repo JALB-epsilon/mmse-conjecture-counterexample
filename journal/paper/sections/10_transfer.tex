@@ -1,0 +1,180 @@
+\section{From agreement at zero to equality}\label{transfersec}
+
+We prove Theorem~\ref{propagation} and complete the proof of Theorem~\ref{finite}. For a
+law with infinite support we cannot isolate residues of two extreme atoms. Instead we
+use the primitive of Lemma~\ref{constants} on intervals $[-R,R]$ of the real axis and
+let $R\to\infty$.
+
+\subsection{Growth of the integrand}
+We first establish local holomorphy and Gaussian growth bounds for the integrand
+$Q_A(s,z)=\loss(P_A(s,z))$, where $P_A$ is defined by \eqref{PA}.
+
+\begin{lemma}\label{growth}\leantable
+Let the law $A$ be compactly supported or a finite mixture of Gaussian laws, with
+component variances that may vanish. For every real $a\ge0$ there are $d,C>0$ and
+$\beta\ge0$ with $2a\beta<1$ such that $Q_A$ is jointly holomorphic near every point
+$(s,z)$ with $s\in\C$, $|s-a|\le d$ and $z\in\R$, and at these points
+\begin{equation}\label{analyticcontrol}
+ |Q_A(s,z)|\le C\,\e^{\beta z^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Compact support.} Let $A$ be supported in $[-\rho,\rho]$. The three coordinates of
+$P_A$ are entire functions of $(s,z)$. If $|\im s|\,\rho^2/2\le\pi/3$ and $z$ is real,
+the exponentials in \eqref{PA} have arguments in $[-\pi/3,\pi/3]$. Hence
+$|P_{A,0}(s,z)|$ is at least half of $I=\int|\e^{xz-sx^2/2}|\dd A(x)$, and the other two
+coordinates are at most $\rho I$ and $\rho^2I$ in modulus. Consequently,
+$|Q_A(s,z)|\le3\rho^2I\le C\e^{\rho|z|}$ locally uniformly in $s$, which yields
+\eqref{analyticcontrol} for every $\beta>0$.
+
+\emph{Gaussian mixtures.} A component with mean $v$, variance $b$ and weight $p$
+contributes to $P_{A,0}(s,z)$ the function
+\begin{equation}\label{component}
+ \frac p{\sqrt{1+bs}}\,\exp\Big(\frac{bz^2+2vz-sv^2}{2(1+bs)}\Big),
+\end{equation}
+where $\re(1+bs)>0$ for $s$ in a small disc about $a$. Its contributions to the other
+two coordinates are the first and second derivatives with respect to $z$. To identify
+the dominant terms as $|z|\to\infty$, we may assume that the pairs $(b,v)$ are distinct
+and order them lexicographically, first by $b$ and then by $v$. Since $b/(1+ab)$ is
+strictly increasing in $b$, at $s=a$ the component with the largest pair dominates all
+others as $z\to+\infty$, whereas as $z\to-\infty$ the component with the largest
+variance and, for this variance, the smallest mean dominates. Since the coefficients of $z^2$ are strictly ordered for different variances, and those of
+$z$ for equal variances and different means, these comparisons persist for the real parts if $s$
+is in a sufficiently small disc about $a$. So there is $z_0$ such that for $|z|\ge z_0$
+the modulus of the leading term exceeds twice the sum of the moduli of the others. For $|z|\le z_0$,
+the function $P_{A,0}(a,z)$ is positive, so $P_{A,0}(s,z)$ remains bounded away from
+zero after the disc is reduced. Hence $P_{A,0}(s,z)$ does not vanish for any $z\in\R$,
+which establishes the holomorphy of $Q_A$. To obtain the
+growth bound, note that each derivative of \eqref{component} costs at most a factor
+$C(1+|z|)$, so for $|z|\ge z_0$ the modulus $|Q_A(s,z)|$ is at most $C(1+z^2)$ times
+that of the leading term. Letting $b_*$ be the largest variance, we have
+$2a\cdot b_*/(2(1+ab_*))<1$, so we can choose
+\[
+ \beta>\frac{b_*}{2(1+ab_*)}\qquad\text{with}\qquad2a\beta<1 ,
+\]
+and \eqref{analyticcontrol} holds if the disc is small enough.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{analytic}]
+Let $a>0$. Since $1/(2a)>\beta$ in Lemma~\ref{growth}, there is $c>0$ with
+$\re(1/(2s))\ge\beta+c$ for $s$ in a small disc about $a$. The integral
+\eqref{representation} converges uniformly there and defines a holomorphic function of
+$s$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{propagation}}
+Let $A$ and $B$ be the laws of $X$ and $Y$, let $F$ be defined by the formula \eqref{Fdef}, also
+for Gaussian mixtures, and suppose first that the MMSE functions agree to infinite order at zero. By
+Lemma~\ref{growth} with $a=0$ there are $d>0$ and $C_0,\beta_0>0$ such that $F$ is
+holomorphic near the points $(s,z)$ with $|s|\le d$ and $z\in\R$, and
+\begin{equation}\label{Fbound}
+ |F(s,z)|\le C_0\,\e^{\beta_0z^2}\qquad(|s|\le d,\ z\in\R).
+\end{equation}
+In particular, for every fixed $r>0$ the parts of the integrals \eqref{representation}
+outside $[-r,r]$ are $O(\e^{-c/s})$ as $s\downarrow0$ for some $c>0$, so \eqref{flat}
+holds.
+Lemma~\ref{constants} therefore applies in a neighborhood $\mathcal U$ of the real axis, showing
+that all $d_j$ vanish and that the bound \eqref{geometric} holds on every interval
+$[-R,R]$.
+
+To show that the truncated integrals tend to zero as $R\to\infty$ for small real $s>0$, fix
+$R>0$ and for $0<|s|\le d$ consider (Figure~\ref{fig:disc})
+\begin{equation}\label{JR}
+ J_R(s)=\e^{R^2/(2s)}\int_{-R}^R\e^{-z^2/(2s)}F(s,z)\dd z .
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\input{figures/16_disc}
+\caption{The discs in the proof of Theorem~\ref{propagation} (not to scale). The power series
+for $J_R$ removes the singularity at $0$. For this it suffices that our estimates give its
+convergence on a small disc, which may shrink as $R$ grows. The maximum principle then carries the bound from the circle
+$|s|=d/2$, which does not depend on $R$, to small $s>0$.}
+\label{fig:disc}
+\end{figure}
+
+\emph{The singularity at $s=0$ is removable.} We integrate \eqref{recursion} over $[-R,R]$ and iterate. The factor $\e^{R^2/(2s)}$ in \eqref{JR} is chosen so that it cancels the Gaussian factors at the endpoints. For every $n\ge1$ we obtain
+\[
+ J_R(s)=\sum_{j=1}^ns^j\big(\Psi_j(R)-\Psi_j(-R)\big)+s^n\e^{R^2/(2s)}\int_{-R}^R\e^{-z^2/(2s)}G_n(s,z)\dd z .
+\]
+By \eqref{geometric} there are $C_R,\vartheta_R$ with $|G_n(s,z)|\le C_R\vartheta_R^n$
+on $[-R,R]$ if $|s|\vartheta_R\le\frac12$. For fixed $s\neq0$ with
+$|s|\vartheta_R\le\frac12$ the last term is at most $C_{R,s}(|s|\vartheta_R)^n$ and
+tends to zero as $n\to\infty$. Hence
+\[
+ J_R(s)=\sum_{j\ge1}s^j\big(\Psi_j(R)-\Psi_j(-R)\big)
+\]
+in a punctured disc about zero. The power series therefore converges in the
+corresponding disc, removing the singularity at $0$. Although the disc obtained in this way may shrink
+as $R$ grows, $J_R$ now extends holomorphically to the full disc $|s|<d$.
+
+\emph{The maximum principle.} On the circle $|s|=d/2$ we have $|\re(1/(2s))|\le1/d$. For
+$|z|\le R$ this gives $|\e^{(R^2-z^2)/(2s)}|\le\e^{(R^2-z^2)/d}$, and by \eqref{Fbound}
+\[
+ |J_R(s)|\le2R\,C_0\,\e^{(\beta_0+1/d)R^2}\qquad(|s|=d/2).
+\]
+By the maximum principle the same bound holds for $|s|\le d/2$. Let $0<s<d/2$ be real
+with $1/(2s)>\beta_0+1/d$. Then
+\[
+ \Big|\int_{-R}^R\e^{-z^2/(2s)}F(s,z)\dd z\Big|=\e^{-R^2/(2s)}|J_R(s)|\le2RC_0\exp\Big(\Big(\beta_0+\frac1d-\frac1{2s}\Big)R^2\Big)\longrightarrow0
+\]
+as $R\to\infty$. By \eqref{representation}, the integral over $[-R,R]$ converges to
+$2\sqrt{2\pi s}\,(M_X(s)-M_Y(s))$, whence $M_X(s)=M_Y(s)$ for all sufficiently small $s>0$.
+Lemma~\ref{analytic} then extends this equality to $(0,\infty)$, and continuity gives
+equality at $0$.
+
+Suppose now that $M_X$ and $M_Y$ agree on a bounded infinite subset of $(0,\infty)$,
+which therefore has an accumulation point $a\in[0,\infty)$. If $a>0$, the conclusion
+follows from Lemma~\ref{analytic}. If $a=0$, there is a sequence $s_k\downarrow0$ with
+$M_X(s_k)=M_Y(s_k)$, so \eqref{flatcurve} holds trivially and the preceding argument
+applies. This completes the proof of
+Theorem~\ref{propagation}.\qed
+
+\begin{remark}\label{anytwo}\leantable
+The proof uses the two laws only through the conclusion of Lemma~\ref{growth}, from which
+the analyticity of the MMSE on $(0,\infty)$ also follows. The theorem is therefore true
+for any two laws that satisfy this conclusion.
+\end{remark}
+
+\subsection{Compactly supported competitors}\label{compactsec}
+To complete the proof of Theorem~\ref{finite}, we rule out competitors with infinite
+compact support by comparing their MMSE with that of a finitely supported law at large
+$s$. Badalov uses the same comparison in \cite[Theorem~2]{badalovtail}.
+
+\begin{lemma}\label{slow}\lean{jslow}
+Let $X$ have finite support and let $Y$ have infinite compact support. Then
+$M_X(s)<M_Y(s)$ for all sufficiently large $s$.
+\end{lemma}
+
+\begin{proof}
+Let $g>0$ be the smallest distance between distinct sites of $X$, or $g=1$ if $X$ is constant.
+The support of $Y$ has an accumulation point, so it contains two points $b-g'/2$ and
+$b+g'/2$ with $0<g'<g$. Choose $\epsilon>0$ with $2\epsilon<g'$ and $g'+2\epsilon<g$,
+and let $N_\pm$ be the $\epsilon$-neighborhoods of the two points; both neighborhoods
+have positive probability under the law of $Y$. For $x\in N_-\cup N_+$ and
+$|y-\sqrt s\,b|\le1$, we have $|y-\sqrt s\,x|\le\sqrt s(g'/2+\epsilon)+1$, so the
+density at $y$ of the observation $\sqrt sx+Z$ is at least
+$\phi(\sqrt s(g'/2+\epsilon)+1)$. Since every real number lies at distance at least
+$g'/2-\epsilon>0$ either from all points of $N_-$ or from all points of $N_+$, any
+estimate at $y$ incurs an error of at least $g'/2-\epsilon$ on one of the two sets.
+Integration over $|y-\sqrt s\,b|\le1$ gives
+\[
+ M_Y(s)\ge c\,\phi\big(\sqrt s(g'/2+\epsilon)+1\big)\ge c'\exp\Big(-\frac s8(g'+2\epsilon)^2-C\sqrt s\Big).
+\]
+Since $g'+2\epsilon<g$, this lower bound for $M_Y(s)$ exceeds the bound \eqref{nearest} for all large $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+The implications \ref{fin1}$\Rightarrow$\ref{fin2}$\Rightarrow$\ref{fin3} and
+\ref{fin2}$\Rightarrow$\ref{fin4} are clear.
+
+\ref{fin4}$\Rightarrow$\ref{fin1}. Theorem~\ref{propagation} yields $M_X=M_Y$ on
+$(0,\infty)$, so the support of $Y$ is finite by Lemma~\ref{slow}, and
+Proposition~\ref{finitefinite} then shows that the laws are congruent.
+
+\ref{fin3}$\Rightarrow$\ref{fin1}. If $S$ has a bounded infinite subset, then
+Theorem~\ref{propagation} gives \ref{fin2}, hence \ref{fin4}, and we are done. Otherwise
+$S$ is unbounded, and $Y$ has finite support by Lemma~\ref{slow}. As $S$ is infinite,
+Corollary~\ref{finitezeros} shows that the laws are congruent.
+\end{proof}

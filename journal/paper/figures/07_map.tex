@@ -1,0 +1,32 @@
+% How the sections depend on one another.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={draw=ink!60,rounded corners=2pt,align=center,figlabel,fill=white,
+   minimum width=2.72cm,minimum height=1.36cm,inner sep=2pt},
+  goal/.style={box,fill=ink!13},
+  to/.style={-{Stealth[length=4.5pt]},black!65,line width=.6pt,rounded corners=4pt},
+  head/.style={font=\footnotesize\itshape,rotate=90}]
+ \newcommand{\mapbox}[6]{% style, name, position, section, title, result
+  \node[#1] (#2) at (#3) {Section~\ref{#4}\\[1pt]#5\\[1pt]#6};}
+ % counterexample
+ \mapbox{box}{a}{0,0}{estimates}{Risk in sectors}{Results~\ref{denominators}--\ref{shift}}
+ \mapbox{box}{b}{3.12,0}{packets}{A rare atom}{Lemma~\ref{upper}}
+ \mapbox{box}{c}{6.24,0}{residue}{Lower bound}{Lemma~\ref{nonvanish}\ref{nv1}}
+ \mapbox{box}{d}{9.36,0}{approximation}{Approximation}{Proposition~\ref{synthesis}}
+ \mapbox{goal}{e}{12.48,0}{iteration}{Iteration}{Theorem~\ref{main}}
+ \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[to] (\u)--(\v);
+ \draw[to] (b.north)--++(0,.3)-|(d.north);
+ \draw[to] (a.north)--++(0,.58)-|(e.north);
+ \node[head] at (-1.65,0) {Counterexample};
+ % identification
+ \begin{scope}[yshift=-2.5cm]
+  \mapbox{box}{f}{0,0}{contoursec}{Circle integrals}{Lemma~\ref{period}}
+  \mapbox{box}{g}{3.12,0}{reconstruction}{Two finite laws}{Proposition~\ref{finitefinite}}
+  \mapbox{goal}{h}{6.24,0}{highsec}{Large $s$}{Theorem~\ref{rates}}
+  \mapbox{goal}{k}{9.36,0}{transfersec}{Transfer}{Theorems~\ref{finite}, \ref{propagation}}
+  \mapbox{goal}{l}{12.48,0}{mixproof}{Mixtures}{Theorem~\ref{mixture}}
+  \foreach \u/\v in {f/g,g/h,h/k,k/l} \draw[to] (\u)--(\v);
+  \draw[to] (g.south)--++(0,-.3)-|([xshift=-3mm]k.south);
+  \draw[to] (f.south)--++(0,-.58)-|([xshift=3mm]k.south);
+  \node[head] at (-1.65,0) {Identification};
+ \end{scope}
+\end{tikzpicture}

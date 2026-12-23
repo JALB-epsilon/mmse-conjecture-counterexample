@@ -1,0 +1,40 @@
+\section{Formal verification}\label{formal}
+
+All numbered results of this article have been formalized in Lean~4 with the library
+Mathlib. The proofs in the text do not depend on the formalization, which is available at
+\begin{center}
+\url{https://github.com/JALB-epsilon/mmse-conjecture-counterexample}
+\end{center}
+under the tag \texttt{\leantag}. The links in the margin lead to that release, which
+also contains the sources of this article. The formal version of Conjecture~\ref{conj} is stated in terms
+of conditional expectations on a probability space that carries $X$, $Y$ and a standard
+Gaussian independent of the pair. As in \cite{guo}, it is an equivalence, and
+the proof refutes the implication in Conjecture~\ref{conj}. Table~\ref{tab:main} lists
+the declarations for the results of Section~\ref{sec:intro}. In Tables~\ref{tab:main}
+and~\ref{tab:steps}, all names except those that begin with \id{Paper} or \id{ResidueAudit} are relative to the namespace \id{MMSE}. The
+declaration for Theorem~\ref{main} contains all assertions of that theorem and of
+Remark~\ref{highmoments} for a single pair $(X,Y)$. The declarations marked with an
+asterisk are separate existence statements, one for each $t$ in the case of
+smoothing. The
+entropy statement for the pair of Theorem~\ref{main} follows from the equivalence in the
+table.
+
+Table~\ref{tab:steps} lists the formal versions of the steps of the proofs, which sometimes
+differ in form from the statements in the text: the constants and the powers in
+$\poly(\kappa)$ and $\poly(N)$ are explicit, and the estimates of Section~\ref{packets} are
+proved for a slightly larger class of packets. Where an entry gives only the main part of a
+statement or uses an auxiliary hypothesis, the complete statement is in Table~\ref{tab:new}.
+The declaration listed for Theorem~\ref{propagation} in Table~\ref{tab:main} covers $s>0$, and
+Table~\ref{tab:new} contains the statement for all $s\ge0$.
+
+The formal proofs of the statements in Table~\ref{tab:new} were written for this version
+of the article. They use the same library and are in the folder \texttt{journal/lean} of
+the repository. The names in the first part of the table are relative to the namespace
+\id{Journal}, and those in the second part are relative to \id{MMSE}.
+
+The kernel of Lean accepts all proofs, using only the axioms \id{propext},
+\id{Classical.choice} and \id{Quot.sound}. The independent
+checker Lean4Lean has verified the declarations of the library, of its supplements and of the
+files written for this version, and three further checkers have verified exports of them. The repository contains the records of these
+checks and a guide that compares the formal statements with those in the first version of the
+article.

@@ -1,0 +1,53 @@
+% One step of the construction. Above: each pair of groups is added in one of two orders.
+% Below: the signed corrections and the old difference f, which they cancel.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  declare function={
+   g(\u)=exp(-\u*\u/2);
+   one(\x)=.95*g((\x-2.3)/.8); two(\x)=-.8*g((\x-5.6)/.8); three(\x)=.62*g((\x-8.9)/.8);
+   err(\x)=.07*sin(deg(2.7*\x))*exp(-(\x-5.6)^2/14);},
+  atom/.style={line width=1.2pt},
+  plus/.style={atom,ink}, minus/.style={atom,rust,densely dashed}]
+ % #1 center, #2 style. The two groups have the same mass and the same mean.
+ \newcommand{\groupplus}[2]{%
+  \foreach \d/\h in {-.45/.32,0/.56,.45/.32} \draw[#2] (#1+\d,0)--++(0,\h);}
+ \newcommand{\groupminus}[2]{%
+  \foreach \d/\h in {-.45/.52,.15/.24,.45/.44} \draw[#2] (#1+\d,0)--++(0,\h);}
+ % columns
+ \foreach \x/\w in {3.7/$w_1>0$,6.9/$w_2<0$,10.1/$w_3>0$}{
+  \fill[black!4,rounded corners=3pt] (\x-1.35,-.1) rectangle (\x+1.35,3.75);
+  \node[figlabel,black!65] at (\x,3.45) {\w};}
+ \foreach \y/\name in {2/P,.3/Q}{
+  \draw[axis] (-1.4,\y)--(11.9,\y);
+  \node[left] at (-1.5,\y+.25) {$\name$};}
+ % atoms of P (the drawn masses of P and Q have the same sum)
+ \begin{scope}[yshift=2cm]
+  \foreach \x/\h in {-1/.5,-.45/.72,.1/.56} \draw[atom] (\x,0)--++(0,\h);
+  \draw[line width=2.2pt] (.65,0)--++(0,.86) node[above,figlabel]{largest atom};
+  \groupplus{3.7}{plus}\groupminus{6.9}{minus}\groupplus{10.1}{plus}
+  \node[figlabel,above] at (3.7,.56) {$w_1A_1^+$};
+  \node[figlabel,above] at (6.9,.56) {$|w_2|A_2^-$};
+  \node[figlabel,above] at (10.1,.56) {$w_3A_3^+$};
+ \end{scope}
+ % atoms of Q
+ \begin{scope}[yshift=.3cm]
+  \foreach \x/\h in {-1/.42,-.45/.6,.1/.5} \draw[atom] (\x,0)--++(0,\h);
+  \draw[line width=2.2pt] (.65,0)--++(0,1.12) node[above,figlabel]{largest atom};
+  \groupminus{3.7}{minus}\groupplus{6.9}{plus}\groupminus{10.1}{minus}
+  \node[figlabel,above] at (3.7,.56) {$w_1A_1^-$};
+  \node[figlabel,above] at (6.9,.56) {$|w_2|A_2^+$};
+  \node[figlabel,above] at (10.1,.56) {$w_3A_3^-$};
+ \end{scope}
+ % the profiles
+ \begin{scope}[yshift=-1.75cm]
+  \fill[ink!18] plot[domain=-.6:11.2,samples=140,variable=\x] (\x,{one(\x)})--cycle;
+  \fill[rust!22] plot[domain=-.6:11.2,samples=140,variable=\x] (\x,{two(\x)})--cycle;
+  \fill[ink!18] plot[domain=-.6:11.2,samples=140,variable=\x] (\x,{three(\x)})--cycle;
+  \draw[axis] (-1.4,0)--(11.9,0) node[right,figlabel,black]{$x$};
+  \draw[line width=1pt] plot[domain=-.6:11.2,samples=160,variable=\x]
+   (\x,{-one(\x)-two(\x)-three(\x)+err(\x)});
+  \node[figlabel,ink,above] at (2.3,.93) {$w_1\beta_1$};
+  \node[figlabel,rust,below] at (5.6,-.78) {$w_2\beta_2$};
+  \node[figlabel,ink,above] at (8.9,.6) {$w_3\beta_3$};
+  \node[figlabel,anchor=east] at (1.3,-.72) {$f=b_P-b_Q$};
+ \end{scope}
+\end{tikzpicture}

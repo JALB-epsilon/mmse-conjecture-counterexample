@@ -1,0 +1,17 @@
+% The discs of the proof of Theorem 1.4 (not to scale).
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[ink!7] (0,0) circle (2.1);
+ \draw[ink,line width=.9pt,densely dotted] (0,0) circle (2.1);
+ \draw[rust,line width=1.3pt] (0,0) circle (1.3);
+ \fill[ink!28] (0,0) circle (.42); \draw[ink,line width=.7pt] (0,0) circle (.42);
+ \draw[axis] (-2.6,0)--(2.75,0) node[right,black,figlabel] {$\re s$};
+ \draw[axis] (0,-2.35)--(0,2.45) node[above,black,figlabel] {$\im s$};
+ \draw[black,line width=2pt] (.04,0)--(.85,0);
+ \fill[white,draw=black,line width=.7pt] (0,0) circle (1.7pt);
+ \begin{scope}[every node/.style={figlabel,anchor=west},l/.style={black!50,line width=.4pt}]
+  \draw[l] (50:2.1)--(3.2,1.75); \node at (3.25,1.75) {$|s|=d$: $J_R$ is holomorphic for $0<|s|<d$, for every $R$};
+  \draw[l] (33:1.3)--(3.2,.85); \node[rust] at (3.25,.85) {$|s|=d/2$: the bound $\e^{(\beta_0+1/d)R^2}$, up to $2RC_0$};
+  \draw[l] (-38:.42)--(3.2,-.85); \node[ink] at (3.25,-.85) {convergence by our estimates, on a disc that depends on $R$};
+  \draw[l] (.72,-.04)--(1.15,-1.45)--(3.2,-1.75); \node at (3.25,-1.75) {small $s>0$: letting $R\to\infty$ gives $M_X(s)=M_Y(s)$};
+ \end{scope}
+\end{tikzpicture}

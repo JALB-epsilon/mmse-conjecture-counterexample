@@ -1,0 +1,300 @@
+\section{The response to a rare atom}\label{packets}
+
+We now construct the pairs of laws used in Proposition~\ref{synthesis}. Into a fixed
+measure we insert an atom of small mass between two neighboring sites, and in a second copy
+of the measure we change the masses at the existing sites so that the moments match.
+
+\subsection{The packets}\label{packetdef}
+Consider the sites $-1,0,1,\dots,m-1$. We call the $m$ nonzero sites \emph{ordinary} and
+let $P_0$ be the uniform probability measure on them. Let
+\[
+ \nu=\sum_{j=0}^m(-1)^{m-j}\binom mj\delta_{j-1},\qquad
+ V=\delta_0-\frac{\nu}{\nu(\{0\})}.
+\]
+Then $V$ is a signed measure on the ordinary sites that matches $m$ moments with
+$\delta_0$, because the moments of $\nu$ of degree less than $m$ vanish. Put
+$a=2P_0(\{1\})=2/m$ and, for real $N>0$,
+\begin{equation}\label{packet}
+ q_N=a\e^{-N},\qquad P_N=P_0+q_N\delta_0,\qquad Q_N=P_0+q_NV .
+\end{equation}
+For large $N$, both $P_N$ and $Q_N$ are positive measures of mass $1+q_N$ that match $m$
+moments. Let
+\[
+ T_N=b_{P_N}-b_{Q_N},\qquad t_N=\wt{T_N}.
+\]
+Figure~\ref{fig:rare} shows the effect of the atom at $0$. For an observation near $0$ it
+has less weight than the two neighbors together while $s<2N$, and more when $s>2N$.
+
+\begin{figure}[t]
+\centering
+\input{figures/11_rare_atom}
+\caption{The rare atom between its two neighbors. The curves in the first two panels are
+the terms $p(u)\e^{-s(y-u)^2/2}$ of the density of the observation for $u=-1,0,1$, where
+$p(u)$ is the mass at $u$. Near $y=0$ the shaded term of the rare atom is smaller
+than the sum of the other two for $s<2N$ and larger for $s>2N$. The last panel shows, for these three sites, the
+conditional probability that an observation at $y=0$ comes from $\pm1$. It is drawn for a larger
+$N$ than the first two.}
+\label{fig:rare}
+\end{figure}
+
+We do not normalize $P_N$ and $Q_N$ until the end of Section~\ref{approximation}. We fix
+three more constants,
+\[
+ \sk=250000,\qquad \sw=200000,\qquad \sh=100000 .
+\]
+In Section~\ref{approximation} we use rectangles of half-width $\sw$ and half-height
+$\sh$ in the frequency plane. The estimates of this section hold on the larger scale
+$\sk$. What matters is that $\sk<(m-2)/3$, so that matching $m$ moments controls the
+transforms in the strip $|\im\zeta|\le\sk$. Constants may depend on these numbers.
+
+\subsection{Upper bounds}
+We first record upper bounds for the transforms of $T_N$ and of the profile differences
+$b_P-b_Q$ of admissible pairs.
+
+\begin{lemma}\label{upper}
+\begin{enumerate}
+\item\label{up1}\lean{packet} For all sufficiently large $N$ the function $t_N$ is holomorphic near
+the strip $|\im\zeta|\le\sk$, and for $u\in\R$ and $|\eta|\le\sk$
+\begin{equation}\label{packetEst}
+ |t_N(u+\ii\eta)|\le\poly(N)\,\e^{-N}\exp\Big(-\frac{\pi|u|}{N+C\log N}\Big).
+\end{equation}
+In particular $\|T_N\|_\G\le\poly(N)$.
+\item\label{up2}\lean{jfour} For all sufficiently large $L$ and every pair $(P,Q)$ admissible at
+scale $L$, the transform of $f=b_P-b_Q$ is holomorphic near the strip
+$|\im\zeta|\le\sh$, and for $u\in\R$ and $|\eta|\le\sh$
+\begin{equation}\label{prepEst}
+ |\wt f(u+\ii\eta)|\le\exp\Big(100L-\frac{\pi|u|}{6L}\Big).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{up1} The measures $P_N,Q_N$ belong to $\cP_\kappa$ with $\kappa=N+C$. Let
+$s\in\cS_\kappa$ and put $d=m+1$, so that all sites lie in $[-d,d]$. We claim that
+\begin{equation}\label{packetpoint}
+ |B_{P_N}(s)-B_{Q_N}(s)|\le\poly(N)\,\e^{-N}\min\big(|s|^{\sk+2},|s|^{-\sk-2}\big).
+\end{equation}
+If $|s|\le d^{-2}$, then \eqref{cancel} with one group gives the bound
+$\poly(N)q_N|s|^{m/2}$, and $m/2>\sk+2$. If $d^{-2}\le|s|\le256N$, we use \eqref{two}:
+by \eqref{guard} both conditional means are bounded by $\poly(N)$, $\|P_N-Q_N\|_\TV\le Cq_N$, and $\int\e^{-S(y-u)^2/2}\dd y=\sqrt{2\pi/S}$ with $S=\re s$. Hence
+the left side of \eqref{packetpoint} is at most $\poly(N)q_N|s|$, which suffices because
+every fixed power of $|s|^{\pm1}$ is at most $\poly(N)$ in this range. Finally, if
+$|s|\ge256N$, then \eqref{spacing} with $\delta=1$ bounds each risk by
+\[
+ \poly(N)\e^{-|s|/128}\le\poly(N)\,\e^{-N}\e^{-|s|/256},
+\]
+and the last factor absorbs $|s|^{\sk+2}$. This proves \eqref{packetpoint}.
+
+For $|\eta|\le\sk+1$ and $s=\e^{x+\ii v}$ with $|v|\le\theta_\kappa$,
+\eqref{packetpoint} implies $\e^{\eta x}|T_N(x+\ii v)|\le\poly(N)\e^{-N}\e^{-|x|}$.
+Since $\pi/\theta_\kappa\le N+C\log N$, Lemma~\ref{shift} gives \eqref{packetEst} and
+the holomorphy, and \eqref{weightloss} gives the bound for $\|T_N\|_\G$.
+
+\ref{up2} Now $P,Q\in\cP_\kappa$ with $\kappa=5L$, and all sites lie within
+$\rho=\e^{L/3000}$ of the origin. Put $x_0=2L/3000$, so that $\rho^2=\e^{x_0}$, and let
+$x+\ii v$ be in the strip $|v|\le\theta_\kappa$. By \eqref{cancel} and the two cases
+$\delta=0$ and $\delta=\e^{-L/3000}$ of \eqref{spacing},
+\[
+ |f(x+\ii v)|\le\poly(L)
+ \begin{cases}
+ \e^{m(x+x_0)/2}&(x\le-x_0),\\
+ 1&(|x|\le x_0),\\
+ \exp(-\e^{x-x_0}/128)&(x\ge x_0).
+ \end{cases}
+\]
+We now multiply by $\e^{(\sh+2)|x|}$: since $m/2>\sh+2$, the first line is largest at
+$x=-x_0$, while in the third line the substitution $x=x_0+r$ shows that
+$\e^{(\sh+2)r}\exp(-\e^r/128)$ is bounded for $r\ge0$. We obtain
+\[
+ \e^{(\sh+2)|x|}|f(x+\ii v)|\le\poly(L)\,\e^{(\sh+2)x_0}\le\e^{99L},
+\]
+as $2(\sh+2)/3000<67$. For $|\eta|\le\sh+1$ apply \eqref{horizontal} and
+$\theta_{5L}\ge\pi/(6L)$.
+\end{proof}
+
+\subsection{Lower bounds}
+A translate $T_N(\cdot-v)$ has the transform $\e^{-\ii v\zeta}t_N(\zeta)$. To cancel
+$\wt f$ near a frequency $\omega$ at small cost in mass we need a transform $t_N$ of
+size about $1/W(\omega)$ there. For $\omega=N^2/\pi$ the quantity $1/W(\omega)$ is
+$\e^{-2N}$. For bounded frequencies we use a combination of two transforms.
+
+\begin{lemma}\label{nonvanish}
+\begin{enumerate}
+\item\label{nv1}\lean{moving} There is a constant $J$ such that for all sufficiently large $N$
+\begin{equation}\label{high}
+ |t_N(\zeta)|\ge N^{-J}\e^{-2N}\qquad\text{if }\
+ \Big|\re\zeta-\frac{N^2}\pi\Big|\le\sk,\quad|\im\zeta|\le\sk .
+\end{equation}
+\item\label{nv2}\lean{gap} For every compact subset $E$ of the strip $|\im\zeta|\le\sk$ there is a
+number $h>1$ such that for all sufficiently large $N$
+\begin{equation}\label{low}
+ \frac{t_N(\zeta)}{q_N}-\frac{t_{hN}(\zeta)}{q_{hN}}\ne0\qquad(\zeta\in E).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+The first part is proved in Section~\ref{residue}. In the rest of this section we derive
+a formula for the response to the new atom and prove the second part.
+
+\subsection{Insertion of the central atom}\label{insert}
+To isolate the effect of inserting the atom at $0$, we decompose
+\begin{equation}\label{split}
+ T_N(\log s)=G_N(s)+\cE_N(s),\qquad
+ G_N=B_{P_N}-B_{P_0},\quad \cE_N=B_{P_0}-B_{Q_N}.
+\end{equation}
+The function $\cE_N$ is a harmless error, since only the masses of existing sites
+change. For real $s>0$ we have
+\begin{equation}\label{ordinary}
+ |\cE_N(s)|\le Cq_N\e^{-s/128}.
+\end{equation}
+Indeed $(1-Cq_N)P_0\le Q_N\le(1+Cq_N)P_0$, so $|\cE_N|\le Cq_NB_{P_0}$ by
+Lemma~\ref{elementary}\ref{el2} and homogeneity, and \eqref{spacing} applies to $P_0$
+with a fixed $\kappa$.
+
+To compute $G_N$ let
+\[
+ \Phi(s,z)=\int\e^{uz-su^2/2}\dd P_0(u).
+\]
+With $z=sy$ we have $D_{P_0}(s,y)=\e^{-z^2/(2s)}\Phi(s,z)$, so differentiation in $z$
+produces the first and second moments. Writing a prime for $\partial_z$, we obtain from
+\eqref{algebraic} with $a=0$ that $R_{P_0}$ equals
+$\e^{-z^2/(2s)}(\Phi''-(\Phi')^2/\Phi)$. A new atom at $0$ of mass $q=q_N$ replaces the
+denominator $\Phi$ by $\Phi+q$ and changes neither $\Phi'$ nor $\Phi''$. Consequently
+\begin{equation}\label{G}
+ G_N(s)=\frac{q\sqrt s}{\sqrt{2\pi}}\int_\R\e^{-z^2/(2s)}
+ \Big(\frac{\Phi'}{\Phi}\Big)^2\frac{\Phi}{\Phi+q}\dd z\qquad(s>0).
+\end{equation}
+The sites $\pm1$ alone contribute $\Phi_*(s,z)=a\,\e^{-s/2}\cosh z$ to $\Phi$. If we
+keep only them, we obtain the model
+\begin{equation}\label{model}
+ G_N^*(s)=\frac{q\sqrt s}{\sqrt{2\pi}}\int_\R
+ \frac{\e^{-z^2/(2s)}\tanh^2z}{1+\exp(s/2-N-\log\cosh z)}\dd z .
+\end{equation}
+
+In Section~\ref{residue} we move the contour of the Mellin integral beyond the sector
+$\cS_\kappa$ with $\kappa$ close to $N$, in which the estimates of
+Section~\ref{estimates} control $P_N$. The next lemma gives the continuation to a sector
+of fixed opening as long as $\re s\le\frac32N$. It also compares $G_N$ with the model.
+
+\begin{lemma}\label{replace}\lean{jreplace}
+There is a fixed $c_0>0$ such that for all sufficiently large $N$ the functions $G_N$,
+$G_N^*$ and $\cE_N$ extend holomorphically to a neighborhood of the truncated sector
+\begin{equation}\label{truncated}
+ \{s=S+\ii T:\ 0<S\le\tfrac32N,\ |T|\le c_0S\}
+\end{equation}
+in the right half-plane, where $G_N^*$ is still given by \eqref{model}. In
+\eqref{truncated} the conditional means of $P_N$ and $Q_N$ are bounded by $C$. For $s$
+in \eqref{truncated} and for all real $s>0$,
+\begin{equation}\label{replacement}
+ |G_N(s)-G_N^*(s)|\le Cq_N|s|\,\e^{-S}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first establish the holomorphy and the conditional-mean bounds. For fixed $\kappa_0$
+large enough, $P_0$, its restriction to $\{-1,1\}$ and all $Q_N$ with $N$ large belong
+to $\cP_{\kappa_0}$; choosing $c_0$ smaller than the slope of $\cS_{\kappa_0}$, we see
+that \eqref{guard} holds for these measures in $|T|\le c_0S$ with a constant $c>0$. In
+particular, with $z=sy$ for real $y$,
+\begin{equation}\label{phiguard}
+ |\Phi(s,sy)|\ge c\,\e^{-S/2+S|y|},\qquad|\Phi_*(s,sy)|\ge c\,\e^{-S/2+S|y|}.
+\end{equation}
+To see this, factor $\e^{-Sy^2/2}$ out of $D_{P_0}(S,y)$ and keep the site $1$ or $-1$
+that is nearer to $y$. In the range $S\le\frac32N$ we obtain
+\[
+ \Big|\frac q{\Phi(s,sy)}\Big|\le C\e^{-N+S/2-S|y|}\le C\e^{-N/4},
+\]
+and the same for $\Phi_*$. For large $N$ the moduli $|\Phi+q|$ and $|\Phi_*+q|$ are
+therefore at least half as large as $|\Phi|$ and $|\Phi_*|$. This lower bound controls
+the conditional means of $P_N$, while those of $Q_N$ are bounded by \eqref{guard}. It
+also shows that the integrals \eqref{G} and \eqref{model}, written in the variable
+$y=z/s$, are holomorphic near \eqref{truncated}. In \eqref{model} we may also integrate
+over real $z$: for $S\le\frac32N$ the exponential in the denominator then has modulus at
+most $\e^{-N/4}$, so this integral is holomorphic as well, and the two forms agree for
+real $s$.
+
+Next we prove \eqref{replacement}. Let $\Phi_r=\Phi-\Phi_*$ be the contribution of
+the sites with $|u|\ge2$. If $|y|\le\frac32$ and $|u|\ge2$, then
+\[
+ \Big(|u||y|-\frac{u^2}2\Big)-\Big(|y|-\frac12\Big)
+ =(|u|-1)\Big(|y|-\frac{|u|+1}2\Big)\le|y|-\frac32 ,
+\]
+so $\Phi_r(s,sy)$ and $\Phi_r'(s,sy)$ are bounded by $C\e^{S(|y|-3/2)}\e^{S(|y|-1/2)}$.
+Apart from the Gaussian factor $\e^{-z^2/(2s)}$, the integrand of \eqref{G} is the
+product of the bounded functions $(\Phi'/\Phi)^2$ and $\Phi/(\Phi+q)$. On replacing $\Phi$ by $\Phi_*$ these change according to
+\[
+ \frac{\Phi'}\Phi-\frac{\Phi_*'}{\Phi_*}
+ =\frac{\Phi_r'\Phi_*-\Phi_*'\Phi_r}{\Phi\,\Phi_*},\qquad
+ \frac\Phi{\Phi+q}-\frac{\Phi_*}{\Phi_*+q}=\frac{q\,\Phi_r}{(\Phi+q)(\Phi_*+q)} .
+\]
+By \eqref{phiguard} both differences are at most $C\e^{S(|y|-3/2)}$ for $|y|\le\frac32$;
+for real $s$, including $s>\frac32N$, we use the positivity of all terms instead of the
+bounds for $q/\Phi$ and $q/\Phi_*$. For $|y|>\frac32$ this bound on both differences
+holds trivially. Since $\dd z=s\dd y$, we conclude that
+\[
+ |G_N(s)-G_N^*(s)|\le Cq|s|^{3/2}\int_\R\e^{-Sy^2/2+S|y|-3S/2}\dd y .
+\]
+The integral is at most $2\sqrt{2\pi/S}\,\e^{-S}$. This proves \eqref{replacement}.
+Finally $\cE_N$ is holomorphic near \eqref{truncated} because
+$P_0,Q_N\in\cP_{\kappa_0}$.
+\end{proof}
+
+\subsection{Bounded frequencies}
+We prove Lemma~\ref{nonvanish}\ref{nv2}. For $s>0$ let
+\[
+ U_N(s)=\frac{T_N(\log s)}{q_Ns},\qquad\text{so that}\qquad
+ \frac{t_N(\zeta)}{q_N}=\int_0^\infty s^{-\ii\zeta}\,U_N(s)\dd s .
+\]
+We shall see that $U_N(Nv)$ tends to $1$ for $v<2$ and to $0$ for $v>2$. A
+single transform does not suffice, because $v^{-\ii\zeta}$ is not integrable at $v=0$
+when $\im\zeta\le-1$. In the difference of two transforms the contribution near $v=0$ cancels. Fix $h>1$.
+We claim that, uniformly for $\zeta\in E$,
+\begin{equation}\label{gate}
+ N^{-1+\ii\zeta}\Big(\frac{t_N(\zeta)}{q_N}-\frac{t_{hN}(\zeta)}{q_{hN}}\Big)
+ \longrightarrow-\int_2^{2h}v^{-\ii\zeta}\dd v\qquad(N\to\infty).
+\end{equation}
+Substitute $s=Nv$. The left side is the integral over $v>0$ of
+$v^{-\ii\zeta}\,(U_N-U_{hN})(Nv)$, and $|v^{-\ii\zeta}|\le\max(v^\sk,v^{-\sk})$.
+
+\emph{Pointwise limit.} In \eqref{model} put $z=\sqrt s\,w$. Then
+\[
+ \frac{G_N^*(Nv)}{q_NNv}=\int_\R\phi(w)\,
+ \frac{\tanh^2(\sqrt{Nv}\,w)}{1+\exp\big(N(\frac v2-1)-\log\cosh(\sqrt{Nv}\,w)\big)}\dd w .
+\]
+Since $\log\cosh(\sqrt{Nv}\,w)=O(\sqrt{Nv}\,|w|)$, dominated convergence shows that this
+integral tends to $1$ for $v<2$ and to $0$ for $v>2$. By \eqref{replacement} and
+\eqref{ordinary} the same limits hold for $U_N(Nv)$. In the same way $U_{hN}(Nv)$
+tends to $1$ for $v<2h$ and to $0$ for $v>2h$, so
+$(U_N-U_{hN})(Nv)\to-\mathbf 1_{(2,2h)}(v)$ for $v\notin\{2,2h\}$.
+
+\emph{Domination.} All $s$ are now real, so the denominators are positive by Remark~\ref{realguard} and the means lie in the convex hull of the sites. By \eqref{two},
+\begin{equation}\label{Uformula}
+ U_N(s)=\sqrt{\frac s{2\pi}}\int_\R\int(u-m_{P_N})(u-m_{Q_N})\,\e^{-s(y-u)^2/2}
+ \dd(\delta_0-V)(u)\dd y ,
+\end{equation}
+where the means are taken at $(s,y)$. Hence $|U_N|\le C$ on $(0,\infty)$. To justify
+passing to the limit under the integral sign, we split the domain into four ranges of
+$s$ (equivalently, of $v=s/N$).
+
+If $0<s\le N$, then $\Phi(s,sy)\ge a\e^{-s/2}$ and $q_N/\Phi\le\e^{-N/2}$, so the mean
+of $P_N$ differs from that of $P_0$ by at most $C\e^{-N/2}$, while the mean of $Q_N$
+differs from that of $P_0$ by at most $Cq_N$. The same estimates hold with $hN$ in place
+of $N$, and since the signed measure in \eqref{Uformula} does not depend on $N$,
+\[
+ |U_N(s)-U_{hN}(s)|\le C\e^{-N/2}\qquad(0<s\le N).
+\]
+For $0<s\le1$ we also have $|U_N(s)|\le\poly(N)s^{m/2-1}$. With $d=m+1$, this follows from \eqref{cancel} with $\kappa=N+C$ when $s\le d^{-2}$, and from boundedness for larger $s$. A weighted geometric mean of the last two bounds is
+\[
+ |U_N(s)-U_{hN}(s)|\le\poly(N)\,\e^{-N/6}s^{(m-2)/3}\qquad(0<s\le1).
+\]
+Since $(m-2)/3>\sk$, the contribution of $s\le1$ to the integral is at most
+$\poly(N)\e^{-N/6}$, and that of $1\le s\le N$ is at most $\poly(N)\e^{-N/2}$. On
+$1\le v\le256h$ the integrand is bounded, so dominated convergence applies. Finally, for
+$v\ge256h$, \eqref{spacing} implies that the four risks are at most $\poly(N)\,\e^{-Nv/128}$. Since $hN\le Nv/256$, we obtain
+$|U_N(Nv)|+|U_{hN}(Nv)|\le\poly(N)\,\e^{hN-Nv/128}\le\poly(N)\,\e^{-Nv/256}$, so this tail also tends to
+zero. Combining the four ranges proves \eqref{gate}.
+
+\emph{Conclusion.} Choose $h>1$ so close to $1$ that $(v/2)^{-\ii\zeta}$ has real part
+at least $\frac12$ for all $v\in[2,2h]$ and $\zeta\in E$. Then the limit in \eqref{gate}
+has modulus at least $(h-1)\min_{\zeta\in E}|2^{-\ii\zeta}|>0$, and \eqref{low} follows
+for large $N$.

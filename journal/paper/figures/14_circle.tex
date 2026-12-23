@@ -1,0 +1,29 @@
+% The circle of the pole test, for rho=pi/2.5, H=2.5 and eta=.25. The zeros of E have spacing
+% pi/rho=2.5, and 2*H*rho=2*pi, so that all terms have positive real part near Im z=0 and Im z=2H.
+% The strip has half-width .95 and the circle radius 2.25; it meets the strip at the angles
+% arccos(.95/2.25) = 65 degrees.
+\begin{tikzpicture}[x=.86cm,y=.86cm]
+ \fill[black!5] (-.95,-1.7) rectangle (.95,5.3);
+ \draw[axis] (-3.5,0)--(3.6,0) node[right,figlabel,black]{$\operatorname{Re}z$};
+ \draw[axis] (0,-1.7)--(0,5.7) node[above,figlabel,black]{$\operatorname{Im}z$};
+ \draw[densely dotted,black!60] (-3.3,5)--(3.3,5) node[right,figlabel,black]{$\operatorname{Im}z=2H$};
+ % circle: ink outside the strip, rust inside
+ \draw[curve] (0,2.5)+(-65:2.25) arc[start angle=-65,end angle=65,radius=2.25];
+ \draw[curve] (0,2.5)+(115:2.25) arc[start angle=115,end angle=245,radius=2.25];
+ \draw[rust,line width=1.9pt] (0,2.5)+(65:2.25) arc[start angle=65,end angle=115,radius=2.25];
+ \draw[rust,line width=1.9pt] (0,2.5)+(245:2.25) arc[start angle=245,end angle=295,radius=2.25];
+ \node[ink,figlabel] at (2.05,4.25) {$\Gamma$};
+ \fill (0,2.5) circle (1.3pt); \node[figlabel,anchor=west,inner sep=3pt] at (0,2.5) {$\mathrm iH$};
+ \fill (0,.25) circle (1.3pt); \node[figlabel,anchor=south west,inner sep=2.5pt] at (0,.27) {$\mathrm i\eta$};
+ % zeros of E(z) (crosses) and of E(-z) (circles)
+ \foreach \k in {-1.25,1.25,3.75} {\figcross{.5,\k}\draw[line width=.8pt] (-.5,\k) circle (2.2pt);}
+ \node[figlabel,right] at (.52,1.28) {$w$};
+ \node[figlabel,left] at (-.52,-1.25) {$-w$};
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-.95,-1.8)--(.95,-1.8)
+  node[midway,below=4pt,figlabel]{$|\operatorname{Re}z|\le r_0$};
+ % the two reasons
+ \node[figlabel,ink,align=left,anchor=west] at (2.75,2.5) {the term of one\\extreme site dominates};
+ \node[figlabel,ink,align=right,anchor=east] at (-2.75,2.5) {the term of one\\extreme site dominates};
+ \node[figlabel,rust,align=left,anchor=west] (r) at (2.75,.85) {all terms have\\positive real part};
+ \draw[rust,line width=.4pt] (2.7,.8)--(.92,.46);
+\end{tikzpicture}

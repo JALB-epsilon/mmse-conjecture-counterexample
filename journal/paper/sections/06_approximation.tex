@@ -1,0 +1,235 @@
+\section{Approximation by translates of packets}\label{approximation}
+
+We prove Proposition~\ref{synthesis}. Throughout, $(P,Q)$ is admissible at scale $L$,
+where $L$ is sufficiently large, and $f=b_P-b_Q$. On each unit interval of the frequency
+axis we divide $\wt f$ by a transform $t_N$ that does not vanish nearby, or by a
+combination of two of them. We then approximate the localized quotient by a finite sum
+of exponentials $\e^{-\ii vu}$, so that multiplication by $t_N$ turns each exponential
+into the transform of a translate of $T_N$. The width of the rectangle on which the quotient is
+holomorphic controls the localization, while its height controls the size of the
+translations.
+
+\subsection{Local inversion}
+For $j\in\Z$ let
+\[
+ \mathcal R_j=\{u+\ii v:\ |u-j|\le\sw,\ |v|\le\sh\}.
+\]
+Only the $j$ with $|j|\le60000L^2$ will matter. Fix $N_0$ so large that the conclusions
+of Lemma~\ref{upper}\ref{up1} and Lemma~\ref{nonvanish}\ref{nv1} hold and $P_N,Q_N$ are
+positive for $N\ge N_0$. We may increase $N_0$ later, by an amount that does not depend
+on $L$.
+
+\begin{lemma}\label{inversion}\lean{jinv}
+For all sufficiently large $L$ and all integers $j$ with $|j|\le60000L^2$ there are
+$N_1,N_2\in[N_0,500L]$ and functions $a_1,a_2$, holomorphic near $\mathcal R_j$, such
+that on $\mathcal R_j$
+\begin{equation}\label{inverse}
+ a_1t_{N_1}+a_2t_{N_2}=1,\qquad|a_1|,|a_2|\le W(j)\,\e^{L/100}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We treat large and small $|j|$ separately. First suppose $|j|\ge\pi^{-1}N_0^2$, and take
+$N_1=N_2=\sqrt{\pi|j|}$ and $a_2=0$, so that $N_1\le\sqrt{60000\pi}\,L<500L$. Since
+$\sw,\sh<\sk$, the bound \eqref{high} holds near $\mathcal R_j$ for $t_{N_1}$ (using its
+reflected form from the end of Section~\ref{residue} when $j<0$), and therefore
+$a_1=1/t_{N_1}$ is holomorphic with $|a_1|\le N_1^J\e^{2N_1}=N_1^JW(j)$.
+
+The rectangles for the remaining $j$ lie in a single compact subset of the strip
+$|\im\zeta|\le\sk$ independent of $L$. Applying Lemma~\ref{nonvanish}\ref{nv2} to a
+slightly larger compact set $E$ yields fixed $N_1\ge N_0$ and $N_2=hN_1$ such that
+$\tau=t_{N_1}/q_{N_1}-t_{N_2}/q_{N_2}$ has no zero on $E$. Setting $a_1=1/(q_{N_1}\tau)$
+and $a_2=-1/(q_{N_2}\tau)$ then gives functions bounded by a constant independent of
+$L$.
+\end{proof}
+
+We also need decay of the weighted transforms at high frequencies.
+
+\begin{lemma}\label{tails}\leantable
+For all sufficiently large $L$ and $N_0\le N\le500L$,
+\begin{align}
+ W(u)\,|\wt f(u)|&\le\e^{-4000L}&&(|u|\ge30000L^2),\label{farf}\\
+ W(u)\,|t_N(u)|&\le\e^{L/100}&&(u\in\R),\label{allt}\\
+ W(u)\,|t_N(u)|&\le\e^{-4000L}&&(|u|\ge4\cdot10^6L^2).\label{fart}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By \eqref{prepEst} the logarithm of the left side of \eqref{farf} is at most
+$100L+2\sqrt{\pi|u|}-\pi|u|/(6L)$, which decreases for $|u|\ge36L^2/\pi$ and lies below
+$-14000L$ at $|u|=30000L^2$. The bound \eqref{allt} is part of
+Lemma~\ref{upper}\ref{up1}. For \eqref{fart}, applying \eqref{packetEst} with
+$N+C\log N\le520L$ shows that, up to a factor of $\e^{L/100}$, the left side is at most
+$\exp(2\sqrt{\pi|u|}-\pi|u|/(520L))$; its exponent decreases for $|u|\ge(520L)^2/\pi$
+and lies below $-17000L$ at $|u|=4\cdot10^6L^2$.
+\end{proof}
+
+\subsection{A partition of unity by entire functions}
+To localize $\wt f$ to the rectangles $\mathcal R_j$, we form an approximate partition
+of unity from Gaussian integrals. Let $\alpha=1/(5\cdot10^6)$ and, for integers $j$ with
+$|j|\le j_L=\lfloor60000L^2\rfloor$,
+\[
+ \chi_j(z)=\sqrt{\frac{\alpha L}\pi}\int_j^{j+1}\e^{-\alpha L(z-v)^2}\dd v .
+\]
+
+\begin{lemma}\label{partition}\lean{jpart}
+For all sufficiently large $L$ the functions $\chi_j$ are entire, they satisfy $\chi_j\ge0$
+and $\sum_j\chi_j\le1$ on the real line, and the following hold.
+\begin{enumerate}
+\item\label{pa1} $0\le1-\sum_j\chi_j(u)\le\e^{-3000L}$ for real $u$ with $|u|\le30000L^2$.
+\item\label{pa2} $|\chi_j(z)|\le\e^{2100L}$ if $|\im z|\le\sh$.
+\item\label{pa3} $|\chi_j(z)|\le\e^{-5800L}$ if $|\im z|\le\sh$ and $|\re z-j|\ge\sw-2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On the real line the sum is a Gaussian integral over the interval $[-j_L,j_L+1]$. For
+$|u|\le30000L^2$ the complement of this interval is at distance at least $29999L^2$ from
+$u$, which gives \ref{pa1} with room to spare. For the other bounds take the modulus
+under the integral. This gives
+\[
+ |\chi_j(z)|\le\sqrt{\frac{\alpha L}\pi}\,
+ \exp\Big(\alpha L(\im z)^2-\alpha L\min_{j\le v\le j+1}(\re z-v)^2\Big).
+\]
+Since $\alpha\sh^2=2000$, this yields \ref{pa2}; for \ref{pa3}, the distance from
+$\re z$ to $[j,j+1]$ is at least $\sw-3$ and $\alpha((\sw-3)^2-\sh^2)>5900$.
+\end{proof}
+
+We now form the localized quotients that will be approximated by exponentials. For
+$|j|\le j_L$ take $N_\ell,a_\ell$ from Lemma~\ref{inversion} and put
+\begin{equation}\label{gdef}
+ g_{j,\ell}(z)=\chi_j(z)\,\wt f(z)\,a_\ell(z)\qquad(\ell=1,2).
+\end{equation}
+This function is holomorphic near $\mathcal R_j$. We claim that $g=g_{j,\ell}$ satisfies
+\begin{align}
+ |g(u)|&\le\e^{-0.97L}&&(u\in\R,\ |u-j|\le\sw),\label{tinyg}\\
+ |g(z)|&\le\e^{3300L}&&(z\in\mathcal R_j),\label{bigg}\\
+ |g(z)|&\le\e^{-4100L}&&(z\in\mathcal R_j,\ |\re z-j|\ge\sw-2).\label{edgeg}
+\end{align}
+To verify \eqref{tinyg}, note that $\sqrt{|j|}\le\sqrt{|u|}+\sqrt{|j-u|}$ gives
+$W(j)\le W(\sw)W(u)$, so $\|f\|_\G\le\e^{-L}$ bounds $|g(u)|$ by $W(\sw)\e^{-L+L/100}$.
+The other two bounds \eqref{bigg} and \eqref{edgeg} follow from \eqref{prepEst},
+Lemma~\ref{partition} and $W(j)\le\exp(2\sqrt{60000\pi}\,L)\le\e^{900L}$.
+
+\subsection{Approximation by exponentials}
+
+We next show that any function that is holomorphic near $\mathcal R_j$ and satisfies \eqref{tinyg}--\eqref{edgeg} can be approximated on a large real interval by a short exponential sum with small
+coefficients. The proof is illustrated in Figure~\ref{fig:window}.
+
+\begin{figure}[t]
+\centering
+\input{figures/13_window}
+\caption{The rectangle $\mathcal R_j$ with the bounds \eqref{tinyg}--\eqref{edgeg} for $g$ (not to
+scale). Since $g$ is negligible in the shaded parts near the vertical sides, only the integrals
+over the two horizontal sides matter in Cauchy's formula. They are written as a sum of
+exponentials, and the coefficients of this sum are bounded by moving the integrals to the real
+segment, where $g$ is small.}
+\label{fig:window}
+\end{figure}
+
+\begin{lemma}\label{cauchy}\lean{jlocal}
+For all sufficiently large $L$ the following holds for every integer $j$ with $|j|\le60000L^2$ and every function $g$ that is holomorphic near $\mathcal R_j$ and satisfies
+\eqref{tinyg}--\eqref{edgeg}. Let $g_0(u)=g(u)$ for real $u$ with $|u-j|\le\sw$, and
+$g_0(u)=0$ for all other real $u$. There is an exponential sum
+\[
+ \mathsf E(u)=\sum_{i=1}^rc_i\,\e^{-\ii v_iu},\qquad r\le\e^{L/1000},\quad
+ v_i\in\Big[-\frac L{10},\frac L{10}\Big],\quad\sum_{i=1}^r|c_i|\le\e^{-0.95L},
+\]
+with $c_i\in\C$, such that
+\[
+ |\mathsf E(u)-g_0(u)|\le\e^{-3000L}\qquad(u\in\R,\ |u|\le4\cdot10^6L^2).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Cauchy's formula on the horizontal sides.} Let $\partial^\pm$ be the sides of
+$\mathcal R_j$ on $\im z=\pm\sh$, oriented as parts of the positively oriented boundary.
+For every real $u$,
+\begin{equation}\label{horizontalcauchy}
+ \Big|\frac1{2\pi\ii}\int_{\partial^+\cup\partial^-}\frac{g(z)}{z-u}\dd z-g_0(u)\Big|\le C\e^{-4100L}.
+\end{equation}
+To see this, leave each vertical side in place or move it inward by $2$, so that its
+distance from $u$ is at least one. For the modified rectangle Cauchy's formula gives
+$g(u)$ or $0$, according to whether $u$ is inside. If this differs from $g_0(u)$, then
+$\sw-2\le|u-j|\le\sw$ and $|g(u)|\le\e^{-4100L}$ by \eqref{edgeg}. The same bound
+applies on the modified vertical sides and on the pieces of $\partial^\pm$ of length at
+most $2$ that were removed.
+
+\emph{Discretization.} To turn the Cauchy integral into a finite exponential sum, we
+rewrite the Cauchy kernel as a Fourier integral and discretize it. Let $\im z=\sigma\sh$
+with $\sigma\in\{1,-1\}$, let $u$ be real and put $Y=L/10$. Then
+\[
+ \frac1{z-u}=-\ii\sigma\int_0^\infty\e^{\ii\sigma(z-u)v}\dd v
+ =-\ii\sigma\int_0^Y\e^{\ii\sigma(z-u)v}\dd v+O(\e^{-\sh Y}),
+\]
+and $\sh Y=10000L$. We replace the integral over $[0,Y]$ by a quadrature rule with
+at most $k+1$ nodes $y_i\in[0,Y]$ and positive weights $\varpi_i$ summing to $Y$ that is
+exact for polynomials of degree at most $k=\lceil10^9L^3\rceil$. Such a
+rule exists by Carath\'eodory's theorem, since the vector of normalized moments of the
+interval lies in the convex hull of the compact curve $(v,v^2,\dots,v^k)$,
+$0\le v\le Y$. For $|u|\le4\cdot10^6L^2$ and $z\in\partial^\pm$, we have
+$|z-u|\le10^7L^2$ and hence $|(z-u)v|\le10^6L^3$ on $[0,Y]$, so the quadrature error is
+at most
+\[
+ 2Y\sum_{n>k}\frac{(10^6L^3)^n}{n!}\le2Y\sum_{n>k}\Big(\frac{10^6\,\e L^3}n\Big)^n\le2Y\sum_{n>k}\Big(\frac{\e}{1000}\Big)^n\le\e^{-10000L}.
+\]
+By \eqref{bigg} both errors remain below $\e^{-6000L}$ after multiplication by $g(z)$
+and integration over $\partial^\pm$. Hence for $|u|\le4\cdot10^6L^2$, \eqref{horizontalcauchy} holds with the error
+$\e^{-3000L}$ if the integral there is replaced by
+\[
+ \mathsf E(u)=\sum_{\sigma=\pm1}\sum_i\Big(-\frac{\sigma\varpi_i}{2\pi}\int_{\partial^\sigma}g(z)\,\e^{\ii\sigma zy_i}\dd z\Big)\e^{-\ii\sigma y_iu}.
+\]
+This is an exponential sum with frequencies $\sigma y_i$ and at most
+$2(k+1)\le\e^{L/1000}$ terms.
+
+\emph{Size of the coefficients.} On $\partial^\sigma$ only the weak bound \eqref{bigg}
+is available. To bound the coefficient with index $(\sigma,i)$, we therefore shift the
+integral from $\partial^\sigma$ to the real segment $[j-\sw,j+\sw]$, noting that
+$\e^{\ii\sigma zy_i}$ has modulus at most one for $\im z$ between $0$ and $\sigma\sh$.
+By \eqref{edgeg} the two vertical connecting segments contribute at most
+$2\sh\e^{-4100L}$, and by \eqref{tinyg} the real segment contributes at most
+$2\sw\e^{-0.97L}$. Since the weights $\varpi_i$ sum to $Y$ for each $\sigma$, the sum of
+the moduli of the coefficients is at most $CL\e^{-0.97L}\le\e^{-0.95L}$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{synthesis}}
+\emph{One window.} For $|j|\le j_L$ and $\ell=1,2$ let $\mathsf E_{j,\ell}$ be the
+exponential sum of Lemma~\ref{cauchy} for $g_{j,\ell}$. We claim that for all real $u$
+\begin{equation}\label{window}
+ W(u)\,\Big|\chi_j(u)\wt f(u)-\sum_{\ell=1}^2\mathsf E_{j,\ell}(u)\,t_{N_\ell}(u)\Big|\le\e^{-2500L}.
+\end{equation}
+Suppose first that $|u|\le4\cdot10^6L^2$. By \eqref{allt}, replacing $\mathsf E_{j,\ell}$
+by the truncation of $g_{j,\ell}$ to $|u-j|\le\sw$ costs at most $2\e^{-3000L+L/100}$.
+If $|u-j|\le\sw$, then $\sum_\ell g_{j,\ell}t_{N_\ell}=\chi_j\wt f$ by \eqref{inverse}.
+If $|u-j|>\sw$, the truncation vanishes and $W(u)|\chi_j(u)\wt f(u)|\le\e^{-5800L}$ by
+Lemma~\ref{partition}\ref{pa3}. For $|u|>4\cdot10^6L^2$ use \eqref{farf} for the first
+term, and \eqref{fart} with the bound for the coefficients of $\mathsf E_{j,\ell}$ for
+the others.
+
+\emph{Summation.} We now combine all $O(L^2)$ windows. By
+Lemma~\ref{partition}\ref{pa1} for $|u|\le30000L^2$ and by \eqref{farf} for larger
+$|u|$, the function $(1-\sum_j\chi_j)\wt f$ has modulus at most $\e^{-3000L}/W$. Writing
+$N_{j,\ell}$ for the index $N_\ell$ associated with $j$, we sum \eqref{window} to get
+\begin{equation}\label{summed}
+ \sup_{u\in\R}W(u)\,\Big|\wt f(u)-\sum_{j,\ell}\mathsf E_{j,\ell}(u)\,t_{N_{j,\ell}}(u)\Big|\le\e^{-2200L}.
+\end{equation}
+Each term in the sum has the form $c\,\e^{-\ii vu}t_N(u)$ with $c\in\C$,
+$|v|\le L/10$ and $N\in[N_0,500L]$. The map
+$\psi(u)\mapsto\frac12(\psi(u)+\overline{\psi(-u)})$ fixes the transforms of real
+functions, does not increase the weighted supremum, and replaces each coefficient $c$ by
+$\re c$. We may therefore take all coefficients to be real. Then $c\,\e^{-\ii vu}t_N(u)$ is
+the transform of the function $c\,T_N(\cdot-v)$.
+
+\emph{Normalization.} To express each packet $T_N$ in terms of probability measures, set
+$A^+=P_N/(1+q_N)$ and $A^-=Q_N/(1+q_N)$. These probability measures match $m$ moments,
+are supported in $[-d,d]$ with $d=m+1$, have sites at distance at least one, and have atoms of mass at least $\e^{-1000L}$ because $N\le500L$. Since
+$c\,T_N=c(1+q_N)(b_{A^+}-b_{A^-})$, the bound \eqref{summed} takes the form
+\eqref{batch} with real weights $w_i=-c_i(1+q_{N_i})$. There are at most
+$O(L^2)\e^{L/1000}\le\e^{L/100}$ terms, and
+\[
+ \sum_i|w_i|\le O(L^2)\,\e^{-0.95L}\le\e^{-9L/10}.
+\]
+Finally, discard all terms with $|w_i|<\e^{-2000L}$. By \eqref{allt} this changes the
+weighted supremum by at most $\e^{L/100}\e^{-2000L}\e^{L/100}$. The total error is at
+most $\e^{-1500L}$, so \eqref{sizes} and \eqref{batch} hold. This proves
+Proposition~\ref{synthesis} and completes the proof of Theorem~\ref{main}.\qed

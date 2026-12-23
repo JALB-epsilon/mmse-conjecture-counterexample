@@ -4,11 +4,12 @@ The dates below record repository changes and checks. The [manuscript](paper/mms
 
 ## Manuscript revisions
 
-The current revision is [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). It traces the main idea to my answer to the Gaussian characterization question of Braverman, Mallows and Shepp. It also cites Yamana’s Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
+The current revision is [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6). It adds the second version of the article and the Lean proofs written for it in [`journal/`](journal/README.md) and leaves the library, the first manuscript and their records unchanged. The preceding revision is [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). It traces the main idea to my answer to the Gaussian characterization question of Braverman, Mallows and Shepp. It also cites Yamana’s Theorem 1.1(b) and states the scope of the five proof checks. All 19 numbered mathematical statements and all 483 Lean proof modules are unchanged from the third revision.
 
 | Revision | Contents |
 |---|---|
-| [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5) | Current manuscript with the original question, Gaussian counterexample, Yamana citation and five proof checks. |
+| [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6) | Second version of the article, with a formal proof of every numbered statement. |
+| [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5) | First version, arXiv v1. Manuscript with the original question, Gaussian counterexample, Yamana citation and five proof checks. |
 | [Revision 4](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/commit/91c812994a99549d9750b6bf83fb5ca2161376eb) | Intermediate revision with the Yamana citation and the verification summary. |
 | [manuscript-2026-12-16-r3](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r3) | First edition with numbered section files and a PDF compiled from the source ZIP. |
 | [manuscript-2026-12-16-r2](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r2) | Earlier single-file edition with corrected attribution and combined verification records. |

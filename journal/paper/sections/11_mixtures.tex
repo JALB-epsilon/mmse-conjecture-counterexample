@@ -1,0 +1,183 @@
+\section{Finite Gaussian mixtures}\label{mixproof}
+
+We prove Theorem~\ref{mixture}. Both mixtures are convolutions with the centered Gaussian whose variance is the smallest component variance that occurs in them. When this common factor is removed, at least one of the mixtures has atoms, whose total mass can be read off from the MMSE at high signal-to-noise ratio.
+
+\pagebreak[3]
+\begin{lemma}\label{dimension-limit}\lean{dimension}
+Let the law of $U$ be a finite mixture of Gaussian laws with nonnegative component variances, and
+let $\varrho_U$ be the total weight of the components with positive variance. Then
+\begin{equation}\label{dimlimit}
+ \lim_{s\to\infty}sM_U(s)=\varrho_U .
+\end{equation}
+\end{lemma}
+
+The lemma is a special case of a formula of Wu and Verd\'u for the MMSE dimension
+\cite[Theorem~15]{dim}; we include a short proof.
+
+% The three tables belong to Section 12. They stand here so that they come before the declarations.
+\begin{table}[!t]
+\small
+\caption{Results of the introduction}\label{tab:main}
+\begin{tabular}{@{}ll@{}}
+\hline
+Result&Lean declaration\\
+\hline
+Negation of Conjecture~\ref{conj}&\leanname{disproof}\\
+Theorem~\ref{main} and Remark~\ref{highmoments}&\leanname{main}\\
+Theorem~\ref{main}, laws on countable sets*&\leanname{countable}\\
+Theorem~\ref{main}, smoothing*&\leanname{smooth}\\
+Theorem~\ref{finite}&\leanname{finite}\\
+Theorem~\ref{propagation}&\leanname{transfer}\\
+Theorem~\ref{mixture}&\leanname{mixture}\\
+Theorem~\ref{rates} and Corollary~\ref{finitezeros}&\leanname{rates}\\
+Identity \eqref{immse} for differences&\leanname{area}\\
+Corollary~\ref{entropy}, equivalence with the MMSE&\leanname{equivalence}\\
+Corollary~\ref{entropy}, counterexamples*&\leanname{entropycountable}\\
+&\leanname{entropysmooth}\\
+Corollary~\ref{entropy}, finite reference&\leanname{entropyfinite}\\
+Corollary~\ref{entropy}, mixtures&\leanname{mixture}\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\small
+\caption{Steps of the proofs}\label{tab:steps}
+\begin{tabular}{@{}ll@{}}
+\hline
+Step&Lean declaration\\
+\hline
+Lemma~\ref{denominators}, denominators&\leanname{guard}\\
+Lemma~\ref{denominators}, means&\leanname{meanbound}\\
+Lemma~\ref{denominators}, holomorphy&\leanname{riskanalytic}\\
+Lemma~\ref{sector}\ref{sec1}&\leanname{spacing}\\
+Lemma~\ref{sector}\ref{sec2}&\leanname{groups}\\
+Lemma~\ref{moments}&\leanname{cancel}\\
+Remark~\ref{realguard}&\leanname{realguard}\\
+Proposition~\ref{synthesis}&\leanname{synthesis}\\
+Identity \eqref{heat}&\leanname{heat}\\
+Lemma~\ref{upper}\ref{up1}&\leanname{packet}\\
+Lemma~\ref{upper}\ref{up2}&\leanname{residual}\\
+Lemma~\ref{nonvanish}\ref{nv1}&\leanname{moving}\\
+Lemma~\ref{nonvanish}\ref{nv2}&\leanname{gap}\\
+Lemma~\ref{replace}, complex $s$&\leanname{replace}\\
+Lemma~\ref{replace}, real $s$&\leanname{replacereal}\\
+Lemma~\ref{reductionlemma}&\leanname{reduction}\\
+Lemma~\ref{polelemma}&\leanname{firstpole}\\
+Remark~\ref{size}, integral&\leanname{magnitude}\\
+Remark~\ref{size}, pointwise&\leanname{pointwise}\\
+Lemma~\ref{residuelemma}&\leanname{residue}\\
+Lemma~\ref{inversion}&\leanname{inverse}\\
+Lemma~\ref{tails}, \eqref{farf}&\leanname{farf}\\
+Lemma~\ref{tails}, \eqref{allt}&\leanname{allt}\\
+Lemma~\ref{tails}, \eqref{fart}&\leanname{fart}\\
+Lemma~\ref{partition}, sum&\leanname{partition}\\
+Lemma~\ref{partition}, bounds&\leanname{window}\\
+Lemma~\ref{cauchy}&\leanname{cauchy}\\
+Lemma~\ref{constants}, vanishing&\leanname{flatregular}\\
+Lemma~\ref{constants}, growth&\leanname{geometric}\\
+Lemma~\ref{period}&\leanname{period}\\
+Lemma~\ref{test}&\leanname{pole}\\
+Lemma~\ref{circle}&\leanname{circle}\\
+&\leanname{detect}\\
+Proposition~\ref{finitefinite}&\leanname{rigidity}\\
+Remark~\ref{orderbound}&\leanname{order}\\
+Lemma~\ref{dichotomy}&\leanname{dichotomy}\\
+Proposition~\ref{expandable}&\leanname{expansion}\\
+Lemma~\ref{analytic}&\leanname{analytic}\\
+Lemma~\ref{growth}, compact support&\leanname{growthcompact}\\
+Lemma~\ref{growth}, mixtures&\leanname{growthmix}\\
+Remark~\ref{anytwo}, infinite order at zero&\leanname{flatglobal}\\
+Lemma~\ref{dimension-limit}&\leanname{dimension}\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\small
+\caption{Statements formalized for this version}\label{tab:new}
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement&Lean declaration\\
+\hline
+Formula \eqref{risk}&\leanname{jB}\\
+Lemma~\ref{elementary}\ref{el1}&\leanname{jcopy}\\
+Lemma~\ref{elementary}\ref{el2}&\leanname{jbounds}, \leanname{jsuper}, \leanname{jmono}\\
+Lemma~\ref{elementary}\ref{el3}&\leanname{jlimit}\\
+Lemma~\ref{elementary}\ref{el4}&\leanname{jcont}, \leanname{jzero}\\
+Remark~\ref{realguard}&\leanname{jmass}\\
+Lemma~\ref{shift}, \eqref{shiftbound}, \eqref{horizontal}&\leanname{jshift}, \leanname{jhoriz}\\
+Lemma~\ref{shift}, \eqref{weightloss}&\leanname{jloss}, \leanname{jlossv}\\
+Remark~\ref{dimension}, MMSE&\leanname{jvec}\\
+Remark~\ref{dimension}, isometries&\leanname{jiso}\\
+\hline
+Theorem~\ref{propagation}&\leanname{jagree}\\
+Proposition~\ref{synthesis}&\leanname{japprox}\\
+Proposition~\ref{onestep}&\leanname{jstep}\\
+Remark~\ref{dimension}, entropy&\leanname{jvecent}\\
+Lemma~\ref{upper}\ref{up2}&\leanname{jfour}\\
+Lemma~\ref{replace}&\leanname{jreplace}\\
+Lemma~\ref{reductionlemma}&\leanname{jred}\\
+Lemma~\ref{polelemma}&\leanname{jpole}\\
+Lemma~\ref{inversion}&\leanname{jinv}\\
+Lemma~\ref{partition}&\leanname{jpart}\\
+Lemma~\ref{cauchy}&\leanname{jlocal}\\
+Lemma~\ref{constants}&\leanname{jprim}\\
+Lemma~\ref{circle}&\leanname{jcircle}\\
+Proposition~\ref{expandable}&\leanname{jexp}\\
+Lemma~\ref{growth}, mixtures&\leanname{jgrow}\\
+\quad complex integrals&\leanname{jquad}\\
+Remark~\ref{anytwo}, hypothesis&\leanname{jrep}\\
+Remark~\ref{anytwo}, bounded sets&\leanname{jbdd}\\
+Remark~\ref{anytwo}, value at $s=0$&\leanname{jnonneg}\\
+Lemma~\ref{slow}&\leanname{jslow}\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For the lower bound, suppose that the component label is revealed to the observer, which
+can only decrease the error. A component of variance $b$ then has error $b/(1+sb)$, and
+therefore $\liminf sM_U(s)\ge\varrho_U$.
+
+For the upper bound, put $\mathcal Y=\sqrt s\,U+Z$. As $\sqrt s\,U=\mathcal Y-Z$, the
+number $sM_U(s)$ is the smallest mean-square error in estimating $Z$ from $\mathcal Y$.
+Fix $K>0$, and let $x_1,\dots,x_r$ be the distinct means of the components of variance zero. We
+estimate $Z$ by $\mathcal Y-\sqrt s\,x_i$ if $|\mathcal Y-\sqrt s\,x_i|\le K$ for some
+$i$, and by $0$ otherwise; for large $s$ this estimator is well defined, since the
+intervals for different $x_i$ are disjoint. To pass to the limit as $s\to\infty$, fix a
+realization of $(U,Z)$. If $U=x_i$ for some $i$, then for all large $s$ the estimate is
+$Z\mathbf 1_{\{|Z|\le K\}}$, whereas if $U$ is drawn from a component of positive
+variance, then almost surely $U$ differs from every $x_i$ and the estimate is $0$ for
+all large $s$. Since the squared error is at most $(|Z|+K)^2$, dominated convergence
+gives
+\[
+ \limsup_{s\to\infty}sM_U(s)\le\varrho_U+(1-\varrho_U)\,\E\big[Z^2\mathbf 1_{\{|Z|>K\}}\big].
+\]
+Letting $K\to\infty$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mixture}]
+If the MMSE functions agree to infinite order at zero or on a bounded infinite set, then
+they agree everywhere by Theorem~\ref{propagation}. We may therefore assume that they
+agree on an unbounded set $S\subset(0,\infty)$.
+
+Let $c\ge0$ be the smallest component variance that occurs in the two mixtures. Subtract $c$ from all component variances, and let $U,V$ be random variables with the resulting mixtures as laws. Then $X$ and $Y$ have
+the laws of $U+\sqrt c\,G$ and $V+\sqrt c\,G$, with $G$ standard Gaussian and
+independent of $U,V$. We claim that $M_U=M_V$ on an unbounded set. If $c=0$, this holds
+by assumption. If $c>0$, then \eqref{heat} gives $M_U=M_V$ at the points $s/(1+cs)$,
+$s\in S$, which form a bounded infinite set, so Theorem~\ref{propagation} yields
+$M_U=M_V$ everywhere.
+
+Since $M_U=M_V$ on an unbounded set, \eqref{dimlimit} gives $\varrho_U=\varrho_V$. By
+the choice of $c$, at least one of $U,V$ has a component of variance zero, so
+$1-\varrho_U=1-\varrho_V>0$. Thus both have components of variance zero with the same
+total weight, which proves the first assertion of the theorem.
+
+Now suppose that all components of $X$ have the same variance $a$. By the first
+assertion we have $a=c$, so $\varrho_U=0$. Hence $\varrho_V=0$, which means that all
+components of $Y$ also have variance $a$. The laws of $U$ and $V$ are therefore the
+discrete, finitely supported laws of the component means. Since $M_U=M_V$ on an infinite
+set, these laws are congruent by Theorem~\ref{finite}, and because convolution with a
+centered Gaussian preserves congruence, the laws of $X$ and $Y$ are congruent as well.
+\end{proof}

@@ -1,0 +1,30 @@
+Journal 0
+JournalBridge 10
+JournalCircle 29
+JournalDimension 22
+JournalEntropy 3
+JournalFourier 4
+JournalMixture 26
+JournalNoise 3
+JournalParts 6
+JournalPrimitive 1
+JournalRisk 40
+JournalShift 7
+JournalSlow 2
+JournalStep 13
+JournalSteps 4
+JournalTransfer 3
+LocalContour 15
+Journal:thmDecl RCLike.copy_of_normedField._proof_16: lean4lean took 1588
+Journal:thmDecl RCLike.copy_of_normedField._proof_23: lean4lean took 2312
+Journal:thmDecl RCLike.copy_of_normedField._proof_25: lean4lean took 1149
+Journal:thmDecl iteratedFDerivWithin_succ_apply_right: lean4lean took 1111
+Journal:thmDecl instMulActionRayVector._proof_3: lean4lean took 1552
+Journal:thmDecl HasFTaylorSeriesUpToOn.prodMk: lean4lean took 1161
+Journal:thmDecl HasFTaylorSeriesUpToOn.comp: lean4lean took 3398
+Journal:thmDecl FormalMultilinearSeries.rightInv.eq_def: lean4lean took 1947
+Journal:thmDecl HasFTaylorSeriesUpToOn.shift_of_succ: lean4lean took 1072
+Journal:thmDecl hasFTaylorSeriesUpToOn_succ_nat_iff_right: lean4lean took 1275
+Journal:thmDecl contDiffWithinAt_succ_iff_hasFDerivWithinAt: lean4lean took 1130
+Lean4Lean replayed 188 project declarations from an empty environment.
+Checked 56079 declarations including dependencies (counting inductive blocks once).

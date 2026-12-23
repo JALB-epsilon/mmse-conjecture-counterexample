@@ -1,0 +1,236 @@
+\section{Two finitely supported laws}\label{reconstruction}
+
+Let $A$ and $B$ be laws with finite support whose MMSE functions agree to infinite order
+at zero. We prove that they are congruent. By Lemma~\ref{elementary}\ref{el4},
+$M_A(s)\to\Var(A)$ as $s\downarrow0$. If one of the two laws is a point mass, then the
+other has variance zero and is a point mass too. We therefore assume that both have at
+least two sites. Since neither the MMSE nor the assertion changes under translation, we may
+assume that the smallest intervals containing the supports of $A$ and $B$ are
+$[-\rho_A,\rho_A]$ and $[-\rho_B,\rho_B]$, with $\rho_A,\rho_B>0$. We write
+$p_A(x)=A(\{x\})$ and let $A^*$ denote the reflection of $A$ about $0$. Since $\loss$ is
+even in $v_1$,
+\begin{equation}\label{reflection}
+ \loss(P_{A^*}(s,z))=\loss(P_A(s,-z)).
+\end{equation}
+
+\subsection{The endpoint function and the choice of the circle}
+By \eqref{reflection}, $\sym_A(s,z)=\loss(P_A(s,z))+\loss(P_{A^*}(s,z))$, and similarly
+for $B$. As $s=-t\to-\infty$ the extreme sites dominate $P_A(-t,z)$, and after
+normalization its first coordinate tends to the function $E$ defined below. We choose a
+circle around one zero $w$ of $E$, so that Lemma~\ref{test} can be applied.
+
+Put $\rho=\rho_A$, $p=p_A(-\rho)$ and $q=p_A(\rho)$, and define
+\begin{equation}\label{endpoint}
+ E(z)=p\,\e^{-\rho z}+q\,\e^{\rho z},\qquad w=\frac{\log(p/q)+\ii\pi}{2\rho} .
+\end{equation}
+Then $w$ is a simple zero of $E$. We write $E_J$ for the corresponding function for $J\in\{A,A^*,B,B^*\}$, so that $E_A=E$ and $E_{A^*}(z)=E(-z)$.
+
+\begin{lemma}\label{circle}\lean{jcircle}
+There is a circle $\Gamma$ such that $w$ lies inside $\Gamma$, $-w$ lies outside the
+closed disc bounded by $\Gamma$, and for $J\in\{A,A^*,B,B^*\}$ the functions
+$P_{J,0}(-t,\cdot)$, $t\ge0$, and $E_J$ have no zeros on $\Gamma$. Moreover
+\eqref{periodzero} holds on $\Gamma$ for the function $F$ of \eqref{Fdef} and all
+sufficiently small complex $s\ne0$.
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\input{figures/14_circle}
+\caption{The circle $\Gamma$ of Lemma~\ref{circle} with the numbers $H$ and $\eta$ from its proof ($\eta$ is enlarged). The crosses are the zeros of $E(z)$ and the small circles those of $E(-z)$.
+The sums in \eqref{terms} do not vanish on $\Gamma$ for two different reasons, one outside the shaded strip and one
+inside it, where $\Gamma$ stays close to the lines $\im z=0$ and $\im z=2H$.}
+\label{fig:circle}
+\end{figure}
+
+\begin{proof}
+The circle is shown in Figure~\ref{fig:circle}. There is $r_0>0$ such that for
+$|\re z|\ge r_0$, for all $t\ge0$ and for all four laws, one of the terms in
+\begin{equation}\label{terms}
+ P_{J,0}(-t,z)=\sum_xp_J(x)\,\e^{xz+tx^2/2}
+\end{equation}
+is larger in modulus than the sum of the moduli of the others. Indeed, let $\re z\ge r_0$
+and compare with the term of the largest site $\rho_J$. The other terms, divided by this
+one, have moduli at most $\frac{p_J(x)}{p_J(\rho_J)}\e^{-(\rho_J-x)r_0}$, and these are
+small if $r_0$ is large. The case $\re z\le-r_0$ is symmetric, and the same argument applies
+to $E_J$, so there are no zeros with $|\re z|\ge r_0$.
+
+Choose $\eta\in(0,\im w)$ with $2\eta|x|<\frac14$ for all sites $x$ of the four laws.
+By simultaneous Diophantine approximation, there are arbitrarily large $H$ such that
+$\cos(2Hx)>\frac12$ for all these $x$. Let $\Gamma$ be the circle with center $\ii H$
+and radius $H-\eta$. The closed disc bounded by $\Gamma$ lies in $\im z\ge\eta$ and
+therefore excludes $-w$, while the condition $|w-\ii H|<H-\eta$ reads
+$|w|^2-\eta^2<2H(\im w-\eta)$ and holds for large $H$. For large $H$ the points of
+$\Gamma$ with $|\re z|\le r_0$ have imaginary part within $2\eta$ of $0$ or of $2H$. Since
+the argument of the term with index $x$ in \eqref{terms} is $x\im z$ and
+$|\cos\alpha-\cos\beta|\le|\alpha-\beta|$, the cosine of $x\im z$ is at least $\frac12-\frac14>0$ at
+these points. Every term therefore has positive real part and the sum does not vanish,
+for every $t\ge0$ and for $E_J$ as well.
+
+To verify the last assertion, note that the points of the segment from $0$ to $\ii\eta$
+have the same property. At $s=0$ the four denominators $P_{J,0}(0,\cdot)$ therefore have
+no zeros on the connected compact set formed by this segment and $\Gamma$. By
+\eqref{reflection} the function $F$ is jointly holomorphic near $\{0\}\times\mathcal U$ for a
+connected open neighborhood $\mathcal U$ of this set. Since \eqref{flat} holds,
+Lemma~\ref{period} applies.
+\end{proof}
+
+By the lemma, $F$ is holomorphic near every $(-t,z)$ with $t>0$ and $z\in\Gamma$, so
+Lemma~\ref{test} applies to $\Gamma$ and $w$. In the rest of this section all
+estimates are uniform for $z\in\Gamma$, and $\epsilon>0$ is a rate that may decrease
+from one line to the next. For
+$J\in\{A,A^*,B,B^*\}$ put
+\[
+ X_J(t,z)=\e^{-t\rho_J^2/2}P_J(-t,z),\qquad\mathbf E_J=(E_J,E_J',E_J'').
+\]
+A site $x$ contributes to $X_J$ with the factor $\e^{-t(\rho_J^2-x^2)/2}$. Hence
+$X_J=\mathbf E_J+O(\e^{-\epsilon t})$. Since $E''=\rho^2E$ and $E^2-(E'/\rho)^2=4pq$,
+\begin{equation}\label{endpointloss}
+ \loss(\mathbf E)=\frac{4\rho^2pq}E ,\qquad\mathbf E=\mathbf E_A .
+\end{equation}
+
+\subsection{The radii and the endpoint masses}\label{radii}
+We first show that $A$ and $B$ have the same support radius and, up to reflection, the
+same endpoint masses. By homogeneity and \eqref{endpointloss},
+\begin{equation}\label{outer}
+ \e^{-t\rho^2/2}\sym_A(-t,z)=4\rho^2pq\Big(\frac1{E(z)}+\frac1{E(-z)}\Big)+O(\e^{-\epsilon t}).
+\end{equation}
+The main term has a pole at $w$. More precisely it is $\mathcal N/\mathcal D$ with
+$\mathcal D$ even, $\mathcal D(w)=0$ and $\mathcal N(w)\ne0$. If $p\ne q$, then
+$E(-w)\ne0$ and we take $\mathcal D(z)=E(z)E(-z)$ and
+$\mathcal N(z)=4\rho^2pq(E(z)+E(-z))$. If $p=q$, then $E$ is even and we take
+$\mathcal D=E$, $\mathcal N=8\rho^2pq$.
+
+Suppose that $\rho_B<\rho$. Then $\e^{-t\rho^2/2}\sym_B(-t,z)=O(\e^{-\epsilon t})$, and
+Lemma~\ref{test} applied to $F$ with $\sigma=-\rho^2/2$ gives $\mathcal N(w)=0$, a
+contradiction. By symmetry $\rho_A=\rho_B=\rho$.
+
+Suppose that $E_B(w)\ne0$ and $E_B(-w)\ne0$. Then the main term for $B$ in the analogue
+of \eqref{outer} is regular at $w$ and at $-w$. Multiplying numerator and denominator of
+the difference by the even function $E_B(z)E_B(-z)$, we again contradict
+Lemma~\ref{test}. Thus $E_B(w)=0$ or $E_B(-w)=0$, and replacing $B$ by $B^*$ if
+necessary, we may assume that $E_B(w)=0$. Then $p_B(-\rho)/p_B(\rho)=-\e^{2\rho w}=p/q$,
+so $E_B=\lambda E$ for some $\lambda>0$. By \eqref{endpointloss} the main term for $B$
+is $\lambda$ times that for $A$. Applying Lemma~\ref{test} to the difference gives
+$(1-\lambda)\mathcal N(w)=0$, so $\lambda=1$ and
+\[
+ E_B=E .
+\]
+The two laws have the same extreme sites with the same masses.
+
+\subsection{The first interior discrepancy}
+To analyze any remaining difference in $(-\rho,\rho)$, we isolate the leading term of an
+interior signed measure and compute the first two derivatives of $\loss$ at $\mathbf E$.
+Let $\nu$ be a nonzero signed measure with finite support in the open interval
+$(-\rho,\rho)$. Let $r$ be the largest absolute value of a site of $\nu$ and put
+$\gamma=(\rho^2-r^2)/2>0$. Then
+\begin{equation}\label{shell}
+ \e^{-t\rho^2/2}\int\e^{xz+tx^2/2}(1,x,x^2)\dd\nu(x)=\e^{-\gamma t}\big(U(z)+O(\e^{-\epsilon t})\big)
+\end{equation}
+with $U$ entire, and we claim that the first coordinate satisfies
+\begin{equation}\label{Uzero}
+ U_0(w)\ne0 .
+\end{equation}
+If $r=0$, then $U_0$ is a nonzero constant. If $r>0$, then
+$U_0(z)=\nu_+\e^{rz}+\nu_-\e^{-rz}$ with real numbers $\nu_\pm$ that are not both zero.
+The argument of $\e^{2rw}$ is $\pi r/\rho\in(0,\pi)$, so $\e^{2rw}$ is not real, and
+$\nu_+\e^{2rw}+\nu_-\ne0$. This inequality is the reason why the complex zero $w$ is
+useful.
+
+The derivatives of $\loss$ at $\mathbf E=(E,E',E'')$ in directions $U,V\in\C^3$ are
+\begin{align}
+ D\loss_{\mathbf E}[U]&=U_2-\frac{2E'}EU_1+\frac{(E')^2}{E^2}U_0,\label{first}\\
+ D^2\loss_{\mathbf E}[U,V]&=-\frac2{E^3}(EU_1-E'U_0)(EV_1-E'V_0).\label{second}
+\end{align}
+Since $w$ is a simple zero of $E$,
+\begin{equation}\label{leading}
+ \big(E^2D\loss_{\mathbf E}[U]\big)(w)=E'(w)^2U_0(w),\qquad
+ \big(E^3D^2\loss_{\mathbf E}[U,V]\big)(w)=-2E'(w)^2U_0(w)V_0(w).
+\end{equation}
+
+\subsection{Different endpoint masses}
+Let $p\ne q$. We show that $A=B$. Suppose not, and apply \eqref{shell} to $\nu=A-B$,
+whose sites are in the open interval. We have
+$X_A-X_B=\e^{-\gamma t}(U+O(\e^{-\epsilon t}))$, and both $X_A$ and $X_B$ converge to
+$\mathbf E$ exponentially, with first coordinates bounded away from zero on $\Gamma$.
+Integrating the derivative of $\loss$ along the segment from $X_B$ to $X_A$ gives
+\[
+ \loss(X_A)-\loss(X_B)=\e^{-\gamma t}\big(D\loss_{\mathbf E}[U]+O(\e^{-\epsilon t})\big).
+\]
+The same holds for $A^*,B^*$, and by \eqref{reflection} the corresponding expression is
+$D\loss_{\mathbf E}[U]$ at $-z$. Thus
+\[
+ \e^{(\gamma-\rho^2/2)t}F(-t,z)=D\loss_{\mathbf E}[U](z)+D\loss_{\mathbf E}[U](-z)+O(\e^{-\epsilon t}).
+\]
+We take the even denominator $\mathcal D(z)=E(z)^2E(-z)^2$. Since $E(-w)\ne0$, the second term is regular at $w$. By \eqref{leading} the numerator therefore satisfies
+\[
+ \mathcal N(w)=E(-w)^2E'(w)^2U_0(w)\ne0 .
+\]
+This contradicts Lemma~\ref{test}.
+
+\subsection{Equal endpoint masses}
+Let $p=q$. Then $E$ is even and the vector $\mathbf E$ is the common limit of
+$X_A,X_{A^*},X_B,X_{B^*}$. We show that $A=B$ or $A=B^*$. Suppose that $A$ differs from
+both. Now the first-order terms may cancel after symmetrization, and we need the second
+derivative. By \eqref{shell},
+\[
+ X_A-X_B=\e^{-\gamma_1t}(U+O(\e^{-\epsilon t})),\qquad X_A-X_{B^*}=\e^{-\gamma_2t}(V+O(\e^{-\epsilon t})),
+\]
+with $U_0(w)\ne0$ and $V_0(w)\ne0$. Let $T=X_B+X_{B^*}-X_A$. This vector also converges
+to $\mathbf E$ exponentially, so $\loss(T)$ is defined for large $t$. By
+\eqref{reflection},
+\begin{align}
+ \e^{-t\rho^2/2}F(-t,z)&=\big[\loss(X_A)+\loss(T)-\loss(X_B)-\loss(X_{B^*})\big]\notag\\
+ &\qquad+\big[\loss(X_{A^*})-\loss(T)\big].\label{decomp}
+\end{align}
+The four points in the first bracket are the vertices of a parallelogram with sides
+$X_A-X_B=X_{B^*}-T$ and $X_A-X_{B^*}=X_B-T$, so this bracket is the integral of the
+second derivative of $\loss$ over the parallelogram and equals
+\begin{equation}\label{bracketone}
+ \e^{-(\gamma_1+\gamma_2)t}\big(D^2\loss_{\mathbf E}[U,V]+O(\e^{-\epsilon t})\big).
+\end{equation}
+For the second bracket note that
+\[
+ X_{A^*}-T=X_A+X_{A^*}-X_B-X_{B^*}
+\]
+is the vector of the signed measure $A+A^*-B-B^*$, which is supported in the open
+interval. If this measure is zero, the bracket vanishes, and we put $\gamma_3=\infty$.
+Otherwise \eqref{shell} holds for it with a rate $\gamma_3$ and a vector $W$ such that
+$W_0(w)\ne0$, and the bracket equals
+\begin{equation}\label{brackettwo}
+ \e^{-\gamma_3t}\big(D\loss_{\mathbf E}[W]+O(\e^{-\epsilon t})\big).
+\end{equation}
+
+Putting $\gamma=\min(\gamma_1+\gamma_2,\gamma_3)$, we see that \eqref{lim} holds with
+$\sigma=\gamma-\rho^2/2$. If $\gamma_3<\gamma_1+\gamma_2$, the limit is
+$D\loss_{\mathbf E}[W]$, and taking $\mathcal D=E^2$ gives
+$\mathcal N(w)=E'(w)^2W_0(w)\ne0$. If $\gamma_3\ge\gamma_1+\gamma_2$, the limit is
+$D^2\loss_{\mathbf E}[U,V]$, plus $D\loss_{\mathbf E}[W]$ in the case of equality. We take $\mathcal D=E^3$, which is even. The second term has at most a double pole at $w$ and does not contribute to the numerator there. By \eqref{leading}, $\mathcal N(w)=-2E'(w)^2U_0(w)V_0(w)\ne0$. In both cases Lemma~\ref{test} is contradicted.
+
+Hence $A=B$ or $A=B^*$. This proves the following statement.
+
+\begin{prop}\label{finitefinite}\lean{rigidity}
+Two laws with finite support whose MMSE functions agree to infinite order at zero are
+congruent.
+\end{prop}
+
+\subsection{The expansion at zero}\label{lowsnr}
+We now deduce the first asymptotic relation of Theorem~\ref{rates} from
+Proposition~\ref{finitefinite} and the constants $d_j$ in \eqref{primitive}. Let $A,B$ be arbitrary laws with finite support and
+let $F$ be as in \eqref{Fdef}. For fixed $n$, iterate \eqref{recursion} $n+1$ times on a
+small interval $[-r,r]$. The boundary terms are $O(\e^{-c/s})$ for some $c>0$, and $G_{n+1}$ is bounded
+for small $s>0$. By \eqref{representation} we obtain
+\begin{equation}\label{jets}
+ M_A(s)-M_B(s)=\frac12\sum_{j=0}^nd_js^j+O(s^{n+1})\qquad(s\downarrow0).
+\end{equation}
+If all $d_j$ vanish, then $A$ and $B$ are congruent by Proposition~\ref{finitefinite};
+otherwise, letting $j$ be the smallest index with $d_j\ne0$ gives the first asymptotic
+relation in Theorem~\ref{rates}, with $c_0=d_j/2$.
+
+\begin{remark}\label{orderbound}\lean{order}
+By a result of Koide \cite[Theorem~7.2]{koide}, the order $j$ is bounded in terms of the numbers of atoms alone. That such a bound exists also follows from \eqref{primitive}. Since
+$P_{A,0}(0,0)=1$, the Taylor coefficients of $1/P_{A,0}$ at the origin, and therefore
+the $d_j$, are polynomials in the sites and masses of the two laws. By Hilbert's basis
+theorem the ideal generated by all the $d_j$ is generated by finitely many, say by
+$d_0,\dots,d_K$, where $K$ depends only on the two numbers of atoms. If these vanish for
+a given pair, then all $d_j$ do.
+\end{remark}

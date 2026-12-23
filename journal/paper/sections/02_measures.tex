@@ -1,0 +1,319 @@
+\section{Risks of positive measures in complex sectors}\label{estimates}
+
+\subsection{Positive measures and their profiles}
+It is convenient to work with positive measures that are not normalized. For a nonzero
+finite positive measure $P$ on $\R$ with finite second moment let $|P|$ be its mass and
+put
+\[
+ M_P=|P|\,M_{P/|P|},\qquad B_P(s)=sM_P(s)\quad(s\ge0),\qquad
+ b_P(x)=B_P(\e^x)\quad(x\in\R).
+\]
+Here $M_{P/|P|}$ is the MMSE of a random variable with law $P/|P|$. We call $B_P$ the
+\emph{risk} and $b_P$ the \emph{profile} of $P$. For $s>0$ we divide the observation in
+\eqref{mmsedef} by $\sqrt s$ and use $y=X+Z/\sqrt s$. For complex $s$ with $\re s>0$ set
+\begin{align*}
+ D_P(s,y)&=\int \e^{-s(y-u)^2/2}\dd P(u),\\
+ m_P(s,y)&=D_P(s,y)^{-1}\int u\,\e^{-s(y-u)^2/2}\dd P(u),\\
+ R_P(s,y)&=\int (u-m_P(s,y))^2\,\e^{-s(y-u)^2/2}\dd P(u)
+\end{align*}
+wherever the integrals converge and $D_P(s,y)\ne0$. The square in $R_P$ is the algebraic
+square, without modulus. Expanding it gives
+\begin{equation}\label{algebraic}
+ R_P=\int(u-a)^2\e^{-s(y-u)^2/2}\dd P(u)
+ -\frac1{D_P}\Big(\int(u-a)\e^{-s(y-u)^2/2}\dd P(u)\Big)^2
+ \qquad(a\in\C).
+\end{equation}
+For real $s>0$ and $X$ with law $P/|P|$, the observation $y$ has density
+$\sqrt{s/(2\pi)}\,D_P(s,y)/|P|$, and the conditional mean and variance of $X$ given $y$
+are $m_P(s,y)$ and $R_P/D_P$. Therefore
+\begin{equation}\label{risk}
+ B_P(s)=\frac{s^{3/2}}{\sqrt{2\pi}}\int_\R R_P(s,y)\dd y .
+\end{equation}
+
+\begin{lemma}\label{elementary}\leantable
+Let $P,P'$ be nonzero finite positive measures with finite second moments.
+\begin{enumerate}
+\item\label{el1} Let $w>0$, $c,v\in\R$, and let $P''$ be the image of $wP$ under
+$u\mapsto c+\e^{-v/2}u$. Then
+\begin{equation}\label{copy}
+ b_{P''}(x)=w\,b_P(x-v)\qquad(x\in\R).
+\end{equation}
+\item\label{el2} For $s>0$ one has $0\le B_P(s)\le|P|$ and
+$R_{P+P'}(s,\cdot)\ge R_P(s,\cdot)+R_{P'}(s,\cdot)$. In particular $B_P\le B_{P'}$ on
+$(0,\infty)$ if $P\le P'$.
+\item\label{el3} If $P_k$ increases to $P$ as $k\to\infty$, then $B_{P_k}(s)\to B_P(s)$
+for every $s>0$.
+\item\label{el4} The function $M_P$ is continuous on $[0,\infty)$, and
+$M_P(0)=|P|\Var(P/|P|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{el1} Let $X$ have law $P/|P|$. Subtracting the known shift $c\sqrt s$ from the observation of
+$c+\e^{-v/2}X$ leaves $\sqrt{s\e^{-v}}\,X+Z$, an observation of $X$ at signal-to-noise ratio
+$s\e^{-v}$, and the scaling multiplies the mean-square error by $\e^{-v}$. Hence
+$M_{P''}(s)=w\e^{-v}M_P(s\e^{-v})$. Multiply by $s$.
+
+\ref{el2} For real $s$ the conditional mean minimizes the quadratic loss, so
+\[
+ R_P(s,y)=\min_{a\in\R}\int(u-a)^2\e^{-s(y-u)^2/2}\dd P(u).
+\]
+Since the minimum of a sum is at least the sum of the minima, $R$ is superadditive; when
+$P\le P'$, applying superadditivity to $P$ and $P'-P$ gives monotonicity. Choosing $a=y$
+in the minimum yields $M_P(s)\le|P|\,\E[(Z/\sqrt s)^2]=|P|/s$.
+
+\ref{el3} By monotone convergence the zeroth and second moments of
+$\e^{-s(y-u)^2/2}\dd P_k(u)$ converge to those for $P$, and the first moments converge
+by dominated convergence. Hence $R_{P_k}(s,y)\to R_P(s,y)$ for every $y$, monotonically
+by \ref{el2}, so \eqref{risk} and monotone convergence yield $B_{P_k}(s)\to B_P(s)$.
+
+\ref{el4} We may assume $|P|=1$. Let $X$ have law $P$ and put
+$\nu_i(s,y)=\E[X^i\phi(y-\sqrt s\,X)]$ for $i=0,1,2$. These functions are continuous in
+$s\ge0$ for fixed $y$ by dominated convergence, and $\nu_0>0$. The density of
+$\sqrt s\,X+Z$ is $\nu_0(s,\cdot)$, so
+\[
+ M_X(s)=\int_\R\Big(\nu_2-\frac{\nu_1^2}{\nu_0}\Big)(s,y)\dd y,\qquad
+ \E X^2-M_X(s)=\int_\R\frac{\nu_1^2}{\nu_0}(s,y)\dd y .
+\]
+Because both integrands are nonnegative and continuous in $s$, Fatou's lemma implies
+that both integrals are lower semicontinuous in $s$; their sum is constant, so both are
+continuous. At $s=0$ the observation is independent of $X$, which gives the value of $M_P(0)$.
+\end{proof}
+
+\subsection{A weighted Fourier norm}
+To measure differences of profiles, we introduce a weighted Fourier norm. For a function $f$ on the line and for every
+complex $\zeta$ for which the integral converges absolutely, let
+\[
+ \wt f(\zeta)=\int_\R\e^{-\ii\zeta x}f(x)\dd x .
+\]
+For a profile this is a Mellin transform in the variable $s=\e^x$. Put
+\begin{equation}\label{norm}
+ W(u)=\e^{2\sqrt{\pi|u|}},\qquad
+ \|f\|_\G=\sup_{u\in\R}W(u)\,|\wt f(u)| .
+\end{equation}
+Since $1/W$ is integrable, Fourier inversion gives for continuous $f$
+\begin{equation}\label{supnorm}
+ \|f\|_\infty\le C\|f\|_\G .
+\end{equation}
+The choice of $W$ was explained in Section~\ref{origin}. It will reappear in
+\eqref{weightloss}.
+
+\subsection{Denominators in a sector}
+We shall bound $\|\cdot\|_\G$ by moving the line of integration in the Fourier integral.
+This requires a holomorphic extension of $B_P$ to a sector, which should be as large as
+the smallest atom of $P$ permits.
+
+For $\kappa>1$ let $\cP_\kappa$ be the set of nonzero positive measures $P$ with finite
+support such that $|P|\le2$ and every atom of $P$ has mass at least $\e^{-\kappa}$; we call the points of $\supp P$ the \emph{sites} of $P$. Let
+\[
+ \cS_\kappa=\Big\{s=S+\ii T:\ S>0,\ |T|\le\frac{\pi S}{\kappa+10\log\kappa}\Big\}.
+\]
+Throughout, $S$ and $T$ denote the real and imaginary parts of $s$. We write
+$\poly(\kappa)$ for a quantity bounded by $C(1+\kappa)^C$. The angle of $\cS_\kappa$ is
+almost as large as possible (Figure~\ref{fig:sector}): for $P\in\cP_\kappa$ and $y\in\R$, let $d$ be the distance from $y$ to the nearest site. The term of this site in $D_P$ has modulus at least $\e^{-\kappa-Sd^2/2}$. The terms at least as large as
+this bound have arguments in an interval of length at most $(\kappa+\log2)|T|/S$. The denominator
+can vanish only if the arguments of its terms spread over an interval of length at least $\pi$, and
+two suitable atoms do cancel for a value of $|T|/S$ close to $\pi/\kappa$.
+
+\begin{figure}[t]
+\centering
+\input{figures/08_sector}
+\caption{The sector $\cS_\kappa$ in the $s$-plane and the strip $|\im x|\le\theta_\kappa$ of
+Lemma~\ref{shift} in the $x$-plane, which the map $s=\e^x$ sends into $\cS_\kappa$ (angles enlarged). The profile of every $P\in\cP_\kappa$ is holomorphic
+near the strip, so the line of integration in the Fourier integral can be moved to
+$\im x=\pm\theta_\kappa$. The crosses mark the points $2N\pm2\pi\ii$ and
+their logarithms. Near $2N\pm2\pi\ii$ the denominator $D_P(s,0)$ vanishes for the measure
+$P=P_N$ of Section~\ref{packets}, whose smallest atom has mass comparable to $\e^{-N}$.}
+\label{fig:sector}
+\end{figure}
+
+\begin{lemma}\label{denominators}\lean{guard}
+For all sufficiently large $\kappa$, every $P\in\cP_\kappa$, $s\in\cS_\kappa$ and
+$y\in\R$,
+\begin{align}
+ |D_P(s,y)|&\ge\frac c\kappa\,D_P(S,y),\label{guard}\\
+ \sqrt{|s|}\,|m_P(s,y)-y|&\le\poly(\kappa)\big(1+\sqrt S\,\dist(y,\supp P)\big).
+ \label{mean}
+\end{align}
+The risk $B_P$ extends by \eqref{risk} to a holomorphic function on a neighborhood of
+$\cS_\kappa$ in the right half-plane.
+\end{lemma}
+
+\begin{proof}
+Let $d=\dist(y,\supp P)$ and $E_u=S((y-u)^2-d^2)/2\ge0$ for $u\in\supp P$. Then
+\[
+ \e^{sd^2/2}D_P(s,y)=\sum_uP(\{u\})\,\e^{-(1+\ii T/S)E_u}.
+\]
+The terms with $E_u\le\kappa+5\log\kappa$ have arguments in an interval with endpoint
+$0$ and length at most $\pi(\kappa+5\log\kappa)/(\kappa+10\log\kappa)$, which is less
+than $\pi$ by at least $c\kappa^{-1}\log\kappa$. Projection onto the bisector of the
+corresponding sector retains at least the fraction $c\kappa^{-1}\log\kappa$ of their
+total modulus, which is at least $\e^{-\kappa}$ because a nearest site has $E_u=0$.
+Since the remaining terms have total modulus at most $2\e^{-\kappa}\kappa^{-5}$, the
+lower bound \eqref{guard} follows for large $\kappa$.
+
+To bound $|m_P-y|$, consider the probability weights proportional to
+$P(\{u\})\e^{-E_u}$, which are the posterior weights at the real signal-to-noise ratio $S$. Under them
+the event $\{E_u>v\}$ has probability at most $2\e^{\kappa-v}$, so $E_u$ has mean at
+most $\kappa+2$. Since $S(y-u)^2=Sd^2+2E_u$, the mean of $\sqrt S|y-u|$ is at most
+$\sqrt S\,d+C\sqrt{\kappa}$. By \eqref{guard}, $|m_P-y|$ is at most $C\kappa$ times the
+mean of $|y-u|$ under these weights. As $|s|\le2S$, this gives \eqref{mean}.
+
+For the holomorphic extension, note that the proof of \eqref{guard} applies without
+change if $10\log\kappa$ is replaced by $9\log\kappa$ in the definition of the sector.
+On compact subsets of the interior of this larger sector, \eqref{algebraic} and
+\eqref{guard} bound $|R_P(s,y)|$ by $C\e^{-cy^2}$, with constants depending on $P$ and
+on the compact set. The integral \eqref{risk} is therefore holomorphic there.
+\end{proof}
+
+\subsection{Separated sites and separated groups}
+We next bound the risk in $\cS_\kappa$ when the sites of $P$ are well separated, and
+show that the risk nearly decomposes into a sum over separated groups.
+
+\begin{lemma}\label{sector}
+Let $\kappa$ be sufficiently large, $P\in\cP_\kappa$ and $s\in\cS_\kappa$.
+\begin{enumerate}
+\item\label{sec1}\lean{spacing} If distinct sites of $P$ are at distance at least $\delta\ge0$, then
+\begin{equation}\label{spacing}
+ |B_P(s)|\le\poly(\kappa)\,|P|\,\exp(-|s|\delta^2/128).
+\end{equation}
+\item\label{sec2}\lean{groups} Let $P=\sum_{j=1}^JP_j$ with $P_j\in\cP_\kappa$, and suppose that the
+supports of distinct $P_j$ are at distance at least $\Lambda\ge0$. Then
+\begin{equation}\label{groups}
+ \Big|B_P(s)-\sum_{j=1}^JB_{P_j}(s)\Big|\le\poly(\kappa)\,|P|\,\exp(-|s|\Lambda^2/128).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{sec1} Fix $y$ and let $u_*$ be a site nearest to $y$. Use \eqref{algebraic} with
+$a=u_*$. By the Cauchy--Schwarz inequality and \eqref{guard} the second term there is
+bounded by $C\kappa$ times the integral of the modulus of the integrand in the first
+term, so
+\[
+ |R_P(s,y)|\le\poly(\kappa)\int(u-u_*)^2\e^{-S(y-u)^2/2}\dd P(u).
+\]
+Every site $u\ne u_*$ satisfies $\delta\le|u-u_*|\le2|y-u|$. We insert this into the bound for $|R_P(s,y)|$ and integrate in $y$. Since
+\[
+ \int_{|r|\ge\delta/2}r^2\e^{-Sr^2/2}\dd r
+ \le\e^{-S\delta^2/16}\int_\R r^2\e^{-Sr^2/4}\dd r=CS^{-3/2}\e^{-S\delta^2/16}
+\]
+and $S\ge|s|/2$, the factor $|s|^{3/2}$ in \eqref{risk} is absorbed and \eqref{spacing}
+follows, with room to spare in the constant $128$.
+
+\ref{sec2} Write $m_j=m_{P_j}$ and $R_j=R_{P_j}$, which are well defined by
+\eqref{guard}. Fix $y$, let $u_*$ be a site of $P$ nearest to $y$, and choose $k$ such
+that $u_*$ is a site of $P_k$. The functions $(u-m_P)\e^{-s(y-u)^2/2}$ and
+$(u-m_j)\e^{-s(y-u)^2/2}$ have integral zero against $P$ and $P_j$, respectively. Hence
+\[
+ R_P=\int(u-m_P)(u-m_k)\e^{-s(y-u)^2/2}\dd P(u),\qquad
+ R_j=\int(u-m_P)(u-m_j)\e^{-s(y-u)^2/2}\dd P_j(u),
+\]
+and subtraction gives
+\[
+ R_P-\sum_jR_j=\sum_{j\ne k}(m_j-m_k)\int(u-m_P)\e^{-s(y-u)^2/2}\dd P_j(u) .
+\]
+Let $j\ne k$ and let $u$ be a site of $P_j$. Then $\Lambda\le|u-u_*|\le2|y-u|$, and the
+distances from $y$ to the supports of $P$, $P_j$ and $P_k$ are at most $|y-u|$. By
+\eqref{mean} for these three measures,
+\[
+ |s|\,|m_j-m_k|\,|u-m_P|\le\poly(\kappa)\big(1+S(y-u)^2\big).
+\]
+We insert this bound and integrate in $y$. Since
+\[
+ \int_{|r|\ge\Lambda/2}(1+Sr^2)\e^{-Sr^2/2}\dd r
+ \le\e^{-S\Lambda^2/16}\int_\R(1+Sr^2)\e^{-Sr^2/4}\dd r=CS^{-1/2}\e^{-S\Lambda^2/16},
+\]
+we obtain
+\[
+ |s|\int_\R\Big|R_P-\sum_jR_j\Big|\dd y\le\poly(\kappa)\,|P|\,S^{-1/2}\e^{-S\Lambda^2/16}.
+\]
+Multiply by $|s|^{1/2}$ and use $S\ge|s|/2$.
+\end{proof}
+
+\subsection{Matching moments}
+At low signal-to-noise ratio the risks of two measures are close if many of their
+moments agree. We need this for measures made of groups, where the moments match within
+each group.
+
+\begin{lemma}\label{moments}\lean{cancel}
+Let $m\ge1$ and let $\kappa$ be sufficiently large. Let $P=\sum_{j=1}^JP_j$ and
+$Q=\sum_{j=1}^JQ_j$ belong to $\cP_\kappa$, where $P_j,Q_j$ are nonzero positive measures. Suppose that for
+every $j$ the supports of $P_j$ and $Q_j$ lie within distance $\rho$ of a common point
+$a_j$, and that $P_j$ and $Q_j$ have the same moments of degrees $0,\dots,m-1$. If
+$s\in\cS_\kappa$ and $|s|\rho^2\le1$, then
+\begin{equation}\label{cancel}
+ |B_P(s)-B_Q(s)|\le C_m\poly(\kappa)\big(\sqrt{|s|}\,\rho\big)^m
+ \sum_j\|P_j-Q_j\|_{\TV}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the definition of $m_P$, the function $(u-m_P)\e^{-s(y-u)^2/2}$ has integral zero against $P$. Hence the integral of $(u-m_P)(u-m_Q)\e^{-s(y-u)^2/2}$ against $P$ is $R_P$, and likewise its integral against $Q$ is $R_Q$. This gives
+\begin{equation}\label{two}
+ R_P-R_Q=\int(u-m_P)(u-m_Q)\,\e^{-s(y-u)^2/2}\dd(P-Q)(u).
+\end{equation}
+To estimate the contribution of $P_j-Q_j$, put $r=\sqrt{|s|}(y-a_j)$ and
+$w=\sqrt{|s|}(u-a_j)$, so that $|w|\le1$ on the supports of $P_j$ and $Q_j$. Then
+\[
+ |s|(u-m_P)(u-m_Q)\e^{-s(y-u)^2/2}
+ =(w+\alpha)(w+\beta)\exp\Big(-\frac{s}{|s|}\frac{(r-w)^2}2\Big),
+\]
+where $\alpha=\sqrt{|s|}(a_j-m_P)$ and $\beta=\sqrt{|s|}(a_j-m_Q)$ do not depend on $w$.
+Both $P$ and $Q$ have a site within distance $|y-a_j|+\rho$ of $y$, so \eqref{mean}
+gives $|\alpha|+|\beta|\le\poly(\kappa)(1+|r|)$. Since $\re(s/|s|)\ge\frac12$, the $m$th
+derivative in $w$ of the right side is bounded for real $w$ with $|w|\le1$ by
+\[
+ C_m\poly(\kappa)(1+|r|)^{m+2}\e^{-cr^2}.
+\]
+Because $P_j$ and $Q_j$ have the same moments of degrees $0,\dots,m-1$, the Taylor
+polynomial of degree $m-1$ at $w=0$ integrates to zero against $P_j-Q_j$, leaving a
+remainder bounded by the displayed estimate times $|w|^m\le(\sqrt{|s|}\rho)^m$.
+Integrating over $y$ with $\dd y=|s|^{-1/2}\dd r$ in \eqref{risk} cancels the powers of
+$|s|$, and summing over $j$ completes the proof.
+\end{proof}
+
+\begin{remark}\label{realguard}\lean{realguard}
+For real $s>0$ all denominators are positive, and \eqref{guard} holds with the constant
+$1$ in place of $c/\kappa$, for any nonzero finite positive measure.
+\end{remark}
+
+\subsection{Shifting the line of integration}
+We now convert pointwise bounds for profiles into bounds for $\|\cdot\|_\G$. In the coordinate $x=\log s$ the sector becomes a strip. Put
+\[
+ \theta_\kappa=\frac{\pi}{\kappa+10\log\kappa+4}.
+\]
+For large $\kappa$ we have $\tan\theta_\kappa\le\pi/(\kappa+10\log\kappa)$, so
+$\e^{x+\ii v}\in\cS_\kappa$ for $x\in\R$ and $|v|\le\theta_\kappa$, and the profile of
+$P\in\cP_\kappa$ is holomorphic near this closed strip.
+
+\begin{lemma}\label{shift}\leantable
+Let $\eta\in\R$ and let $f$ be holomorphic near the strip $|\im x|\le\theta_\kappa$.
+Suppose that $\e^{\eta x}f(x+\ii v)\to0$ as $|x|\to\infty$, uniformly for
+$|v|\le\theta_\kappa$, and that $\e^{\eta x}f(x+\ii v)$ is integrable in $x$ for
+$v\in\{0,\theta_\kappa,-\theta_\kappa\}$. Then for real $u$
+\begin{equation}\label{shiftbound}
+ |\wt f(u+\ii\eta)|\le\e^{-\theta_\kappa|u|}
+ \max_{v=\pm\theta_\kappa}\int_\R\e^{\eta x}|f(x+\ii v)|\dd x .
+\end{equation}
+In particular, if $\e^{\eta x}|f(x+\ii v)|\le\beta\e^{-|x|}$ on the strip, then
+\begin{equation}\label{horizontal}
+ |\wt f(u+\ii\eta)|\le2\beta\e^{-\theta_\kappa|u|}\qquad(u\in\R).
+\end{equation}
+Moreover
+\begin{equation}\label{weightloss}
+ \sup_{u\in\R}W(u)\e^{-\theta_\kappa|u|}=\e^{\pi/\theta_\kappa}
+ =\e^4\kappa^{10}\e^\kappa .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shift the line of integration in $\int\e^{-\ii(u+\ii\eta)x}f(x)\dd x$ to
+$\im x=-\theta_\kappa$ if $u\ge0$ and to $\im x=\theta_\kappa$ if $u<0$. The contributions of the vertical sides vanish in the limit by the decay hypothesis. On the shifted line the exponential has
+modulus $\e^{\eta x-\theta_\kappa|u|}$. For \eqref{weightloss}, maximize
+$2\sqrt{\pi|u|}-\theta_\kappa|u|$ over $\sqrt{|u|}$.
+\end{proof}
+
+If the hypothesis of \eqref{horizontal} holds for all $\eta$ in an interval, with a
+constant $\beta$ that is locally bounded in $\eta$, then $\wt f$ is holomorphic in the
+corresponding open horizontal strip. By \eqref{shiftbound} with $\eta=0$ and \eqref{weightloss}, a bound for the integrals of $|f|$ over the lines $\im x=\pm\theta_\kappa$ gives a bound for $\|f\|_\G$ with a loss of at most $\e^\kappa\poly(\kappa)$.

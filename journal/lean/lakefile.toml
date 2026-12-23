@@ -1,0 +1,13 @@
+name = "mmseJournal"
+version = "0.1.0"
+defaultTargets = ["Journal"]
+
+# The public formalization, at the commit tagged manuscript-2026-12-16-r5.
+[[require]]
+name = "mmseConjecture"
+git = "https://github.com/JALB-epsilon/mmse-conjecture-counterexample"
+rev = "cc40b3dec894d8363258455f2de759341b1586d5"
+
+[[lean_lib]]
+name = "Journal"
+roots = ["Journal", "JournalBridge", "JournalCircle", "JournalDimension", "JournalEntropy", "JournalFourier", "JournalMixture", "JournalNoise", "JournalParts", "JournalPrimitive", "JournalRisk", "JournalShift", "JournalSlow", "JournalStep", "JournalSteps", "JournalTransfer", "LocalContour"]

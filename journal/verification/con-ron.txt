@@ -1,0 +1,7 @@
+con-ron: reading all.ndjson
+con-ron: parse done: 56079 fold records — the file's 56079, 0 built-in prelude records synthesised; store 7745081 expression, 2734 level, 359383 name nodes t=16.814s (parse 16.814s)
+con-ron: checking: 56079 declarations on 3 workers t=16.816s
+con-ron: check 40000 (71%) t=39.656s
+con-ron: check done: 56079 declarations t=62.970s (check 46.156s)
+con-ron: done: parse 16.814s, check 46.156s, 3 workers t=62.970s
+con-ron: accepted 56079 declarations (--verified)

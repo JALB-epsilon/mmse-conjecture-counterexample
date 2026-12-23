@@ -1,0 +1,19 @@
+% The rectangle R_j of Section 6 (not to scale).
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[ink!5] (-4,-1.7) rectangle (4,1.7);
+ \fill[black!14] (-4,-1.7) rectangle (-3.45,1.7) (3.45,-1.7) rectangle (4,1.7);
+ \draw[black!45,line width=.6pt,densely dotted] (-4,-1.7)--(-4,1.7) (4,-1.7)--(4,1.7);
+ \draw[axis] (-5.3,0)--(5.5,0) node[right,black,figlabel] {$\re z$};
+ \draw[rust,line width=1.3pt,mid arrow=.55] (4,1.7)--(-4,1.7);
+ \draw[rust,line width=1.3pt,mid arrow=.55] (-4,-1.7)--(4,-1.7);
+ \draw[ink,line width=1.5pt] (-4,0)--(4,0);
+ \fill (0,0) circle (1.6pt) node[below=2pt,figlabel] {$j$};
+ \node[figlabel,below left=1pt] at (-4,0) {$j-\sw$}; \node[figlabel,below right=1pt] at (4,0) {$j+\sw$};
+ \node[figlabel,rust,anchor=west] at (4.1,1.7) {$\im z=\sh$}; \node[figlabel,rust,anchor=west] at (4.1,-1.7) {$\im z=-\sh$};
+ \node[figlabel,anchor=south] at (0,.98) {$|g|\le\e^{3300L}$ on $\mathcal R_j$};
+ \node[figlabel,ink,anchor=south] at (1.75,.08) {$|g|\le\e^{-0.97L}$};
+ \draw[-{Stealth[length=5pt]},black!60,line width=.6pt] (-1.9,1.6)--(-1.9,.12);
+ \draw[-{Stealth[length=5pt]},black!60,line width=.6pt] (-1.9,-1.6)--(-1.9,-.12);
+ \node[figlabel,black!75,anchor=west] at (-1.85,-.95) {to bound the coefficients};
+ \draw[black!55,line width=.4pt] (-3.72,.9)--(-4.4,1.05); \node[figlabel,anchor=east] at (-4.35,1.1) {$|g|\le\e^{-4100L}$};
+\end{tikzpicture}

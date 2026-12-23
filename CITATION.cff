@@ -3,13 +3,13 @@ message: >-
   Please cite this repository when using its Lean formalization or verification
   tools. The accompanying manuscript gives the mathematical arguments.
 type: software
-version: "manuscript-2026-12-16-r5"
+version: "manuscript-2026-12-23-r6"
 title: "A counterexample to the MMSE conjecture"
 authors:
   - family-names: Lara Benitez
     given-names: Jose Antonio
 repository-code: https://github.com/JALB-epsilon/mmse-conjecture-counterexample
-url: https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/paper/mmse-conjecture.pdf
+url: https://github.com/JALB-epsilon/mmse-conjecture-counterexample/blob/main/journal/paper/mmse-conjecture.pdf
 abstract: >-
   This Lean 4 development constructs two centered unit-variance laws, distinct
   even up to reflection, with equal minimum mean-square error at every
@@ -105,4 +105,14 @@ references:
     scope: >-
       Page 245 of the English translation poses the Gaussian identification
       question from the 1995 original. My earlier counterexample to that
-      characterization suggested the construction in Theorem 1.
+      characterization suggested the construction of the counterexample.
+preferred-citation:
+  type: article
+  title: "A counterexample to the MMSE conjecture"
+  authors:
+    - family-names: Lara Benitez
+      given-names: Jose Antonio
+  journal: arXiv
+  year: 2026
+  status: preprint
+  doi: 10.48550/arXiv.2612.27963

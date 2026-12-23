@@ -1,0 +1,40 @@
+% Left: the contours in s. Right: the path in z.
+\begin{tikzpicture}[x=1cm,y=1cm]
+ % ---- s-plane (one unit of height is 2*pi, one unit of width is 5*N/8)
+ \begin{scope}
+  \fill[rust!10] (2.4,0) rectangle (6.1,-2.5);
+  \draw[axis] (-.3,0)--(6.5,0) node[right,figlabel,black]{$\operatorname{Re}s$};
+  \draw[axis] (0,-3.4)--(0,1.5) node[above,figlabel,black]{$\operatorname{Im}s$};
+  \draw[curve,mid arrow=.55] (0,0)--(2.4,-2.5);
+  \draw[curve,mid arrow=.6] (2.4,-2.5)--(2.4,0);
+  \draw[curve,mid arrow=.5] (2.4,0)--(6.1,0);
+  \draw[other,mid arrow=.5] (2.4,-2.5)--(6.1,-2.5);
+  \foreach \y in {1,-1,-3} {\figcross{3.2,\y}}
+  \draw[rust,line width=.7pt] (3.2,-1) circle (4.6pt);
+  \node[figlabel,right] at (3.42,1) {$2N+2\pi\mathrm i$};
+  \node[figlabel,right] at (3.42,-1) {$p(0)=2N-2\pi\mathrm i$};
+  \node[figlabel,rust,right] at (3.42,-1.5) {residue};
+  \node[figlabel,right] at (3.42,-3) {$2N-6\pi\mathrm i$};
+  \node[figlabel,above] at (2.4,.02) {$\tfrac32N$};
+  \node[figlabel,above,ink] at (5.3,.02) {$\Gamma$};
+  \node[figlabel,above,rust] at (5.3,-2.48) {$\Gamma'$};
+  \node[figlabel,left] at (2.42,-2.8) {$\tfrac32N-5\pi\mathrm i$};
+ \end{scope}
+ % ---- z-plane (one unit is 5 pi/6)
+ \begin{scope}[xshift=8.7cm]
+  \fill[rust!10] (0,0)--(2.4,-2.4)--(4.7,-2.4)--(4.7,0)--cycle;
+  \draw[axis] (-.4,0)--(5.1,0) node[right,figlabel,black]{$\operatorname{Re}z$};
+  \draw[axis] (0,-3.4)--(0,1.5) node[above,figlabel,black]{$\operatorname{Im}z$};
+  \draw[other,mid arrow=.55] (0,0)--(4.7,0);
+  \draw[curve,mid arrow=.6] (0,0)--(2.4,-2.4);
+  \draw[curve,mid arrow=.5] (2.4,-2.4)--(4.7,-2.4);
+  \foreach \y in {.6,-.6,-1.8,-3} {\figcross{0,\y}}
+  \node[figlabel,left] at (-.1,.6) {$\tfrac{\pi\mathrm i}2$};
+  \node[figlabel,left] at (-.1,-.6) {$-\tfrac{\pi\mathrm i}2$};
+  \node[figlabel,left] at (-.1,-1.8) {$-\tfrac{3\pi\mathrm i}2$};
+  \node[figlabel,left] at (-.1,-3) {$-\tfrac{5\pi\mathrm i}2$};
+  \node[figlabel,right,ink] at (1.42,-1.05) {$z=(1-\mathrm i)r$};
+  \node[figlabel,below] at (2.3,-2.45) {$2\pi-2\pi\mathrm i$};
+  \node[figlabel,below,ink] at (4.0,-2.45) {$z=r-2\pi\mathrm i$};
+ \end{scope}
+\end{tikzpicture}

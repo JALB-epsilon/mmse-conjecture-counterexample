@@ -1,0 +1,221 @@
+\section{Finitely supported laws at high signal-to-noise ratio}\label{highsec}
+
+In this section we prove the second asymptotic relation of Theorem~\ref{rates}. The
+leading term of the MMSE of a finitely supported law as $s\to\infty$ is known \cite[Theorem~2]{alv};
+it depends only on the smallest gap between sites and on the masses at the ends of the
+gaps of this length, so two incongruent laws can have the same leading term. We
+therefore expand the difference of the two MMSE functions to all exponential orders, with a remainder that is
+controlled uniformly in the order. If all terms cancel, this uniformity shows that the
+difference vanishes on a half-line.
+
+We first record an elementary bound, which will show that the exponent $H$ in Theorem~\ref{rates} is positive. Let $X$ have finite support, and let $g>0$ be at most the distance
+between any two distinct sites. The estimator that selects the site nearest to $X+Z/\sqrt s$ is
+correct if $|Z|<\sqrt s\,g/2$. Hence
+\begin{equation}\label{nearest}
+  M_X(s)\le C_X\,\e^{-sg^2/8}\qquad(s>0).
+\end{equation}
+Figure~\ref{fig:gap} illustrates this bound and the comparison with laws of infinite support in
+Section~\ref{compactsec}.
+
+\begin{figure}[t]
+\centering
+\input{figures/15_large_s}
+\caption{The role of the smallest gap for large $s$ (schematic). The curves are the densities of the observation, divided by
+$\sqrt s$, for given sites. Two neighboring sites are confused most easily near their midpoint, and this
+gives the exponent in \eqref{nearest}. An infinite compact support contains points at a distance $g'<g$, so
+the MMSE of $Y$ decays more slowly (Lemma~\ref{slow}).}
+\label{fig:gap}
+\end{figure}
+
+\subsection{A criterion for a first term}
+We define the expansions that we need and prove a dichotomy for functions that have them. We call a function on $[1,\infty)$ an
+\emph{elementary coefficient} if it has the form
+\begin{equation}\label{wave}
+ \mathfrak a(s)=c+\int_\R\e^{-s\tau^2/2}g(\tau)\dd\tau,
+\end{equation}
+with $c\in\R$ and $g:\R\to\R$ bounded, even and real analytic. These functions form a
+vector space. If $\mathfrak a$ is not identically zero, then
+\begin{equation}\label{wavelimit}
+ \mathfrak a(s)\sim c_*\,s^{-k/2}\quad(s\to\infty)\qquad\text{with }c_*\in\R\setminus\{0\}\text{ and }k\in\N\text{ zero or odd}.
+\end{equation}
+Indeed, \eqref{wavelimit} holds with $k=0$ if $c\ne0$. If $c=0$, let $2j$ be the degree
+of the first nonzero term in the Taylor series of $g$ at zero; then $g(\tau)/\tau^{2j}$ is
+bounded, and the substitution $\tau=\tau'/\sqrt s$ together with dominated convergence
+gives $k=2j+1$.
+
+\begin{definition}
+A function $f:[1,\infty)\to\R$ is \emph{exponentially expandable} if there are
+$\delta>0$ and $C\ge1$ such that for every integer $n\ge1$ there are a finite set
+$\mathcal H_n\subset[0,\infty)$ and elementary coefficients $\mathfrak a_{n,H}$,
+$H\in\mathcal H_n$, with
+\begin{equation}\label{approx}
+ f(s)=\sum_{H\in\mathcal H_n}\e^{-Hs}\,\mathfrak a_{n,H}(s)+R_n(s),
+\end{equation}
+\[
+ \sum_{H\in\mathcal H_n}|\mathfrak a_{n,H}(s)|\le C^{n+1},\qquad|R_n(s)|\le C^{n+1}\e^{-\delta ns}\qquad(s\ge1).
+\]
+\end{definition}
+
+The case $n=1$ gives $|f|\le2C^2$, so after enlarging $C$ one may include $n=0$ with
+$\mathcal H_0=\emptyset$. The expansions for different $n$ need not be related to each other. Finite linear
+combinations of exponentially expandable functions are exponentially expandable.
+
+\begin{lemma}\label{dichotomy}\lean{dichotomy}
+Let $f$ be exponentially expandable. Either $f$ vanishes on a half-line $[s_0,\infty)$,
+or there are $H\ge0$, $c_*\in\R\setminus\{0\}$ and $k\in\N$, zero or odd, with
+$f(s)\sim c_*\,s^{-k/2}\e^{-Hs}$ as $s\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Suppose that for some $n$ there is $H\in\mathcal H_n$ with $H<\delta n$ and
+$\mathfrak a_{n,H}\not\equiv0$. Take the smallest such $H$. By \eqref{wavelimit} its
+term dominates all other terms and the remainder in \eqref{approx}, and the second
+alternative holds. Otherwise all nonzero terms have $H\ge\delta n$, so
+\[
+ |f(s)|\le2C^{n+1}\e^{-\delta ns}=2C\,(C\e^{-\delta s})^n\qquad(s\ge1,\ n\ge1).
+\]
+If $C\e^{-\delta s}<1$, let $n\to\infty$ to obtain $f(s)=0$.
+\end{proof}
+
+\subsection{Expansion of the MMSE}
+
+\begin{prop}\label{expandable}\lean{jexp}
+If $X$ has finite support, then $M_X$ is exponentially expandable.
+\end{prop}
+
+\begin{proof}
+Let $x_i$ be the sites and $p_i$ the masses, and put $D_i(x)=(x-x_i)^2/2$. The variance
+of a probability vector $(\pi_i)$ on the sites is $\sum_{i<j}\pi_i\pi_j(x_i-x_j)^2$.
+Applying this to the posterior law and dividing the observation by $\sqrt s$ we get
+\begin{equation}\label{pair}
+ M_X(s)=\sqrt{\frac s{2\pi}}\sum_{i<j}p_ip_j(x_i-x_j)^2
+ \int_\R\frac{\e^{-s(D_i+D_j)(x)}}{\sum_\ell p_\ell\,\e^{-sD_\ell(x)}}\dd x .
+\end{equation}
+
+\emph{Localization.} To isolate the dominant term in the denominator of \eqref{pair}, we
+divide the line at the sites and at the midpoints between consecutive sites. This yields
+finitely many bounded intervals, each half of a gap, together with two exterior
+half-lines; on each piece a single site $x_h$ is nearest.
+
+Consider half of a gap of length $g$, let $y\in[0,g/2]$ be the distance from the
+midpoint towards $x_h$, and let $x_{h'}$ be the site at the other end of the gap. Divide
+numerator and denominator by $p_h\e^{-sD_h}$. Since $D_{h'}-D_h=gy$, up to a constant
+factor the integral over the piece, including the factor $\sqrt s$, becomes
+\begin{equation}\label{local}
+ \sqrt s\int_0^{g/2}\frac{\e^{-s\,\mathfrak q(y)}}{\mathfrak e+\mathfrak r}\dd y,\qquad
+ \mathfrak e=1+\varrho\,\e^{-sgy},\quad\mathfrak r=\sum_\ell w_\ell\,\e^{-s\,\mathfrak b_\ell(y)} .
+\end{equation}
+Here $\mathfrak q=D_i+D_j-D_h$ is a quadratic polynomial with second derivative one,
+$\varrho=p_{h'}/p_h$, and $\mathfrak b_\ell=D_\ell-D_h$ is affine for each of the
+remaining sites, with weight $w_\ell>0$. Since $D_h=\min_\ell D_\ell$ on the piece, we
+have $\mathfrak q\ge0$; moreover, all remaining sites are strictly farther from the points
+of the piece than $x_h$, so there is $\delta_0>0$ with $\mathfrak b_\ell\ge\delta_0$.
+
+On an exterior half-line let $y\ge0$ be the distance from the extreme site $x_h$. The
+integral has the same form over $[0,\infty)$, with $\varrho=0$. The functions
+$\mathfrak b_\ell$ are nondecreasing with positive initial values, and $\mathfrak q$ has
+a nonnegative linear coefficient.
+
+It suffices to show that every integral \eqref{local} is exponentially expandable. Fix $n\ge1$. In the following, $C$ depends on the law of $X$ but not on $n$ or $s$. A \emph{phase} is a quadratic polynomial $\mathfrak q$ in $y$ with second
+derivative one that is nonnegative on the interval, and adding a nonnegative affine
+function to a phase again gives a phase. If $\mathfrak q\ge h$ on an interval $I$, then
+\begin{equation}\label{phasebound}
+ \sqrt s\int_I\e^{-s\mathfrak q(y)}\dd y\le\sqrt{2\pi}\,\e^{-sh},
+\end{equation}
+because $\mathfrak q(y)\ge\mathfrak q(y_*)+(y-y_*)^2/2$, where $y_*$ is the minimizer of
+$\mathfrak q$ on $I$.
+
+\emph{Step 1. Removal of the distant sites.} Starting with $j=0$, apply the identity
+\[
+ \frac{\e^{-s\mathfrak q}}{\mathfrak e^j(\mathfrak e+\mathfrak r)}=\frac{\e^{-s\mathfrak q}}{\mathfrak e^{j+1}}
+ -\sum_\ell w_\ell\,\frac{\e^{-s(\mathfrak q+\mathfrak b_\ell)}}{\mathfrak e^{j+1}(\mathfrak e+\mathfrak r)}
+\]
+$n$ times to all terms that contain $\mathfrak e+\mathfrak r$. The moduli of the
+coefficients that arise sum to at most $(1+\sum w_\ell)^n$. In the terms that still
+contain $\mathfrak e+\mathfrak r$ after $n$ steps the phase is at least $n\delta_0$, so
+by \eqref{phasebound} they contribute at most $C^{n+1}\e^{-n\delta_0s}$. The remaining
+terms have the form $\e^{-s\mathfrak q}/\mathfrak e^j$ with $0\le j\le n$, and the
+linear coefficient of $\mathfrak q$ at $y=0$ is at most $C_1(n+1)$ in modulus,
+for a constant $C_1$ depending only on the law of $X$.
+
+\emph{Step 2. Large slope.} Next we arrange that every remaining term with $j>0$ has
+large slope at the midpoint, so that its integral can later be extended to a half-line.
+On an exterior half-line $\mathfrak e=1$ and we go to Step~4; on half of a gap, write
+$\mathfrak q(y)=H+by+y^2/2$, where $H=\mathfrak q(0)\ge0$. As long as $j>0$ and $b<n+1$
+apply
+\[
+ \frac{\e^{-s\mathfrak q}}{\mathfrak e^j}=\frac{\e^{-s\mathfrak q}}{\mathfrak e^{j-1}}-\varrho\,\frac{\e^{-s(\mathfrak q+gy)}}{\mathfrak e^j} .
+\]
+Each application lowers $j$ by one or raises $b$ by $g$. The procedure stops after at
+most $n+(1+C_1)(n+1)/g+1$ applications along each branch, and the moduli of the
+coefficients sum to at most $C^{n+1}$. We are left with terms for which either $j=0$, or
+$j>0$ and $b\ge n+1$.
+
+\emph{Step 3. Terms with $j>0$ and $b\ge n+1$.} To write such a term as $\e^{-sH}$ times
+an elementary coefficient, we first extend the integral from $[0,g/2]$ to $[0,\infty)$.
+Since $H\ge0$ and $\mathfrak e\ge1$, this extension changes the term by at most
+$\sqrt{2\pi}\,\e^{-sng/2}$. On the half-line put $v=sy$ and
+\[
+ \psi(v)=\frac{\e^{-bv}}{(1+\varrho\,\e^{-gv})^j} .
+\]
+The Fourier representation
+$\e^{-v^2/(2s)}=\sqrt{s/(2\pi)}\int_\R\e^{-s\tau^2/2}\cos(\tau v)\dd\tau$ gives
+\begin{align}
+ \sqrt s\int_0^\infty\frac{\e^{-s\mathfrak q}}{\mathfrak e^j}\dd y
+ &=\e^{-sH}\,\frac1{\sqrt s}\int_0^\infty\e^{-v^2/(2s)}\psi(v)\dd v\notag\\
+ &=\e^{-sH}\int_\R\e^{-s\tau^2/2}\Big(\frac1{\sqrt{2\pi}}\int_0^\infty\psi(v)\cos(\tau v)\dd v\Big)\dd\tau .\label{cosine}
+\end{align}
+Since $\psi$ decays exponentially, the inner integral is a bounded, even and real
+analytic function of $\tau$. Hence the factor multiplying $\e^{-sH}$ in \eqref{cosine}
+is an elementary coefficient, and the first line of \eqref{cosine} shows that it
+is at most $\sqrt{\pi/2}$.
+
+\emph{Step 4. Terms with $j=0$.} To reduce these terms to half-lines on which
+$\mathfrak q$ increases, we divide the interval at the vertex of $\mathfrak q$ whenever
+the vertex lies inside, and on each part we integrate in the direction in which
+$\mathfrak q$ increases. The integral over a bounded part is the difference of the
+integrals over two half-lines starting at the ends of the part. On each half-line
+the phase has the form $H'+b'y'+(y')^2/2$ with $b'\ge0$, and $H'\ge0$ because $H'$ is a
+value of $\mathfrak q$ on the original interval. If $b'>0$, then \eqref{cosine} with
+$j=0$ shows that the integral is $\e^{-sH'}$ times an elementary coefficient. If $b'=0$
+it equals $\sqrt{\pi/2}\,\e^{-sH'}$. An unbounded part is a single half-line of this
+kind.
+
+Collecting terms with equal exponents, we obtain \eqref{approx} for \eqref{local}, with
+$\delta$ the minimum of $\delta_0$ and of the numbers $g/2$.
+\end{proof}
+
+\subsection{Real analyticity and the proof of Theorem~\ref{rates}}
+
+To pass from vanishing on a half-line to agreement at zero, we use the real analyticity
+of $M_X$.
+
+\begin{lemma}\label{analytic}\lean{analytic}
+If $X$ has compact support or is a finite mixture of Gaussians, then $M_X$ is real
+analytic on $(0,\infty)$.
+\end{lemma}
+
+Guo, Wu, Shamai and Verd\'u proved real analyticity under conditions on the density of the
+observation \cite[Proposition~8]{guo}. For the laws in Lemma~\ref{analytic} we give a proof
+after Lemma~\ref{growth}.
+
+\begin{proof}[Proof of Theorem~\ref{rates}]
+The relation at zero was proved in Section~\ref{lowsnr}. For the relation as
+$s\to\infty$, Proposition~\ref{expandable} shows that $\Delta=M_X-M_Y$ is exponentially
+expandable. If $\Delta$ vanished on a half-line, it would vanish on $(0,\infty)$ by
+Lemma~\ref{analytic}; then $M_X$ and $M_Y$ would agree to infinite order at zero, and
+the laws of $X$ and $Y$ would be congruent by Proposition~\ref{finitefinite}. Hence the
+second alternative of Lemma~\ref{dichotomy} holds, and \eqref{nearest} ensures that the
+exponent $H$ is positive.
+\end{proof}
+
+\begin{corollary}\label{finitezeros}\lean{rates}
+Let $X$ and $Y$ have finite supports and incongruent laws. Then $M_X(s)=M_Y(s)$ for at
+most finitely many $s>0$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{rates} the zeros of $M_X-M_Y$ in $(0,\infty)$ lie in a compact
+subinterval of $(0,\infty)$. A nonzero real analytic function has finitely many zeros
+there.
+\end{proof}

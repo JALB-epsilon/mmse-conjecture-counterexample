@@ -1,0 +1,28 @@
+% The lines -N-pi*omega/N and their upper envelope -2*sqrt(pi*omega).
+\begin{tikzpicture}[x=.68cm,y=.37cm]
+ \begin{scope}
+  \clip (0,-15) rectangle (15,.3);
+  \fill[rust!7] (0,-15)--(0,0)--plot[domain=0:3.873,samples=90,variable=\u]
+   ({\u*\u},{-2*sqrt(3.14159)*\u})--(15,-15)--cycle;
+  \foreach \N in {1,2,3,4}
+   \draw[ink!50,line width=.5pt] (0,-\N)--(15,{-\N-3.14159*15/\N});
+  \draw[ink,line width=1pt] (0,-5)--(15,{-5-3.14159*15/5});
+  \draw[rust,line width=1.4pt] plot[domain=0:3.873,samples=90,variable=\u]
+   ({\u*\u},{-2*sqrt(3.14159)*\u});
+ \end{scope}
+ \draw[axis] (0,0)--(15.8,0) node[right,figlabel,black]{$\omega$};
+ \draw[axis] (0,-15.2)--(0,1.3);
+ % labels of the lines
+ \foreach \N/\x in {1/4.456,2/8.276,3/11.459,4/14.006}
+  \node[below,figlabel,ink!80] at (\x,-15) {$N=\N$};
+ \node[right,figlabel,ink] at (15,-14.75) {$N=5$};
+ \node[left,figlabel,ink] at (0,-5) {$-N$};
+ % points of tangency
+ \foreach \N in {1,2,3,4} \fill[rust] ({\N*\N/3.14159},{-2*\N}) circle (1.5pt);
+ \draw[densely dotted,black!60] (0,-10)--({25/3.14159},-10)--({25/3.14159},0);
+ \fill[rust] ({25/3.14159},-10) circle (2.4pt);
+ \node[above,figlabel] at ({25/3.14159},0) {$N^2/\pi$};
+ \node[left,figlabel] at (0,-10) {$-2N$};
+ % name of the envelope
+ \node[figlabel,rust,anchor=south west] at (3.15,-5.9) {$-2\sqrt{\pi\omega}$};
+\end{tikzpicture}

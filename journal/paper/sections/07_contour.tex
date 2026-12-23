@@ -1,0 +1,195 @@
+\section{Agreement at zero and contour integrals}\label{contoursec}
+
+We turn to identification: this section and the next prove the implication
+\ref{fin4}$\Rightarrow$\ref{fin1} of Theorem~\ref{finite} when both laws have finite
+support. Here we show that agreement to infinite order at $s=0$ makes certain contour
+integrals vanish exactly.
+
+\subsection{The MMSE as a Gaussian average}
+We first express the MMSE as a Gaussian integral. For a vector $v=(v_0,v_1,v_2)\in\C^3$
+with $v_0\ne0$ put
+\[
+ \loss(v)=v_2-\frac{v_1^2}{v_0}.
+\]
+This function is homogeneous of degree one. For a law $A$ on $\R$ let
+\begin{equation}\label{PA}
+ P_A(s,z)=\int\e^{xz-sx^2/2}\,(1,x,x^2)\dd A(x)
+\end{equation}
+for those complex $s,z$ for which the integral converges absolutely, and write $P_{A,0}$
+for its first coordinate. We let $M_A$ be the MMSE of a random variable $X$ with law $A$.
+For $s>0$ the density of $\sqrt s\,X+Z$ at $y$ is $\phi(y)P_{A,0}(s,\sqrt s\,y)$, and
+the first two conditional moments of $X$ are the quotients of the other two coordinates
+of $P_A$ by $P_{A,0}$. With $z=\sqrt s\,y$ we obtain
+\begin{equation}\label{representation}
+ M_A(s)=\frac1{\sqrt{2\pi s}}\int_\R\e^{-z^2/(2s)}\,\loss(P_A(s,z))\dd z\qquad(s>0).
+\end{equation}
+
+To localize the integral \eqref{representation} near $z=0$, let $A$ be supported in
+$[-\rho,\rho]$. For real $s\ge0$ and real $z$,
+\begin{equation}\label{realbound}
+ 0\le\loss(P_A(s,z))\le\rho^2\e^{\rho|z|}.
+\end{equation}
+Hence for fixed $r>0$ the part of \eqref{representation} with $|z|>r$ is $O(\e^{-c/s})$
+as $s\downarrow0$, with $c>0$ depending on $r$. For two compactly supported laws $A,B$
+set
+\begin{equation}\label{Fdef}
+ \sym_A(s,z)=\loss(P_A(s,z))+\loss(P_A(s,-z)),\qquad F(s,z)=\sym_A(s,z)-\sym_B(s,z).
+\end{equation}
+Because $P_{A,0}(0,z)>0$ for real $z$, these functions are jointly holomorphic near
+$\{0\}\times\R$, and $F$ is even in $z$. By \eqref{representation},
+\[
+ \int_\R\e^{-z^2/(2s)}F(s,z)\dd z=2\sqrt{2\pi s}\,\big(M_A(s)-M_B(s)\big)\qquad(s>0).
+\]
+The symmetrization only doubles this integral, and Lemma~\ref{constants}
+requires $F$ to be even. If $M_A$ and $M_B$ agree to
+infinite order at zero along a sequence $s_k\downarrow0$, then for every fixed $r>0$ and every
+$n\ge0$
+\begin{equation}\label{flat}
+ \int_{-r}^r\e^{-z^2/(2s)}F(s,z)\dd z=o(s^n)\qquad(s=s_k,\ k\to\infty).
+\end{equation}
+
+\subsection{A formal primitive}
+To pass from \eqref{flat} to the vanishing of contour integrals, we write
+$\e^{-z^2/(2s)}F$ as a $z$-derivative up to a small remainder. Put
+$\omega_s(z)=\e^{-z^2/(2s)}$. We look for a function $\Psi=\sum_{j\ge1}s^j\Psi_j(z)$
+with
+\[
+ \omega_sF=\partial_z(\omega_s\Psi),\qquad\text{that is,}\qquad
+ F=\partial_z\Psi-\frac zs\,\Psi .
+\]
+Expanding $F(s,z)=\sum_{j\ge0}s^jF_j(z)$ and comparing coefficients gives
+$z\Psi_{j+1}=\Psi_j'-F_j$ with $\Psi_0=0$. For $\Psi_{j+1}$ to be holomorphic at $z=0$,
+the right side must vanish there, so we subtract its value at zero at each step. More
+precisely, let $\mathcal U\subset\C$ be a connected open set containing $0$, suppose that $F$ is
+jointly holomorphic near $\{0\}\times\mathcal U$, and put $\Psi_0=0$ and
+\begin{equation}\label{primitive}
+ d_j=F_j(0)-\Psi_j'(0),\qquad
+ \Psi_{j+1}(z)=\frac{\Psi_j'(z)-F_j(z)+d_j}z\qquad(j\ge0),
+\end{equation}
+where the singularity at $z=0$ is removable, so each $\Psi_j$ is holomorphic on $\mathcal U$. To
+track the remainder of this formal primitive, let
+\begin{equation}\label{remainders}
+ G_j(s,z)=\sum_{k\ge0}s^kF_{j+k}(z)-\Psi_j'(z),
+\end{equation}
+so that $G_0=F$ and $G_j(0,0)=d_j$. From $G_j-sG_{j+1}=F_j-\Psi_j'+s\Psi_{j+1}'$ and
+\eqref{primitive} we get
+\begin{equation}\label{recursion}
+ \omega_sG_j=d_j\omega_s+s\,\omega_sG_{j+1}+s\,(\omega_s\Psi_{j+1})'\qquad(j\ge0).
+\end{equation}
+
+To iterate \eqref{recursion} and send the remainder to zero, we next show that every
+$d_j$ vanishes and that $\Psi_j$ grows at most geometrically.
+
+\begin{lemma}\label{constants}\lean{jprim}
+Suppose that $F$ is jointly holomorphic near $\{0\}\times\mathcal U$, even in $z$ near $z=0$,
+and satisfies \eqref{flat} for every $n$ and all sufficiently small $r>0$, along some
+sequence $s_k\downarrow0$. Then $d_j=0$ and $\Psi_j(0)=0$ for all $j$. For every compact
+set $\mathcal K\subset\mathcal U$ there are $C,\vartheta\ge1$ with
+\begin{equation}\label{geometric}
+ |\Psi_j(z)|+|\Psi_j'(z)|\le C\vartheta^j\qquad(z\in\mathcal K,\ j\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first verify parity. Since $F$ is even in $z$ near zero, so is every $F_j$; hence if
+$\Psi_j$ is odd near zero, then the numerator in \eqref{primitive} is even and
+$\Psi_{j+1}$ is odd. By induction every $\Psi_j$ is odd near zero, and in particular
+$\Psi_j(0)=0$.
+
+Next we show by induction on $j$ that $G_j$ satisfies \eqref{flat} in place of $F$ for
+every $n$, and that $d_j=0$. For $G_0=F$ the flatness condition holds by hypothesis.
+Suppose that $G_j$ satisfies \eqref{flat} for every $n$. Dividing
+$\int_{-r}^r\e^{-z^2/(2s)}G_j(s,z)\dd z$ by $\sqrt{2\pi s}$ and substituting
+$z=\sqrt s\,y$, we see by continuity and Gaussian domination that the normalized
+integral tends to $G_j(0,0)=d_j$ as $s=s_k\to0$. On the other hand, \eqref{flat} with
+$n=1$ forces the same limit to be zero, so $d_j=0$. Integrating \eqref{recursion} over $[-r,r]$
+then produces boundary terms containing the factor $\e^{-r^2/(2s)}$, so $G_{j+1}$ also
+satisfies \eqref{flat} for every $n$.
+
+To prove \eqref{geometric}, we propagate the geometric bound from $0$ across
+$\mathcal K$ using Taylor series; enlarging $\mathcal K$, we may assume that it is
+connected and contains $0$. By compactness and Cauchy's estimates in $s$ there are
+$\delta>0$ and $C,\vartheta\ge1$ such that the closed discs of radius $\delta$ about the
+points of $\mathcal K$ lie in $\mathcal U$ and $|F_j|\le C\vartheta^j$ on them. Fix
+$w\in\mathcal K$, let $a_{j,k}$ be the $k$th Taylor coefficient of $\Psi_j$ at $w$ and
+put
+\[
+ \beta_k=\sup_{j\ge0}\vartheta^{-j}\delta^k|a_{j,k}|\in[0,\infty],\qquad\beta_{-1}=0 .
+\]
+As $d_j=0$, we have $\Psi_j'(w+u)=F_j(w+u)+(w+u)\Psi_{j+1}(w+u)$. Comparing coefficients
+of $u^k$ and using Cauchy's estimate for those of $F_j$ we obtain
+\[
+ (k+1)\beta_{k+1}\le\delta C+\delta\vartheta\big(|w|\beta_k+\delta\beta_{k-1}\big)\qquad(k\ge0).
+\]
+If $\beta_0<\infty$, then all $\beta_k$ are finite and in fact bounded, because for
+large $k$ the inequality gives $\beta_{k+1}\le\max(1,\beta_k,\beta_{k-1})$. Summing the
+Taylor series then yields $|\Psi_j|\le C'\vartheta^j$ on the disc of radius $\delta/2$
+about $w$, so in particular $\beta_0$ is finite at every point of this disc that lies in
+$\mathcal K$. Since $\beta_0=0$ at $w=0$ and the compact connected set $\mathcal K$ is
+covered by finitely many such discs reachable successively from $0$, the geometric bound
+for $\Psi_j$ holds on a neighborhood of $\mathcal K$, and Cauchy's estimate yields
+\eqref{geometric}.
+\end{proof}
+
+\begin{lemma}\label{period}\lean{period}
+Let $F$ be as in Lemma~\ref{constants} and let $\Gamma\subset\mathcal U$ be a circle. Then for
+all sufficiently small complex $s\ne0$
+\begin{equation}\label{periodzero}
+ \oint_\Gamma\e^{-z^2/(2s)}F(s,z)\dd z=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{constants} with $\mathcal K=\Gamma$, and choose $C,\vartheta$ so that
+also $|F_j|\le C\vartheta^j$ on $\Gamma$. If $|s|\vartheta\le\frac12$, then
+\eqref{remainders} gives $|G_j(s,z)|\le3C\vartheta^j$ on $\Gamma$. Since all $d_j$
+vanish and the derivative in \eqref{recursion} integrates to zero over the closed curve
+$\Gamma$, iterating \eqref{recursion} gives
+\[
+ \oint_\Gamma \omega_sF\dd z=s^n\oint_\Gamma \omega_sG_n\dd z\qquad(n\ge0).
+\]
+The right side has modulus at most $C_s(|s|\vartheta)^n$ for a constant $C_s$ depending
+on $s$, and this tends to zero as $n\to\infty$.
+\end{proof}
+
+The circle $\Gamma$ need not surround the origin, and $F$ may have singularities in its
+interior. The information that we shall extract from \eqref{periodzero} comes from these
+singularities.
+
+\subsection{Continuation to negative $s$}
+If $F$ stays holomorphic near $(-t,z)$ for $z\in\Gamma$ and all $t>0$, then
+\eqref{periodzero} persists for $s=-t$ by analytic continuation. As $t\to\infty$ the
+Gaussian factor $\e^{z^2/(2t)}$ tends to one, and after $F$ is multiplied by a suitable power of $\e^t$ the integral detects a pole of its limit.
+
+\begin{lemma}\label{test}\lean{pole}
+Suppose that \eqref{periodzero} holds for all $s\in(-s_0,0)$ with some $s_0>0$, and that
+$F$ is holomorphic near every point $(-t,z)$ with $t>0$ and $z\in\Gamma$. Let $w$ lie
+inside $\Gamma$ and let $-w$ lie outside the closed disc bounded by $\Gamma$. Suppose
+that for some $\sigma\in\R$ and $\epsilon>0$
+\begin{equation}\label{lim}
+ \e^{\sigma t}F(-t,z)=\frac{\mathcal N(z)}{\mathcal D(z)}+O(\e^{-\epsilon t})\qquad(t\to\infty)
+\end{equation}
+uniformly for $z\in\Gamma$, where $\mathcal N$ and $\mathcal D$ are entire, $\mathcal D$
+is even and has no zeros on $\Gamma$, and $\mathcal D(w)=0$. Then $\mathcal N(w)=0$.
+\end{lemma}
+
+\begin{proof}
+Because the integral $\oint_\Gamma\e^{z^2/(2t)}F(-t,z)\dd z$ is a real analytic function
+of $t>0$ that vanishes for small $t$, it vanishes for all $t>0$. To isolate the limit
+$\mathcal N/\mathcal D$, consider the entire function
+\[
+ K(\tau)=\oint_\Gamma\e^{\tau z^2/2}\,\frac{\mathcal N(z)}{\mathcal D(z)}\dd z .
+\]
+By \eqref{lim} we have $K(1/t)=O(\e^{-\epsilon t})$ as $t\to\infty$, and therefore
+$K(\tau)=O(\e^{-\epsilon/\tau})$ as $\tau\downarrow0$. Consequently all Taylor coefficients
+of $K$ at zero vanish. In other words,
+$\oint_\Gamma z^{2k}\,\mathcal N/\mathcal D\dd z=0$ for all $k\ge0$. By uniform
+convergence of Taylor series on $\Gamma$,
+\[
+ \oint_\Gamma g(z)\,\frac{\mathcal N(z)}{\mathcal D(z)}\dd z=0
+\]
+for every even entire function $g$. Since $w\ne0$ and $\mathcal D(-w)=0$, the function
+$g(z)=\mathcal D(z)/(z^2-w^2)$ is entire and even. Substituting this choice into the
+integral and applying Cauchy's formula gives $0=2\pi\ii\,\mathcal N(w)/(2w)$, so
+$\mathcal N(w)=0$.
+\end{proof}

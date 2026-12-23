@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-23",
+ "lean": "4.29.0-rc3",
+ "library_commit": "cc40b3dec894d8363258455f2de759341b1586d5",
+ "declarations": 188,
+ "by_kind": {
+  "def": 18,
+  "thm": 170
+ },
+ "by_module": {
+  "JournalBridge": 10,
+  "JournalCircle": 29,
+  "JournalDimension": 22,
+  "JournalEntropy": 3,
+  "JournalFourier": 4,
+  "JournalMixture": 26,
+  "JournalNoise": 3,
+  "JournalParts": 6,
+  "JournalPrimitive": 1,
+  "JournalRisk": 40,
+  "JournalShift": 7,
+  "JournalSlow": 2,
+  "JournalStep": 13,
+  "JournalSteps": 4,
+  "JournalTransfer": 3,
+  "LocalContour": 15
+ },
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "export_sha256": "e5dc346b097fb78837ca92a5b1c112519a72d0374d1fcbf10a17c081c21e7183",
+ "sources": {
+  "Journal.lean": "6cd24dcba062d74b5eb69c9fb089994a283797349dd0923af2bcf2b8c3d19446",
+  "JournalBridge.lean": "770a626c7e3f886692ea54410ddbe27d3965bd4357e7de2e40b5c04cc337b1a7",
+  "JournalCircle.lean": "8625e0fb1ad59812a5c4b036d7e71b2a0799fa2392a319367b81f53cfff7c356",
+  "JournalDimension.lean": "bf7d44a2592ad1f4664c0479a01552a1c7bb47658f8d136521a69541df8dd568",
+  "JournalEntropy.lean": "86279b3b2a22fc6c99b836ffdc24861ece0448396b535c4bed4a17fbcd5a9b18",
+  "JournalFourier.lean": "c242198c73d869a66827b0f7f7a14876ad09534875eff295c8b8b9b8d0b3841d",
+  "JournalMixture.lean": "59c1830a077577625ae9c5698fe63ba0ef8616cf36630e135e3885003cf791ed",
+  "JournalNoise.lean": "7c74b75ee5a2c130e4a85bc4142bd4840a675e1f63946da5649b2dd7f7f85e3b",
+  "JournalParts.lean": "89cb57ac808887316271200971067cf06bf1ff7f2e0ac36ab6f7e4be4d311fb4",
+  "JournalPrimitive.lean": "4fc921ca34c81bc3af85749e08dfd71f9f9d7bea525e30cf8a5716713850afbc",
+  "JournalRisk.lean": "de25e54696eb88b1ee91e51c572249359038e0c1316e73ba35f18bbf389d9d6f",
+  "JournalShift.lean": "41c39cafd4c62622c2ae01d76fd673ca6773f24eb9a9c70ae256472e18168896",
+  "JournalSlow.lean": "720378f91e4ddbc4a4f601cac307e7ca2a7e411b533465929aaf04c23b29ae5b",
+  "JournalStep.lean": "94485e9a252288b81b9181c972912a80e63aa0b73b786795d4891ecd29ad6f42",
+  "JournalSteps.lean": "76bf19b139e38964785def35bf226d4dd6a3f167eac31d88d724030caa716c3e",
+  "JournalTransfer.lean": "e4cf959329b0609b638bc40bfe21467caae2f8df91590daf187153d2dfcd086d",
+  "LocalContour.lean": "8d8b536c7391fe03b194245fc28ac534cbe1bf9697dd9713ecb3e383c97f1d71"
+ }
+}

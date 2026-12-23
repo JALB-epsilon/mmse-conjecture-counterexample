@@ -1,0 +1,36 @@
+\ifdefined\XeTeXversion\else
+\pdfoutput=1
+\fi
+\RequirePackage{fix-cm}
+\documentclass[11pt,reqno]{amsart}
+\input{preamble}
+
+\begin{document}
+\title{A counterexample to the MMSE conjecture}
+\author{Jose Antonio Lara Benitez}
+\address{Lawrence Berkeley National Laboratory, Berkeley, California, USA}
+\address{Department of Statistics, University of California, Berkeley, California, USA}
+\address{International Computer Science Institute, Berkeley, California, USA}
+\email{jlarabenitez@lbl.gov}
+\subjclass[2020]{Primary 60E10, 94A15; Secondary 30E20, 35K05, 42A38, 62B10, 94A17}
+\keywords{Heat flow, differential entropy, minimum mean-square error, Gaussian
+channel, identifiability, atomic measures}
+\date{}
+\input{sections/00_abstract}
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_measures}
+\input{sections/03_iteration}
+\input{sections/04_rare_atom}
+\input{sections/05_moving_frequency}
+\input{sections/06_approximation}
+\input{sections/07_contour}
+\input{sections/08_reconstruction}
+\input{sections/09_high_snr}
+\input{sections/10_transfer}
+\input{sections/11_mixtures}
+\input{sections/12_formal}
+\input{sections/13_declarations}
+\input{sections/14_references}
+\end{document}

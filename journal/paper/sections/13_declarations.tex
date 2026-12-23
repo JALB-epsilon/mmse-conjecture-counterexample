@@ -1,0 +1,34 @@
+\section*{Acknowledgements}
+I thank Lawrence Berkeley National Laboratory, the Department of Statistics at UC
+Berkeley, and the International Computer Science Institute for providing a stimulating
+research environment.
+
+\section*{Statements and declarations}
+
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author has no competing interests to
+declare.
+
+\smallskip
+\noindent\textbf{Data and code availability.} No data sets were generated or analyzed.
+The Lean formalization described in Section~\ref{formal} is publicly available in the
+repository given there.
+
+\smallskip
+\noindent\textbf{Use of AI tools.} The idea of the construction and the scaffold of the
+argument are mine. I developed them for the counterexample in~\cite{bmsgauss} to the
+question of Braverman, Mallows and Shepp, and they led to this project
+(Section~\ref{origin}). Extensive use of large language models then made it possible for
+me to turn them into a proof of Theorem~\ref{main}. I used OpenAI's Astra~6 and Astra~6.3, as well as
+Anthropic's Claude Fable~5.2, Claude Opus~5.5 and Claude Opus~5.6, to develop and check the
+mathematics. To formalize the proofs in Lean, I relied heavily on OpenAI Codex and, for the
+present version, on Claude Code. I also used Codex to write verification scripts and to draft and
+revise the first version of this article. Claude Fable~5.2 rebuilt the original Lean library from source and
+supplied a separate formal statement of the negation of the conjecture. Claude Opus~5.6
+reorganized the first version into the present one, wrote out the proofs in greater
+detail, drew the figures, checked the numerical constants and wrote the Lean proofs listed
+in Table~\ref{tab:new}. Google's Gemini~4 Neon revised the prose of the abstract and of
+Sections~\ref{sec:intro}--\ref{mixproof} and suggested explanations of several steps. I
+take full responsibility for the results and their presentation.

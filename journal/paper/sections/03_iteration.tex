@@ -1,0 +1,276 @@
+\section{The iteration}\label{iteration}
+
+\subsection{Admissible pairs and the approximation result}
+In this section we construct the two laws of Theorem~\ref{main} from the estimates of
+Section~\ref{estimates}. Proposition~\ref{synthesis} provides groups of atoms that nearly
+cancel a given small difference of two profiles, and Proposition~\ref{onestep} adds these
+groups to the two measures, which is one step of the iteration. Repeating this step
+infinitely often gives the counterexample.
+
+From now on we fix
+\[
+ m=10^6 .
+\]
+We say that two finite measures \emph{match $m$ moments} if their moments of degrees
+$0,1,\dots,m-1$ coincide. The numerical constants below are far from optimal. The size
+of the discrepancy at scale $L$ is $\e^{-L}$, and one step of the iteration replaces $L$
+by $1000L$.
+
+\begin{definition}\label{admissible}
+Let $L>0$. A pair $(P,Q)$ of nonzero finitely supported positive measures is
+\emph{admissible at scale $L$} if it matches $m$ moments and satisfies the following
+conditions.
+\begin{enumerate}
+\item The common mass lies in $[1,2]$, and every atom has mass at least $\e^{-5L}$.
+\item All sites lie in $[-\e^{L/3000},\e^{L/3000}]$, and distinct sites of the same
+measure are at distance at least $\e^{-L/3000}$.
+\item $\|b_P-b_Q\|_\G\le\e^{-L}$.
+\end{enumerate}
+\end{definition}
+
+\begin{prop}[Approximation]\label{synthesis}\lean{japprox}
+There is a constant $d\ge1$ such that the following holds for all sufficiently large
+$L$. Let $(P,Q)$ be admissible at scale $L$ and put $f=b_P-b_Q$. There are an integer
+$n\le\e^{L/100}$, real numbers $w_i,v_i$ and pairs $(A_i^+,A_i^-)$ of finitely supported
+probability measures, $1\le i\le n$, such that each pair matches $m$ moments, all
+$A_i^\pm$ are supported in $[-d,d]$
+with sites at mutual distance at least one and atoms of mass at least $\e^{-1000L}$, and
+\begin{align}
+ &|v_i|\le\frac L{10},\qquad |w_i|\ge\e^{-2000L},\qquad
+ \sum_{i=1}^n|w_i|\le\e^{-9L/10},\label{sizes}\\
+ &\Big\|f+\sum_{i=1}^nw_i(b_{A_i^+}-b_{A_i^-})(\,\cdot-v_i)\Big\|_\G\le\e^{-1500L}.
+ \label{batch}
+\end{align}
+\end{prop}
+
+The proof of Proposition~\ref{synthesis} occupies
+Sections~\ref{packets}--\ref{approximation}; in this section we deduce
+Theorem~\ref{main} from it. The exponents in the proposition are related as follows. The
+new atoms have mass at least $\e^{-3000L}$, so the profiles of the enlarged measures are
+controlled in a strip of half-width about $\pi/(5000L)$, and passing from pointwise
+bounds to the norm $\|\cdot\|_\G$ costs a factor $\e^{5000L}$, up to powers of $L$, by \eqref{weightloss}.
+Matching a large number of moments compensates for this loss.
+
+\subsection{One step}
+
+We next use Proposition~\ref{synthesis} to advance an admissible pair from scale $L$ to scale $1000L$. Figure~\ref{fig:scales}
+shows two such steps.
+
+\begin{figure}[t]
+\centering
+\input{figures/09_scales}
+\caption{Two steps of the construction (schematic), with the atoms of $P$ drawn upwards and those
+of $Q$ downwards. Each step adds groups of small atoms far from the existing sites. The largest
+atoms keep their different masses, while the bound for the difference of the two profiles
+improves from $\e^{-L}$ to $\e^{-1000L}$ and then to $\e^{-10^6L}$.}
+\label{fig:scales}
+\end{figure}
+
+\begin{prop}[One step]\label{onestep}\lean{jstep}
+For all sufficiently large $L$ the following holds. Let $(P,Q)$ be admissible at scale
+$L$ with $|P|\le2-\e^{-L/5}$. There is a pair $(P',Q')$, admissible at scale $1000L$,
+with $P'\ge P$ and $Q'\ge Q$. The measures $P'-P$ and $Q'-Q$ are supported in
+$[2\e^{L/4},\e^{L/3}]$ and share no site with $P$ or $Q$. Their common mass is at least
+$\e^{-2000L}$ and at most $\e^{-9L/10}$.
+\end{prop}
+
+\begin{proof}
+We apply Proposition~\ref{synthesis} to $(P,Q)$ and add rescaled copies of the measures $|w_i|A_i^\pm$ at widely separated centers. We may assume
+that $n\ge1$, since otherwise we can add the trivial pair $A_1^+=A_1^-=\delta_0$ with
+$v_1=0$ and $w_1=\e^{-2000L}$, preserving \eqref{sizes} and \eqref{batch}.
+
+\emph{The new measures.} For $1\le i\le n$ let
+\[
+ c_i=3i\,\e^{L/4},\qquad \tau_i(u)=c_i+\e^{-v_i/2}u ,
+\]
+and let $\tilde A_i^\pm$ be the image of $|w_i|A_i^\pm$ under $\tau_i$. We form $P'$ and
+$Q'$ by adding $\tilde A_i^+$ to $P$ and $\tilde A_i^-$ to $Q$ when $w_i>0$, and adding
+$\tilde A_i^-$ to $P$ and $\tilde A_i^+$ to $Q$ when $w_i<0$, as in
+Figure~\ref{fig:swap}. Each added pair matches $m$ moments by the binomial formula, and
+by \eqref{copy} it contributes
+\begin{equation}\label{signed}
+ w_i\,(b_{A_i^+}-b_{A_i^-})(\,\cdot-v_i)
+\end{equation}
+to the difference of the sums of the separate profiles, for either sign of $w_i$.
+
+\emph{Geometry.} Regard $P$ and $Q$ as a group with index $0$ and center $0$. For large
+$L$ every group is contained in an interval of radius
+\[
+ \rho=\e^{3L/50}
+\]
+about its center, since $d\,\e^{L/20}\le\rho$ and $\e^{L/3000}\le\rho$. Distinct groups
+are at distance at least $3\e^{L/4}-2\rho\ge\e^{L/4}$. The new sites lie between
+$3\e^{L/4}-\rho\ge2\e^{L/4}$ and $3n\e^{L/4}+\rho\le\e^{L/3}$. In particular they are
+different from the old sites. Within a group, distinct sites of the same measure are at distance at least
+$\min(\e^{-L/20},\e^{-L/3000})\ge\e^{-L/3}$. Every new atom has mass at least
+$\e^{-2000L}\e^{-1000L}\ge\e^{-5000L}$, and the old atoms have mass at least $\e^{-5L}$.
+The added mass is $\sum|w_i|\le\e^{-9L/10}$ on each side, so $|P'|=|Q'|\le2$. Thus
+$(P',Q')$ satisfies the first two conditions of Definition~\ref{admissible} at scale
+$1000L$.
+
+\emph{Interactions between groups.} To verify the third condition of
+Definition~\ref{admissible} at scale $1000L$, let $\Theta$ be the difference between
+$b_{P'}-b_{Q'}$ and the function inside the norm in \eqref{batch}. By \eqref{signed},
+\[
+ \Theta=\Big(b_{P'}-\sum_{i=0}^nb_{P'_i}\Big)-\Big(b_{Q'}-\sum_{i=0}^nb_{Q'_i}\Big),
+\]
+where $P'_i,Q'_i$ are the groups of $P'$ and $Q'$. Put $\kappa=5000L$, so that all
+measures here belong to $\cP_\kappa$; we estimate $\Theta(x+\ii v)$ for
+$|v|\le\theta_\kappa$ with $s=\e^{x+\ii v}$.
+
+Suppose first that $|s|=\e^x\le\e^{-L/3}$. Then $|s|\rho^2\le1$. Apply
+Lemma~\ref{moments} to the pair $(P',Q')$ with its decomposition into groups, and to
+each pair $(P_i',Q_i')$ separately. The variations $\|P'_i-Q'_i\|_\TV$ sum to at most
+$4$, so
+\[
+ |\Theta(x+\ii v)|\le\poly(L)\,\big(\e^{x/2}\rho\big)^m\qquad(x\le-L/3).
+\]
+The integral of the right side over $x\le-L/3$ is at most
+\[
+ \poly(L)\,\e^{(3/50-1/6)mL}\le\e^{-100000L}.
+\]
+Suppose next that $|s|\ge\e^{-L/3}$. The second part of Lemma~\ref{sector}, applied to
+$P'$ and to $Q'$ with $\Lambda=\e^{L/4}$, gives
+\[
+ |\Theta(x+\ii v)|\le\poly(L)\exp(-\e^{x+L/2}/128)\qquad(x\ge-L/3).
+\]
+The integral over $x\ge-L/3$ is at most $\poly(L)\exp(-\e^{L/6}/128)$. The
+two pointwise bounds show also that $\Theta(x+\ii v)\to0$ as $|x|\to\infty$, uniformly
+in $v$. Lemma~\ref{shift} with $\eta=0$ and \eqref{weightloss} now give
+\[
+ \|\Theta\|_\G\le\poly(L)\,\e^{5000L}\cdot2\e^{-100000L}\le\e^{-2000L}.
+\]
+With \eqref{batch} we obtain
+$\|b_{P'}-b_{Q'}\|_\G\le\e^{-1500L}+\e^{-2000L}\le\e^{-1000L}$, which is the third
+condition at scale $1000L$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main}}
+
+We construct an initial admissible pair whose largest atoms have different masses,
+iterate Proposition~\ref{onestep} to obtain limits with the same profile, and finally standardize and smooth the resulting laws.
+
+\emph{The initial pair.} Give the sites $j-1$, $0\le j\le m$, the masses $1/(2(m+1))$,
+and add $\frac12$ to the mass at the last site $m-1$. Call the result $P^{(0)}$, a
+probability measure. For small $\epsilon>0$ let
+\[
+ Q^{(0)}=P^{(0)}+\epsilon\sum_{j=0}^m(-1)^{m-j}\binom mj\delta_{j-1} .
+\]
+An $m$th finite difference annihilates polynomials of degree less than $m$, so the two
+measures match $m$ moments. Their largest atoms are at $m-1$ and have the different
+masses
+\begin{equation}\label{largest}
+ \frac12+\frac1{2(m+1)}\qquad\text{and}\qquad\frac12+\frac1{2(m+1)}+\epsilon .
+\end{equation}
+
+Fix a large $L_0$. For small $\epsilon$ the first two conditions of
+Definition~\ref{admissible} hold at scale $L_0$. For the third, the masses of all atoms are bounded
+below by a constant independent of $\epsilon$, so both measures belong to
+$\cP_{\kappa_0}$ for a fixed $\kappa_0$. On the strip $|\im x|\le\theta_{\kappa_0}$ the
+function $b_{P^{(0)}}-b_{Q^{(0)}}$ tends to zero pointwise as $\epsilon\to0$, by
+\eqref{two} and \eqref{guard}. By \eqref{cancel} for small $|s|$ and \eqref{spacing} for
+the remaining $s$ it is dominated by $C\min(\e^{mx/2},\exp(-c\e^x))$, uniformly in
+$\epsilon$. Lemma~\ref{shift} and dominated convergence on the two boundary lines show
+that $\|b_{P^{(0)}}-b_{Q^{(0)}}\|_\G\to0$. Choose $\epsilon>0$ so small that
+$(P^{(0)},Q^{(0)})$ is admissible at scale $L_0$.
+
+\emph{Iteration.} Put $L_k=1000^kL_0$. Proposition~\ref{onestep} gives pairs
+$(P^{(k)},Q^{(k)})$, admissible at scale $L_k$, with $P^{(k)}$ and $Q^{(k)}$ increasing
+in $k$. The hypothesis on the mass is satisfied at every step, since
+\[
+ 1+\sum_{j<k}\e^{-9L_j/10}\le2-\e^{-L_k/5}\qquad(k\ge0)
+\]
+if $L_0$ is large. The second moments stay bounded, because the $k$th step increases
+them by at most $\e^{-9L_k/10}\e^{2L_k/3}$. Hence $P^{(k)}$ and $Q^{(k)}$ increase to positive measures $P^\infty$ and $Q^\infty$ with finite second moments and equal masses. Each of them is carried by a
+countable set, which is locally finite because the sites added at step $k$ lie beyond
+$2\e^{L_k/4}$.
+
+We next verify that $P^\infty$ and $Q^\infty$ have the same profile but different
+largest atoms. By Lemma~\ref{elementary}\ref{el3}, $b_{P^{(k)}}\to b_{P^\infty}$ and
+$b_{Q^{(k)}}\to b_{Q^\infty}$ pointwise, while \eqref{supnorm} gives
+\[
+ |b_{P^{(k)}}(x)-b_{Q^{(k)}}(x)|\le C\e^{-L_k}\qquad(x\in\R),
+\]
+so $b_{P^\infty}=b_{Q^\infty}$. The atoms added at any step have mass at most
+$\e^{-9L_0/10}<\frac12$ and are placed at new sites. The largest atoms of $P^\infty$ and
+$Q^\infty$ are therefore given by \eqref{largest}, and they are different.
+
+\emph{Standardization.} Divide $P^\infty$ and $Q^\infty$ by their common mass and let
+$X_0,Y_0$ be random variables with the resulting laws. Then $M_{X_0}=M_{Y_0}$ on
+$(0,\infty)$, and also at $0$ by continuity (Lemma~\ref{elementary}\ref{el4}). In
+particular, $\Var X_0=\Var Y_0$, and this common variance is positive since each law has
+more than one atom. Centering both variables and dividing by the common standard
+deviation yields random variables $X$ and $Y$ satisfying $M_X=M_Y$ by \eqref{copy}. The
+mass of the largest atom is invariant under congruence and under invertible affine changes of variables, so the laws of $X$ and $Y$ are incongruent. In particular, $X$ has neither the law of $Y$ nor the law of $-Y$.
+
+\begin{figure}[t]
+\centering
+\input{figures/10_smoothing}
+\caption{Smoothing (schematic). The same Gaussian convolution is applied to both atomic laws, so the
+MMSE functions of $X_t$ and $Y_t$ agree for every $t$. The two laws become smooth and approach the
+standard Gaussian as $t\to1$, but they are never congruent.}
+\label{fig:smoothing}
+\end{figure}
+
+\emph{Smoothing.} To obtain smooth densities (Figure~\ref{fig:smoothing}), we first record how the MMSE transforms
+under Gaussian convolution. Let $U$ have finite second moment and let $G$ be a standard
+Gaussian independent of $U$. For $t>0$ and $s\ge0$,
+\begin{equation}\label{heat}
+ M_{U+\sqrt t\,G}(s)=\frac t{1+st}+\frac1{(1+st)^2}\,M_U\Big(\frac s{1+st}\Big).
+\end{equation}
+Indeed, let $V=U+\sqrt t\,G$ and $\mathcal Y=\sqrt s\,V+Z$. Conditionally on $U$, the
+pair $(V,\mathcal Y)$ is Gaussian, with
+\[
+ \E[V\mid U,\mathcal Y]=\frac{U+t\sqrt s\,\mathcal Y}{1+st},\qquad
+ \Var(V\mid U,\mathcal Y)=\frac t{1+st}.
+\]
+By the conditional variance formula
+$\Var(V\mid\mathcal Y)=t/(1+st)+(1+st)^{-2}\Var(U\mid\mathcal Y)$. Since
+$\mathcal Y=\sqrt s\,U+\sqrt{1+st}\,Z'$ with a standard Gaussian $Z'$ independent of
+$U$, estimating $U$ from $\mathcal Y$ has signal-to-noise ratio $s/(1+st)$. This proves
+\eqref{heat}.
+
+Let $0<t<1$, let $X_t,Y_t$ be as in Theorem~\ref{main}, and apply \eqref{heat} to $U=\sqrt{1-t}\,X$ and to $U=\sqrt{1-t}\,Y$. By
+\eqref{copy} these two variables have the same MMSE, so $M_{X_t}=M_{Y_t}$, and both
+$X_t$ and $Y_t$ have mean $0$ and variance $1$. If the laws of $X_t$ and $Y_t$ were
+congruent, then we could divide their characteristic functions by $\e^{-t\xi^2/2}$, and
+the laws of $X$ and $Y$ would be congruent. Hence $X_t$ has neither the law of $Y_t$ nor the
+law of $-Y_t$.
+
+Write $\phi_t$ for the density of $\sqrt t\,G$. The density of $X_t$ is
+$\E\,\phi_t(x-\sqrt{1-t}\,X)$, which is strictly positive and bounded by
+$(2\pi t)^{-1/2}$. For every $r>0$, on the strip $|\im z|\le r$ we have $|\phi_t(z-u)|\le(2\pi t)^{-1/2}\e^{r^2/(2t)}$ for all real $u$, so the density extends
+to an entire function.
+
+Finally let $\frac12\le t<1$ and $U=\sqrt{1-t}\,X$. Since $\e^v\ge1+v$ and $\E U=0$,
+\begin{align*}
+ \E\,\phi_t(x-U)&=\phi_t(x)\,\E\exp\Big(\frac{2xU-U^2}{2t}\Big)\\
+ &\ge\phi_t(x)\Big(1-\frac{1-t}{2t}\Big)\ge t\,\phi_t(x).
+\end{align*}
+Since the standard Gaussian density also satisfies
+$\phi_1\ge\sqrt t\,\phi_t\ge t\,\phi_t$, both densities dominate the subprobability
+density $t\,\phi_t$ of mass $t$, so their total variation distance is at most $1-t$. The
+same argument applies to $Y_t$, completing the proof of Theorem~\ref{main} assuming
+Proposition~\ref{synthesis}.\qed
+
+\begin{remark}[High moments]\label{highmoments}\lean{main}
+Let $W$ be any of the variables $X$, $Y$, $X_t$ and $Y_t$ of Theorem~\ref{main}. Then
+$\E|W|^p=\infty$ for every real $p\ge8000$. Indeed, by Proposition~\ref{onestep} the $k$th step adds to each measure a mass of at least $\e^{-2000L_k}$ beyond $2\e^{L_k/4}$. Its contribution to the absolute moment of
+order $p$ is at least $2^p\e^{(p/4-2000)L_k}\ge2^p$, and the measures added at different
+steps have disjoint supports. The limit measures therefore have infinite moments of order $p$, and this persists under affine
+changes of variables with nonzero slope and, by conditioning on $G$, under smoothing. The number
+$8000$ is not optimized, and we do not know whether there are counterexamples with finite moments of all orders.
+\end{remark}
+
+\begin{remark}[Higher dimension]\label{dimension}\leantable
+Let $n\ge2$ and let $\mathbf X=(X,0,\dots,0)$, $\mathbf Y=(Y,0,\dots,0)$ in $\R^n$, with
+$X,Y$ as in Theorem~\ref{main}. In standard Gaussian noise on $\R^n$, the last $n-1$ coordinates of the observation are
+independent of the first one and of $X$. They carry no information, so the MMSE of
+$\mathbf X$ is $M_X$, and it coincides with that of $\mathbf Y$. An isometry of $\R^n$
+that maps the law of $\mathbf X$ to that of $\mathbf Y$ would map almost every point with respect to the first law into the first coordinate axis, and would therefore induce a congruence
+between $X$ and $Y$. Finally, the density of the heat flow in $\R^n$ started from the law
+of $\mathbf X$ is the product of the density on the line and a Gaussian density that
+does not depend on $X$. Its entropy is therefore $h(X+\sqrt t\,Z)$ plus a term that does
+not depend on $X$, and by Corollary~\ref{entropy} the heat flows started from the two
+laws have the same entropy at all positive times.
+\end{remark}

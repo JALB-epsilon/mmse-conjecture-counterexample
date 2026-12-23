@@ -1,0 +1,84 @@
+% Packages, theorem environments, notation and figure styles.
+\usepackage[letterpaper,textwidth=6.2in,textheight=8.8in,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.markings}
+\definecolor{ink}{RGB}{22,65,97}
+\definecolor{rust}{RGB}{166,74,32}
+% Tectonic uses the XeTeX driver for hyperlinks.
+\ifdefined\XeTeXversion\PassOptionsToPackage{xetex}{hyperref}\fi
+\usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,
+ pdfauthor={Jose Antonio Lara Benitez},
+ pdftitle={A counterexample to the MMSE conjecture}]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\loss}{\mathcal Q}
+\newcommand{\sym}{\mathcal Q^{+}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\wt}{\widehat}
+\newcommand{\sw}{\mathsf w}
+\newcommand{\sh}{\mathsf h}
+\newcommand{\sk}{\mathsf k}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\id}[1]{{\small\texttt{#1}}}
+% Links to the formalization. The targets are listed in lean_links.tex.
+\newcommand{\leandecl}[4]{%
+ \expandafter\def\csname leanurl@#1\endcsname{\leanbase#2\#L#3}%
+ \expandafter\def\csname leanname@#1\endcsname{#4}}
+\input{lean_links}
+% \leanname{key} prints the linked name, \lean{key} a linked mark in the margin.
+\newcommand{\leanname}[1]{\href{\csname leanurl@#1\endcsname}{\id{\csname leanname@#1\endcsname}}}
+\newcommand{\leanmark}[1]{\href{\csname leanurl@#1\endcsname}{\footnotesize\textsf{Lean}}}
+\newcommand{\lean}[1]{\leavevmode\marginpar[\raggedleft\leanmark{#1}]{\raggedright\leanmark{#1}}\ignorespaces}
+\newcommand{\leantable}{\leavevmode\marginpar[{\raggedleft\hyperref[formal]{\footnotesize\textsf{Lean}}}]{\raggedright\hyperref[formal]{\footnotesize\textsf{Lean}}}\ignorespaces}
+\setlength{\marginparwidth}{40pt}
+\setlength{\marginparsep}{12pt}
+% Margin links always on the right, on even and odd pages.
+\makeatletter\AtBeginDocument{\@mparswitchfalse}\makeatother
+
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+
+% Styles shared by the figures.
+\tikzset{
+ figlabel/.style={font=\footnotesize},
+ axis/.style={-{Stealth[length=5pt]},black!45,line width=.5pt},
+ curve/.style={ink,line width=1.1pt},
+ other/.style={rust,line width=1.1pt,densely dashed},
+ mid arrow/.style={decoration={markings,
+  mark=at position #1 with {\arrow{Stealth[length=5pt]}}},postaction={decorate}},
+}
+% A small cross, used for poles and zeros.
+\newcommand{\figcross}[2][]{\draw[line width=.8pt,#1] (#2) ++(-2.4pt,-2.4pt)--++(4.8pt,4.8pt)
+ (#2) ++(-2.4pt,2.4pt)--++(4.8pt,-4.8pt);}

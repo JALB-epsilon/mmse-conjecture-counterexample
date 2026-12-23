@@ -1,0 +1,33 @@
+% The rare atom at 0 between the sites -1 and 1. In the first two panels the mass of the
+% rare atom is .18 times that of a neighbor and s=2 and s=11. The third has N=5.
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \newcommand{\terms}[2]{% value of s, title
+  \fill[rust!30] plot[domain=-1.75:1.75,samples=90,variable=\y]
+   (\y,{1.6*.18*exp(-#1*\y*\y/2)})--(1.75,0)--(-1.75,0)--cycle;
+  \draw[ink,line width=1pt] plot[domain=-1.75:1.75,samples=90,variable=\y]
+   (\y,{1.6*exp(-#1*(\y+1)^2/2)});
+  \draw[ink,line width=1pt] plot[domain=-1.75:1.75,samples=90,variable=\y]
+   (\y,{1.6*exp(-#1*(\y-1)^2/2)});
+  \draw[rust,line width=1pt] plot[domain=-1.75:1.75,samples=90,variable=\y]
+   (\y,{1.6*.18*exp(-#1*\y*\y/2)});
+  \draw[axis] (-1.9,0)--(2.05,0) node[right,figlabel,black]{$y$};
+  \foreach \u in {-1,0,1} \draw[black!60] (\u,.05)--(\u,-.05) node[below,figlabel,black]{$\u$};
+  \node[figlabel] at (0,2.15) {#2};}
+ \terms{2}{$s<2N$}
+ \begin{scope}[xshift=4.75cm]\terms{11}{$s>2N$}\end{scope}
+ % the logistic function
+ \begin{scope}[xshift=7.75cm]
+  \draw[axis] (0,0)--(4.5,0) node[right,figlabel,black]{$s$};
+  \draw[axis] (0,0)--(0,2.05);
+  \draw[densely dotted,black!60] (2.1,0)--(2.1,.8)--(0,.8);
+  \draw[densely dotted,black!60] (0,1.6)--(4.2,1.6);
+  \draw[line width=1.1pt] plot[domain=0:4.2,samples=90,variable=\x]
+   (\x,{1.6/(1+exp(5*\x/2.1-5))});
+  \node[left,figlabel] at (0,1.6) {$1$};
+  \node[left,figlabel] at (0,.8) {$\tfrac12$};
+  \node[below,figlabel] at (2.1,-.02) {$2N$};
+  \node[figlabel,ink] at (.95,1.2) {$\pm1$};
+  \node[figlabel,rust] at (3.35,.42) {$0$};
+  \node[figlabel] at (2.1,2.15) {$1/(1+\mathrm e^{s/2-N})$};
+ \end{scope}
+\end{tikzpicture}

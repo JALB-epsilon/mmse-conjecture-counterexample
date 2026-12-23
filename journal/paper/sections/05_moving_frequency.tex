@@ -1,0 +1,244 @@
+\section{The lower bound at a moving frequency}\label{residue}
+
+In this section we prove \eqref{high}. Write
+\[
+ \zeta=\omega+\ii\eta,\qquad\Big|\omega-\frac{N^2}\pi\Big|\le\sk,\quad|\eta|\le\sk,\qquad
+ \lambda=-\frac12-\ii\zeta .
+\]
+All estimates are uniform for these $\zeta$, and $N$ is taken sufficiently large. For
+$\re s>0$ we have
+\begin{equation}\label{modulus}
+ |s^{-\ii\zeta}|=|s|^\eta\,\e^{\omega\arg s},
+\end{equation}
+so moving $s$ below the real axis produces decay. The transform of the packet is the
+Mellin integral
+\begin{equation}\label{mellin}
+ t_N(\zeta)=\int_0^\infty s^{-1-\ii\zeta}\big(G_N+\cE_N\big)(s)\dd s ,
+\end{equation}
+with $G_N,\cE_N$ from \eqref{split}. The logistic factor in the model \eqref{model} has
+its first pole below the real axis at $s=2(N+\log\cosh z)-2\pi\ii$. At $z=0$ the
+argument of this pole is $-\arctan(\pi/N)$, and \eqref{modulus} gives a contribution of
+size $\e^{-N+o(1)}$, up to powers of $N$. With the factor $q_N$ this is the size
+$\e^{-2N}$ claimed in \eqref{high}. The proof has three steps: we reduce to the model on
+a contour starting at $\re s=\frac32N$, shift the contour across the first pole, and
+integrate the residue over $z$. The last step is the delicate one, because the residues
+at different $z$ cancel to a large extent and $\tanh^2z$ vanishes at $z=0$, where the
+main contribution arises.
+
+\subsection{Reduction to the model}
+Put $S_0=\frac32N$ and $\beta=5\pi/S_0$. Let $\Gamma$ be the path that runs vertically
+from $S_0-5\pi\ii$ to $S_0$ and then along the real axis to $+\infty$
+(Figure~\ref{fig:contours}, left). The level $-5\pi$ lies between the
+imaginary parts $-2\pi$ and $-6\pi$ of the first two poles below the real axis. Define
+\[
+ I_N(\zeta)=\int_\Gamma\int_\R\frac{s^\lambda\,\e^{-z^2/(2s)}\tanh^2z}
+ {1+\exp(s/2-N-\log\cosh z)}\dd z\dd s .
+\]
+
+\begin{figure}[t]
+\centering
+\input{figures/12_contours}
+\caption{Left: the contours in $s$. The interval $(0,\frac32N)$ is replaced by the sloping segment, on which the integral
+is negligible, and the vertical part of $\Gamma$. Then $\Gamma$ is moved to $\Gamma'$ across the pole $p(z)$, which is circled and shown for $z=0$. Right: the path in $z$ for the residue integral. The dashed half-line
+is replaced by the solid path, on which the main contribution comes from near $z=0$. The crosses are poles of
+$\tanh^2z$.}
+\label{fig:contours}
+\end{figure}
+
+\begin{lemma}\label{reductionlemma}\lean{jred}
+We have
+\begin{equation}\label{reduction}
+ t_N(\zeta)=\frac{q_N}{\sqrt{2\pi}}\,I_N(\zeta)+O(\poly(N)\e^{-9N/4}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first deform the part of \eqref{mellin} over $(0,S_0)$ below the real axis to gain
+exponential decay from \eqref{modulus}. For large $N$ we have $\beta<c_0$, with $c_0$
+from Lemma~\ref{replace}, so we may replace $(0,S_0)$ by the segment $s=(1-\ii\beta)r$,
+$0<r\le S_0$, followed by the vertical part of $\Gamma$; by Lemma~\ref{replace}, the
+integrand is holomorphic in the region between these paths. Near zero, the proof of
+\eqref{cancel} with fixed supports and with the bounded means of Lemma~\ref{replace}
+gives $|T_N(\log s)|\le C|s|^{m/2}$. An arc of radius $\epsilon$ about the origin
+contributes $O(\epsilon^{m/2+\eta})$, which tends to zero with $\epsilon$ because
+$m/2>\sk$.
+
+On the sloping segment \eqref{modulus} contributes the factor
+\[
+ \exp(-\omega\arctan\beta)=\exp\Big(-\Big(\frac{10}3+o(1)\Big)N\Big).
+\]
+After integration, the remaining factors are at most $\poly(N)$, by the bound
+$|T_N(\log s)|\le C|s|^{m/2}$ near zero and by \eqref{two} with bounded means elsewhere;
+the sloping segment therefore contributes $O(\e^{-3N})$.
+
+On $\Gamma$ we treat $\cE_N$ and $G_N$ separately. The function $\cE_N$ is holomorphic
+near every point $s\ne0$ of the sector $|\im s|\le c_0\re s$, and it is bounded there by
+$C\e^{-|s|/128}$, by \eqref{spacing} with a fixed $\kappa$. We rotate its integral from
+$\Gamma$ to the ray $s=(1-\ii\beta)r$, $r\ge S_0$, which starts at the same point. The
+exponential factor from \eqref{modulus} is the same as on the sloping segment, so the
+$\cE_N$ integral over $\Gamma$ is also $O(\e^{-3N})$. For $G_N$ we apply
+\eqref{replacement} on $\Gamma$, where $S=\re s\ge S_0$ and $\arg s\le0$, so replacing $G_N$
+by $G_N^*$ costs at most $q_N\poly(N)\e^{-S_0}\le\poly(N)\e^{-5N/2}$; inserting
+\eqref{model} then gives \eqref{reduction}.
+\end{proof}
+
+\subsection{Crossing the first pole}
+For real $z$ put $A_z=N+\log\cosh z$ and
+\begin{equation}\label{pole}
+ p(z)=2(A_z-\pi\ii)=2(N+\log\cosh z-\pi\ii).
+\end{equation}
+
+\begin{lemma}\label{polelemma}\lean{jpole}
+We have
+\begin{equation}\label{firstpole}
+ I_N(\zeta)=4\pi\ii\int_\R p(z)^\lambda\,\e^{-z^2/(2p(z))}\tanh^2z\dd z+O(\e^{-1.06N}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first verify that the double integral over $\Gamma\times\R$ converges absolutely, so
+that we may integrate in $s$ first for fixed $z$. On the vertical part of $\Gamma$ the
+denominator is bounded away from zero and the Gaussian factor decays in $z$. On the part along the real axis, the logistic factor is at most $C_N\e^{-s/4}$ where $|z|\le s/4$, and the
+Gaussian factor gives exponential decay in $s$ and $z$ where $|z|\ge s/4$.
+
+Next, for fixed $z$, we shift $\Gamma$ to the half-line
+$\Gamma'=\{x-5\pi\ii:x\ge S_0\}$. The zeros of the denominator are $2A_z+2\pi\ii(2k+1)$,
+$k\in\Z$. Since $2A_z\ge2N>S_0$, exactly one of them, $p(z)$, lies in the half-strip
+$\re s>S_0$, $-5\pi<\im s<0$. At $s=p(z)$ the denominator has derivative
+$\frac12\exp(p(z)/2-A_z)=-\frac12$. Because $\Gamma$ followed by $\Gamma'$ in reverse
+surrounds the half-strip clockwise and the integral over the vertical side at infinity
+vanishes for fixed $z$, the residue theorem yields the main term in \eqref{firstpole}.
+It remains to bound the double integral over $\Gamma'\times\R$.
+
+Let $s=x-5\pi\ii$ with $x\ge S_0$. Then $\exp(s/2-A_z)=-\ii\exp(x/2-A_z)$, so the
+denominator has modulus at least $\max(1,\exp(x/2-A_z))$. As $\log\cosh z\le|z|$, its
+reciprocal is at most
+\[
+ \exp\big(-0.3\,(x/2-N-|z|)\big).
+\]
+For large $N$ we have $\omega\arctan(5\pi/x)\ge4.9N^2/x$ and $\re(1/(2s))\ge0.49/x$. The
+power $|s|^{\eta-1/2}$ is at most $C\e^{x/1000}$. Altogether the logarithm of the
+modulus of the integrand is at most
+\[
+ C+\frac x{1000}-\frac{4.9N^2}x-\frac{0.49z^2}x-0.3\Big(\frac x2-N-|z|\Big).
+\]
+To extract an integrable decay factor, we add $(x+|z|)/1000$ and maximize over $|z|$;
+since $(0.301)^2/(4\cdot0.49)<0.0463$, the result is at most
+\[
+ C+0.3N-\frac{4.9N^2}x-0.1017x\le C+0.3N-2\sqrt{4.9\cdot0.1017}\,N\le C-1.06N,
+\]
+by the inequality between the arithmetic and geometric means. The integrand is thus
+bounded by $C\e^{-1.06N}\e^{-(x+|z|)/1000}$, and the integral over $\Gamma'\times\R$ is
+$O(\e^{-1.06N})$.
+\end{proof}
+
+\subsection{The residue integral}\label{residuecomparison}
+Let $f_N(z)$ be the integrand in \eqref{firstpole}.
+
+\begin{remark}\label{size}\lean{magnitude}
+The integral of $f_N$ cannot be estimated from below without using cancellation. For
+$N\le z\le N+1$ we have $p(z)=4N-2\pi\ii+O(1)$ with a real error term, so
+\[
+ \frac{\log|f_N(z)|}N=\frac{\omega\arg p(z)}N-\frac1N\re\frac{z^2}{2p(z)}+o(1)\longrightarrow
+ -\frac12-\frac18=-\frac58 .
+\]
+Thus $\int|f_N|$ is at least $\e^{-(5/8+o(1))N}$, while the integral of $f_N$ will turn
+out to have size $\e^{-N}$ up to powers of $N$.
+\end{remark}
+
+\begin{lemma}\label{residuelemma}\lean{residue}
+Let $p_0=p(0)=2(N-\pi\ii)$. As $N\to\infty$, uniformly in $\zeta$,
+\begin{equation}\label{limit}
+ \frac{N^{3/2}}{p_0^\lambda}\,I_N(\zeta)\longrightarrow
+ 8\pi\ii(1-\ii)^3\int_0^\infty v^2\e^{-v^2/\pi}\dd v=4\pi^3(1-\ii).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The new path.} Since $f_N$ is even, we integrate over $z>0$
+and double the result. We extend $\log\cosh z$ to complex $z$ by
+\[
+ \mathcal L(z)=z+\log\frac{1+\e^{-2z}}2 ,
+\]
+which is holomorphic for $\re z>0$ and near $0$, and we put
+$p(z)=2(N+\mathcal L(z)-\pi\ii)$. We deform the half-line $(0,\infty)$ into the segment $z=(1-\ii)r$,
+$0\le r\le2\pi$, followed by the half-line $z=r-2\pi\ii$, $r\ge2\pi$ (Figure~\ref{fig:contours}, right). On this half-line the imaginary part of $p(z)$ is $-6\pi$ instead of $-2\pi$. Together with the Gaussian factor this makes the integrand exponentially smaller than $\e^{-N}$, and only a neighborhood of $z=0$ will contribute to the limit. In the region between the old and the new path
+$\tanh^2z$ is holomorphic, because its poles are on the imaginary axis at distance at
+least $\pi/2$ from $0$. Moreover, $\re p(z)>0$ on this region for large $N$ because
+$\re\mathcal L$ is bounded below there, so $f_N$ is holomorphic between the two paths.
+On the vertical segment $z=R+\ii v$, $-2\pi\le v\le0$, we have $p(z)=2R+O_N(1)$ and
+$\re(z^2/(2p(z)))=R/4+O_N(1)$, so the integral over this segment vanishes as
+$R\to\infty$.
+
+\emph{The half-line.} We next show that the horizontal half-line contributes
+$O(\e^{-1.1N})$. For $z=r-2\pi\ii$ with $r\ge2\pi$ we have
+$\mathcal L(z)=\log\cosh r-2\pi\ii$, and therefore $p(z)=2(A-3\pi\ii)$ with
+$A=N+\log\cosh r$ and $N\le A\le N+r$. A computation gives
+\[
+ \re\frac{z^2}{2p(z)}=\frac{(r^2-4\pi^2)A+12\pi^2r}{4(A^2+9\pi^2)}\ge\frac{0.24\,r^2}{N+r}-1,
+\]
+and
+\[
+ \omega\arg p(z)=-\omega\arctan\frac{3\pi}A\le-\frac{2.9N^2}{N+r}.
+\]
+With $r=uN$ the sum of the two exponents is at most $1-N(2.9+0.24u^2)/(1+u)$. For
+$u\ge0$,
+\[
+ 2.9+0.24u^2-(1+u)(1.2+0.02u)=0.22u^2-1.22u+1.7>0,
+\]
+since the discriminant $1.22^2-4\cdot0.22\cdot1.7$ is negative. The exponent is
+therefore at most $1-1.2N-0.02r$. Since $|\tanh^2z|\le1$ and $|p(z)|^{\eta-1/2}$ is at
+most a power of $N+r$, the half-line contributes $O(\e^{-1.1N})$ to the integral.
+
+\emph{The segment.} To obtain Gaussian decay along the segment, we first show that
+$\im\mathcal L((1-\ii)r)<0$ for $0<r\le2\pi$. Indeed,
+$\im\mathcal L((1-\ii)r)=-r+\arg(1+\e^{-2(1-\ii)r})$, where the argument lies in
+$(-\frac\pi2,\frac\pi2)$, which settles the case $r\ge\frac\pi2$. If $0<r<\frac\pi2$,
+then
+\[
+ \im\cosh((1-\ii)r)=-\sinh r\sin r<0,
+\]
+and $\mathcal L((1-\ii)r)$ is the logarithm of $\cosh((1-\ii)r)$ that is continuous in
+$r$ and vanishes at $r=0$, so its imaginary part lies in $(-\pi,0)$. Since
+$\mathcal L(z)=z^2/2+O(z^4)$ near zero, the function $\ell(r)=\mathcal L((1-\ii)r)/r^2$,
+with $\ell(0)=-\ii$, is continuous on $[0,2\pi]$ with negative imaginary part.
+
+Put $w=\mathcal L((1-\ii)r)/(N-\pi\ii)$, which tends to zero uniformly in $r$. Then
+$p((1-\ii)r)=p_0(1+w)$ and
+\[
+ \frac\lambda{Nr^2}\log\frac{p((1-\ii)r)}{p_0}
+ =\frac{\lambda}{N(N-\pi\ii)}\,\ell(r)\,\frac{\log(1+w)}w
+ \longrightarrow-\frac\ii\pi\,\ell(r)
+\]
+uniformly on $[0,2\pi]$ because $\lambda=-\ii N^2/\pi+O(1)$, where the quotients are extended
+continuously to $r=0$ and $w=0$. The real part of the limit
+is $\im\ell(r)/\pi$, which is bounded above by a negative constant. Consequently
+\[
+ \bigg|\frac{p((1-\ii)r)^\lambda}{p_0^\lambda}\bigg|\le\e^{-cNr^2}\qquad(0\le r\le2\pi)
+\]
+for large $N$. On the segment we also have $\e^{-z^2/(2p(z))}=1+O(1/N)$ and
+$|\tanh^2z|\le Cr^2$, with $\tanh^2z=z^2+O(z^4)$ and $z^2=(1-\ii)^2r^2$. Substituting
+$r=v/\sqrt N$ and applying dominated convergence gives
+\[
+ \frac{N^{3/2}}{p_0^\lambda}\int_{\text{segment}}f_N(z)\dd z\longrightarrow
+ (1-\ii)^3\int_0^\infty v^2\exp\Big(-\frac\ii\pi\,\ell(0)\,v^2\Big)\dd v=
+ (1-\ii)^3\int_0^\infty v^2\e^{-v^2/\pi}\dd v .
+\]
+The last integral is $\pi^2/4$.
+
+\emph{Conclusion.} By \eqref{modulus},
+\begin{equation}\label{p0}
+ |p_0^\lambda|=|p_0|^{\eta-1/2}\exp\Big(-\omega\arctan\frac\pi N\Big)\ge N^{-C}\e^{-N}.
+\end{equation}
+The error terms in \eqref{firstpole} and on the half-line are negligible in comparison. Doubling the contribution of the segment and multiplying by $4\pi\ii$
+gives \eqref{limit}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{nonvanish}\ref{nv1}]
+By \eqref{limit} and \eqref{p0}, $|I_N(\zeta)|\ge N^{-C}\e^{-N}$ for large $N$. Since
+$q_N=(2/m)\e^{-N}$, the main term in \eqref{reduction} has modulus at least
+$N^{-C}\e^{-2N}$, and the error term $O(\poly(N)\e^{-9N/4})$ is smaller.
+\end{proof}
+
+Since $T_N$ is real, $t_N(-\bar\zeta)=\overline{t_N(\zeta)}$. Hence \eqref{high} holds
+also on the rectangle of the same size centered at $-N^2/\pi$.
