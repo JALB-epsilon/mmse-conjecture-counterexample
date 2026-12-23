@@ -1,18 +1,15 @@
 \begin{abstract}
-We disprove the minimum mean-square error (MMSE) conjecture of Guo, Wu, Shamai and Verd\'u. Let $X$ be a centered real
-random variable of finite variance, observed as $\sqrt{s}\,X+Z$, where the noise $Z$ is
-standard Gaussian and independent of $X$. The conjecture states that the MMSE in estimating $X$ from this observation, as a function of the
-signal-to-noise ratio $s\ge0$, determines the law of $X$ up to reflection. We construct
-two centered, purely atomic laws of variance one that have the same MMSE function, although
-they are neither equal nor reflections of each other. Equivalently, the heat
-flows started from the two laws have the same differential entropy at every positive time. The construction proceeds across
-scales: at each scale, small groups of atoms placed in both laws nearly cancel the
-remaining difference of the MMSE functions, as one wave cancels another. Since equality of
-the MMSE functions is preserved when both laws are convolved with the same centered
-Gaussian and rescaled, we also obtain smooth counterexamples arbitrarily close to
-the standard Gaussian law in total variation, with positive densities that extend to entire
-functions. In contrast, we prove that if one law has finite support and the other has compact
-support, then equality of the MMSE functions on any infinite set of positive $s$ already
-implies that the laws agree up to translation and reflection. For equality at all large $s$ this follows from
-earlier results of Badalov; our proof is different. All results have been formally verified in Lean~4.
+Let $X$ be a centered real random variable of finite variance, observed as ${\sqrt{s}\,X+Z}$, where the noise $Z$
+is standard Gaussian and independent of $X$. Guo, Wu, Shamai and Verd\'u conjectured that the minimum mean-square
+error (MMSE) in estimating $X$ from this observation, as a function of the signal-to-noise ratio $s\ge0$,
+determines the law of $X$ up to reflection. We disprove this conjecture by constructing two centered, purely atomic
+laws of variance one that have the same MMSE function, although they are neither equal nor reflections of each other.
+Equivalently, the heat flows started from the two laws have the same differential entropy at every positive time. The
+construction proceeds across scales: at each scale, groups of atoms of small total mass are added to two measures and nearly cancel the
+remaining difference between their MMSE functions, as one wave cancels another. By Gaussian smoothing we also obtain
+counterexamples arbitrarily close to the standard Gaussian law in total variation, with positive densities that extend
+to entire functions. In the opposite direction, we prove that a law of finite support is determined, up to
+translation and reflection, among all compactly supported laws by the values of its MMSE function on any
+infinite subset of $(0,\infty)$. This strengthens earlier results of Koide and Badalov, and the main steps of the
+proof are different. All numbered results have been formally verified in Lean~4.
 \end{abstract}

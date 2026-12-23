@@ -95,8 +95,7 @@ Since $1/W$ is integrable, Fourier inversion gives for continuous $f$
 \begin{equation}\label{supnorm}
  \|f\|_\infty\le C\|f\|_\G .
 \end{equation}
-The choice of $W$ was explained in Section~\ref{origin}. It will reappear in
-\eqref{weightloss}.
+The weight $W$ was motivated in Section~\ref{origin}, and it is used again in \eqref{weightloss}.
 
 \subsection{Denominators in a sector}
 We shall bound $\|\cdot\|_\G$ by moving the line of integration in the Fourier integral.
@@ -110,10 +109,11 @@ support such that $|P|\le2$ and every atom of $P$ has mass at least $\e^{-\kappa
 \]
 Throughout, $S$ and $T$ denote the real and imaginary parts of $s$. We write
 $\poly(\kappa)$ for a quantity bounded by $C(1+\kappa)^C$. The angle of $\cS_\kappa$ is
-almost as large as possible (Figure~\ref{fig:sector}): for $P\in\cP_\kappa$ and $y\in\R$, let $d$ be the distance from $y$ to the nearest site. The term of this site in $D_P$ has modulus at least $\e^{-\kappa-Sd^2/2}$. The terms at least as large as
-this bound have arguments in an interval of length at most $(\kappa+\log2)|T|/S$. The denominator
-can vanish only if the arguments of its terms spread over an interval of length at least $\pi$, and
-two suitable atoms do cancel for a value of $|T|/S$ close to $\pi/\kappa$.
+almost as large as possible (Figure~\ref{fig:sector}). To see this, let $P\in\cP_\kappa$ and $y\in\R$, and let $d$ be the distance from $y$ to the
+nearest site. The term of this site in $D_P$ has modulus at least $\e^{-\kappa-Sd^2/2}$. The terms whose modulus is at least
+this bound have arguments in an interval of length at most $(\kappa+\log2)|T|/S$, so they cannot cancel one another if this
+length is less than $\pi$. The summand $10\log\kappa$ leaves room for slightly smaller terms, and the remaining ones are too
+small to matter (Lemma~\ref{denominators}). Conversely, two suitable atoms do cancel for a value of $|T|/S$ close to $\pi/\kappa$.
 
 \begin{figure}[t]
 \centering
@@ -147,9 +147,9 @@ Let $d=\dist(y,\supp P)$ and $E_u=S((y-u)^2-d^2)/2\ge0$ for $u\in\supp P$. Then
 The terms with $E_u\le\kappa+5\log\kappa$ have arguments in an interval with endpoint
 $0$ and length at most $\pi(\kappa+5\log\kappa)/(\kappa+10\log\kappa)$, which is less
 than $\pi$ by at least $c\kappa^{-1}\log\kappa$. Projection onto the bisector of the
-corresponding sector retains at least the fraction $c\kappa^{-1}\log\kappa$ of their
-total modulus, which is at least $\e^{-\kappa}$ because a nearest site has $E_u=0$.
-Since the remaining terms have total modulus at most $2\e^{-\kappa}\kappa^{-5}$, the
+corresponding sector retains at least the fraction $c\kappa^{-1}\log\kappa$ of the sum of
+their moduli, which is at least $\e^{-\kappa}$ because a nearest site has $E_u=0$.
+Since the moduli of the remaining terms sum to at most $2\e^{-\kappa}\kappa^{-5}$, the
 lower bound \eqref{guard} follows for large $\kappa$.
 
 To bound $|m_P-y|$, consider the probability weights proportional to

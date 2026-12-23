@@ -1,7 +1,8 @@
 \section{From agreement at zero to equality}\label{transfersec}
 
 We prove Theorem~\ref{propagation} and complete the proof of Theorem~\ref{finite}. For a
-law with infinite support we cannot isolate residues of two extreme atoms. Instead we
+law with infinite support there need not be two extreme atoms that dominate the integrand as $s\to-\infty$, so the argument of
+Section~\ref{reconstruction} is not available. Instead we
 use the primitive of Lemma~\ref{constants} on intervals $[-R,R]$ of the real axis and
 let $R\to\infty$.
 
@@ -64,9 +65,8 @@ $s$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{propagation}}
-Let $A$ and $B$ be the laws of $X$ and $Y$, let $F$ be defined by the formula \eqref{Fdef}, also
-for Gaussian mixtures, and suppose first that the MMSE functions agree to infinite order at zero. By
-Lemma~\ref{growth} with $a=0$ there are $d>0$ and $C_0,\beta_0>0$ such that $F$ is
+Let $A$ and $B$ be the laws of $X$ and $Y$, let $F$ be defined by the formula \eqref{Fdef}, which we now use for Gaussian mixtures as well, and suppose first that the MMSE functions agree to infinite order at zero. By
+Lemma~\ref{growth} with $a=0$ there are a radius $d>0$ and constants $C_0,\beta_0>0$ such that $F$ is
 holomorphic near the points $(s,z)$ with $|s|\le d$ and $z\in\R$, and
 \begin{equation}\label{Fbound}
  |F(s,z)|\le C_0\,\e^{\beta_0z^2}\qquad(|s|\le d,\ z\in\R).
@@ -88,8 +88,8 @@ $R>0$ and for $0<|s|\le d$ consider (Figure~\ref{fig:disc})
 \centering
 \input{figures/16_disc}
 \caption{The discs in the proof of Theorem~\ref{propagation} (not to scale). The power series
-for $J_R$ removes the singularity at $0$. For this it suffices that our estimates give its
-convergence on a small disc, which may shrink as $R$ grows. The maximum principle then carries the bound from the circle
+for $J_R$ removes the singularity at $0$. It is enough to know that this series converges on some
+small disc, which may shrink as $R$ grows. The maximum principle then carries the bound from the circle
 $|s|=d/2$, which does not depend on $R$, to small $s>0$.}
 \label{fig:disc}
 \end{figure}

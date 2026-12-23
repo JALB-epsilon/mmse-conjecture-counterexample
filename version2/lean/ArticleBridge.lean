@@ -1,4 +1,4 @@
-import JournalRisk
+import ArticleRisk
 import UContinuity
 
 /-! # Lemma 2.1(iv), and the comparison of the risk with the MMSE -/
@@ -6,7 +6,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped Real Topology
 
-namespace Journal
+namespace Article
 
 /-- The error `M_P = |P| M_{P/|P|}` of a finite positive measure. -/
 def M (P : Measure ℝ) (s : ℝ) : ℝ := P.real univ * MMSE.mmse ((P univ)⁻¹ • P) s
@@ -86,4 +86,4 @@ theorem M_zero (hP : P ≠ 0) (hi : Integrable (fun x : ℝ => x ^ 2) P) :
 #print axioms B_eq
 #print axioms M_continuous
 #print axioms M_zero
-end Journal
+end Article

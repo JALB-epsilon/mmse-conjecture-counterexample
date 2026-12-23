@@ -2,15 +2,13 @@
 
 This is the second version of the article, with the Lean proofs written for it. The first version is [arXiv:2612.27963v1](https://arxiv.org/abs/2612.27963v1), identical to the release [manuscript-2026-12-16-r5](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-16-r5). The main theorems are the same. The exposition is new, and every numbered statement has a formal proof in Lean 4.
 
-In the release `manuscript-2026-12-23-r6`, to which the links in the article lead, this folder is called `journal/`. The article and the Lean files are the same.
-
 ## Files
 
 | Path | Content |
 |---|---|
 | `paper/` | Main file with title, author and the list of sections, and the PDF |
 | `paper/preamble.tex` | Packages, theorem environments, notation and figure styles |
-| `paper/lean_links.tex` | Targets of the links to the Lean declarations: file, line and name in the release `manuscript-2026-12-23-r6` |
+| `paper/lean_links.tex` | Targets of the links to the Lean declarations: file, line and name in the release `manuscript-2026-12-23-r7` |
 | `paper/sections/00_abstract.tex` | Abstract |
 | `paper/sections/01_…` to `12_…` | Sections 1 to 12. The file number is the section number |
 | `paper/sections/13_declarations.tex`, `14_references.tex` | Statements and references |
@@ -48,20 +46,20 @@ Every theorem, proposition, lemma, corollary and remark of the article has a for
 
 | File | Statements |
 |---|---|
-| `JournalRisk.lean` | Lemma 2.1(i)–(iii), Remark 2.5 |
-| `JournalBridge.lean` | Formula (2.2), Lemma 2.1(iv) |
-| `JournalShift.lean` | Lemma 2.6 |
-| `JournalSteps.lean` | Proposition 3.2, Lemma 5.2, hypothesis of Remark 10.2 |
-| `JournalStep.lean` | Proposition 3.3 |
-| `JournalNoise.lean`, `JournalDimension.lean`, `JournalEntropy.lean` | Remark 3.5 |
-| `JournalParts.lean` | Lemmas 4.3, 6.3 and 6.4, Proposition 9.3 |
-| `JournalFourier.lean` | Lemmas 4.1(ii), 5.1 and 6.1 |
-| `JournalPrimitive.lean` | Lemma 7.1 |
-| `JournalMixture.lean` | Lemma 10.1 for Gaussian mixtures |
-| `JournalCircle.lean` | Lemma 8.1 |
-| `JournalTransfer.lean` | Theorem 1.4 for every s ≥ 0, Remark 10.2 for bounded sets of samples |
-| `JournalSlow.lean` | Lemma 10.3 |
-| `LocalContour.lean` | Unchanged copy of `verification/full/LocalContour.lean`, imported by `JournalPrimitive.lean` |
+| `ArticleRisk.lean` | Lemma 2.1(i)–(iii), Remark 2.5 |
+| `ArticleBridge.lean` | Formula (2.2), Lemma 2.1(iv) |
+| `ArticleShift.lean` | Lemma 2.6 |
+| `ArticleSteps.lean` | Proposition 3.2, Lemma 5.2, hypothesis of Remark 10.2 |
+| `ArticleStep.lean` | Proposition 3.3 |
+| `ArticleNoise.lean`, `ArticleDimension.lean`, `ArticleEntropy.lean` | Remark 3.5 |
+| `ArticleParts.lean` | Lemmas 4.3, 6.3 and 6.4, Proposition 9.3 |
+| `ArticleFourier.lean` | Lemmas 4.1(ii), 5.1 and 6.1 |
+| `ArticlePrimitive.lean` | Lemma 7.1 |
+| `ArticleMixture.lean` | Lemma 10.1 for Gaussian mixtures |
+| `ArticleCircle.lean` | Lemma 8.1 |
+| `ArticleTransfer.lean` | Theorem 1.4 for every s ≥ 0, Remark 10.2 for bounded sets of samples |
+| `ArticleSlow.lean` | Lemma 10.3 |
+| `LocalContour.lean` | Unchanged copy of `verification/full/LocalContour.lean`, imported by `ArticlePrimitive.lean` |
 
 ```sh
 cd lean && lake exe cache get && lake build

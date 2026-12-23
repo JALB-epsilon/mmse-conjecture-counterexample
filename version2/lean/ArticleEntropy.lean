@@ -1,4 +1,4 @@
-import JournalDimension
+import ArticleDimension
 import VEEquality
 
 /-! # The last statement of Remark 3.5
@@ -7,8 +7,8 @@ If two laws on the line with finite second moments have the same MMSE, then the 
 from the laws of `(X,0,…,0)` and `(Y,0,…,0)` have the same entropy at every positive time. -/
 noncomputable section
 open MeasureTheory ProbabilityTheory
-namespace MMSE.Journal
-open _root_.Journal
+namespace MMSE.Article
+open _root_.Article
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {t : ℝ}
 
@@ -47,4 +47,4 @@ theorem vector_entropy_eq (k : ℕ) (hi : Integrable (fun x : ℝ => x^2) μ)
     vector_entropy ν ht (line_mass ν ht).1 (line_mass ν ht).2 (Heat.entropy_integrable hj ht), e]
 
 #print axioms vector_entropy_eq
-end MMSE.Journal
+end MMSE.Article

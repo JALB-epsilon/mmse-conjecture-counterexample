@@ -10,7 +10,7 @@
 
 **Lean library:** [sources](lean/) · [Conjecture](verification/translation/PublishedQuestion.lean) · [Disproof](verification/translation/PublishedVerdict.lean) · [Counterexamples](lean/UCounterexample.lean) · [Verification](verification/README.md) · [History](HISTORY.md)
 
-**Current release: [manuscript-2026-12-23-r6](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r6).** It contains version 2 of [arXiv:2612.27963](https://arxiv.org/abs/2612.27963). Every numbered statement of the article has a formal proof, and the links in its margin lead to this release.
+**Current release: [manuscript-2026-12-23-r7](https://github.com/JALB-epsilon/mmse-conjecture-counterexample/tree/manuscript-2026-12-23-r7).** It contains version 2 of [arXiv:2612.27963](https://arxiv.org/abs/2612.27963). Every numbered statement of the article has a formal proof, and the links in its margin lead to this release.
 
 The Lean library and the files of the first version (arXiv version 1) are unchanged. Earlier releases are listed in the [history](HISTORY.md). The description below follows the numbering of the first version, and the [guide](version2/README.md#correspondence-of-numbered-results) compares the two.
 

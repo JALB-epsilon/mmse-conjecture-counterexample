@@ -3,7 +3,7 @@ message: >-
   Please cite this repository when using its Lean formalization or verification
   tools. The accompanying manuscript gives the mathematical arguments.
 type: software
-version: "manuscript-2026-12-23-r6"
+version: "manuscript-2026-12-23-r7"
 title: "A counterexample to the MMSE conjecture"
 authors:
   - family-names: Lara Benitez

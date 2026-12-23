@@ -1,6 +1,6 @@
 import Export
 
-/- Enumerate every declaration of the journal modules. Keep numeric
+/- Enumerate every declaration of the article modules. Keep numeric
    components of private names distinct from decimal strings. The exporter
    writes proof objects to stdout. The inventory goes to a separate file. -/
 open Lean

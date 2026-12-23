@@ -9,7 +9,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Set
 open scoped RealInnerProductSpace
 
-namespace Journal
+namespace Article
 
 /-- An observation that is independent of the input and of the first observation is useless. -/
 theorem condExp_extra {Ω β : Type*} [MeasurableSpace Ω] [MeasurableSpace β] {P : Measure Ω}
@@ -138,4 +138,4 @@ theorem congruent_of_isometry {E : Type*} [NormedAddCommGroup E] [InnerProductSp
 
 #print axioms condExp_extra
 #print axioms congruent_of_isometry
-end Journal
+end Article

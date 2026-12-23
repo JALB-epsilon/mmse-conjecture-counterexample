@@ -13,9 +13,8 @@ isometries of the line commute with the heat flow and preserve entropy,
 \eqref{entropyfunction} can at best determine $\mu$ up to an isometry. We call two laws
 \emph{congruent} if one is obtained from the other by a translation, a reflection or both,
 that is, if it is the image of the other under a map $x\mapsto b+\eta x$ with $b\in\R$ and
-$\eta\in\{-1,1\}$, and \emph{incongruent} otherwise. If both laws have mean zero, then
-$b=0$, so they are congruent exactly when they are equal or reflections of each other about
-$0$. We show that two incongruent laws can have the same entropy at every positive time, but
+$\eta\in\{-1,1\}$, and \emph{incongruent} otherwise. A congruence between two laws of mean zero has $b=0$, so such laws are congruent exactly when they are equal or
+reflections of each other about $0$. We show that two incongruent laws can have the same entropy at every positive time, but
 that this cannot happen if one of them has finite support and the other has compact support.
 
 The question was first posed in information theory in an equivalent form. Let $X$ have
@@ -62,8 +61,9 @@ finite support \cite{koide,badalov}, as well as in several other classes recalle
 Section~\ref{sec:related}.
 
 \lean{disproof}None of these facts excludes two incongruent laws with the same MMSE function, and we show
-that such laws exist (Figure~\ref{fig:conjecture}). The conjecture is therefore false, with counterexamples
-arbitrarily close to the standard Gaussian.
+that such laws exist (Figure~\ref{fig:conjecture}). The conjecture is therefore false, and there are even counterexamples
+arbitrarily close to the standard Gaussian. The word \textsf{Lean} in the margin links a statement to its formal
+proof (Section~\ref{formal}).
 
 \subsection{Results}
 
@@ -72,8 +72,8 @@ There are random variables $X$ and $Y$ of mean zero and variance one such that
 \[
  M_X(s)=M_Y(s)\qquad\text{for every } s\ge0 ,
 \]
-although the two laws are incongruent: $X$ has neither the law of $Y$ nor the law of $-Y$. In
-particular, Conjecture~\ref{conj} is false. Both laws are carried by countable subsets of $\R$.
+although the two laws are incongruent: $X$ has neither the law of $Y$ nor the law of $-Y$. Both
+laws are carried by countable subsets of $\R$. In particular, Conjecture~\ref{conj} is false.
 
 For the same pair, let $G$ be a standard Gaussian independent of $(X,Y)$ and, for every
 $0<t<1$, put
@@ -95,14 +95,15 @@ incongruent laws that the MMSE does not distinguish (Figure~\ref{fig:smoothing})
 $X$, $Y$, $X_t$ and $Y_t$ have heavy tails, and all their absolute moments of order $p\ge8000$ are
 infinite (Remark~\ref{highmoments}).
 
-In contrast, our second result shows that a finitely supported law is determined by very
-little information, even against an arbitrary compactly supported competitor. For two finitely supported laws,
-Koide \cite{koide} and Badalov \cite{badalov} had proved identification from the behavior of the MMSE at zero, and
+In contrast, our second result shows that a finitely supported law is determined, up to translation and
+reflection, among all compactly supported laws by the values of its MMSE function on any infinite subset of $(0,\infty)$. For two finitely supported laws,
+Koide \cite[Theorem~4.5]{koide} and Badalov \cite[Theorem~1]{badalov} had proved identification from the behavior of the MMSE at zero, and
 Badalov also from equality for all large $s$; by \cite[Theorem~2]{badalovtail}, the last result extends to a second law
-with any compact support. We give a different proof (Section~\ref{sec:related}), which also covers
-arbitrary infinite sets of values and, for a second law with any compact support, the behavior at zero. In this
-generality the theorem is new. It includes the earlier statements for two finitely supported laws, and since our proof
-is formally verified, they are now verified as well. We know of no previous formal proof of an identification result for the MMSE.
+with any compact support. We give a proof whose main steps are different (Section~\ref{sec:related}). It also covers
+arbitrary infinite sets of values and, for a second law with any compact support, the behavior at zero, and in this
+generality the theorem is new. It includes these earlier
+identification results, with the hypothesis at zero in the form~\ref{fin4} below, and since our proof is formally verified, they are
+now formally verified as well. We know of no previous formal proof of a result of this kind.
 
 \begin{theorem}[Finite support]\label{finite}\lean{finite}
 Let $X$ have finite support and let $Y$ have compact support in $\R$. Let
@@ -203,13 +204,11 @@ between the moments of $X$ and $Y$. Partial answers are recalled in Section~\ref
 \subsection{Idea of the construction}\label{origin}
 The intuition for the construction comes from geophysics. Seismic waves of small amplitude
 superpose when they meet, as all linear waves do, and a wave is canceled by another of
-the same shape and opposite sign. This is the picture we transfer, by
-analogy, to our setting, where the difference of two MMSE functions, multiplied by $s$ and viewed as a function of
+the same shape and opposite sign. We transfer this picture to our setting, where the difference of two MMSE functions, multiplied by $s$ and viewed as a function of
 $\log s$, plays the role of the wave. By adding new atoms to the two laws we produce a
-second wave that nearly cancels it, so that only a much smaller wave remains, and this
+second wave that nearly cancels the first, so that only a much smaller wave remains, and this
 remainder is reduced in the same way at the next step (Figure~\ref{fig:waves}). In the limit
-the two MMSE functions agree, while the two laws are still different, because their largest
-atoms have different masses and are never changed.
+the two MMSE functions agree, while the two laws are incongruent, because their largest atoms have different masses and are never changed.
 
 \begin{figure}[t]
 \centering
@@ -222,46 +221,45 @@ functions of $\log s$, and one step replaces a bound $\e^{-L}$ for a norm of thi
 \label{fig:waves}
 \end{figure}
 
-The main idea of the proof, to cancel a discrepancy iteratively across scales, comes from
+The main idea that turns this picture into a proof, to cancel a discrepancy iteratively across scales, comes from
 our earlier work on another uniqueness question, about absolute moments. Braverman, Mallows
 and Shepp proved that the identities
 $\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}$, $n\ge1$, for i.i.d.\ variables $X_i$ characterize the
 standard Gaussian among symmetric laws \cite[Theorem~2.1]{bms}, and asked whether the
 assumption of symmetry can be dropped \cite[p.~245]{bms}. In \cite{bmsgauss} we showed that
-it cannot, by constructing an asymmetric atomic law that satisfies all these identities. The
-construction cancels errors with corrections of both signs, while the mass of every atom
-stays positive. There a single law is compared with the
-Gaussian. Without symmetry its characteristic function can take nonreal values, whose powers
-oscillate and thus supply both signs.
+it cannot, by constructing an asymmetric atomic law that satisfies all these identities. That construction compares a single law with the Gaussian and cancels errors with corrections of both signs, while the
+mass of every atom stays positive. Without symmetry the characteristic function of this law can take nonreal values, whose
+powers oscillate and thus supply both signs.
 
 For the MMSE two new difficulties arise. The first is that neither law can be
-Gaussian, so there is no natural fixed law to compare with. We modify both laws, and the new wave may need either sign although all atoms
-have positive mass. We obtain both signs by interchanging groups of atoms between the two laws. The
-second is that the MMSE is not linear in the law, so there is no exact superposition, and for
+Gaussian, so there is no natural fixed law to compare with. We therefore modify both laws, and although all atoms
+have positive mass, we obtain waves of either sign by interchanging groups of atoms between the two laws. The
+second difficulty is that the MMSE is not linear in the law, so there is no exact superposition, and for
 this reason we place the new atoms far from the old ones.
 
 To see how atoms produce waves, we set $s=\e^x$ and work with the \emph{profile}
 \[
  b_X(x)=\e^xM_X(\e^x)\qquad(x\in\R).
 \]
-For a finite positive measure $P$ of mass $|P|>0$, we let $M_P$ and $b_P$ be $|P|$ times the MMSE function and the
+For a finite positive measure $P$ of mass $|P|>0$ with finite second moment, we let $M_P$ and $b_P$ be $|P|$ times the MMSE function and the
 profile of the probability law $P/|P|$. The profile has two elementary properties. First, dilation of $X$ becomes translation of its
 profile, since $b_{aX}(x)=b_X(x+2\log a)$ for $a>0$. Second, if a measure consists of
 groups of atoms at mutual distance at least $\Lambda$ and $s\Lambda^2$ is large, then the observation almost always reveals which group $X$ belongs to, and
 the profile of the measure is close to the sum of the profiles of the groups. In this range profiles of distant groups superpose approximately, like
-waves, although the MMSE is not linear. For smaller $s$ we use instead that the groups added to the two laws have the same moments up to a high order.
+waves, although the MMSE is not linear. For smaller $s$ the distance between the groups alone no longer guarantees
+this, and we use in addition that the groups added to the two laws have the same moments up to a high order.
 
 One step of the construction is as follows. Suppose that the largest atoms of $P$ and
 $Q$ have different masses and that the profiles differ by a small function $f=b_P-b_Q$. Given two
-auxiliary laws $A^+$ and $A^-$, place a dilated copy of $A^+$ with mass $w$ far away in
-$P$, and an identically dilated copy of $A^-$ with the same mass in $Q$. This adds to $f$
+auxiliary laws $A^+$ and $A^-$, add to $P$ a dilated copy of $A^+$ of mass $w$, placed far from the existing atoms, and
+add to $Q$ a copy of $A^-$ of the same mass, dilated and placed in the same way. This adds to $f$
 approximately the wave
 \[
  w\,(b_{A^+}-b_{A^-})(\,\cdot-v),
 \]
 where $v$ is determined by the dilation. Interchanging the two copies reverses its sign
 (Figure~\ref{fig:swap}). Dilation thus moves a wave, the mass $w$ sets its size, and the
-interchange sets its sign, so that positive measures can approximately realize any finite
+interchange sets its sign, so that by adding positive measures to $P$ and $Q$ we can change $f$ by approximately any finite
 linear combination of translates of $b_{A^+}-b_{A^-}$ with real coefficients. If such a
 combination approximates $-f$, then the profiles of the enlarged measures are much closer
 than those of $P$ and $Q$, while the largest atoms remain unchanged because all the new atoms
@@ -292,8 +290,8 @@ How large the transform can be is governed by the analyticity of the profile. Le
 finitely supported measure of mass at most two whose atoms all have mass at least $\e^{-\kappa}$.
 Then $M_P$ extends holomorphically to the sector $|\arg s|\le\pi/(\kappa+O(\log\kappa))$, because in that sector
 the Gaussian terms in the density of the observation cannot cancel. In the variable $x=\log s$, the profile
-$b_P$ is therefore holomorphic in a strip of half-width about $\pi/\kappa$. Take two
-such measures, with $\kappa=N$, that differ by a perturbation of mass comparable to $\e^{-N}$. The Fourier transform of the difference of their profiles then
+$b_P$ is therefore holomorphic in a strip of half-width about $\pi/\kappa$. In Section~\ref{packets} we construct pairs of
+such measures, with $\kappa=N+O(1)$, that differ by a perturbation of mass comparable to $\e^{-N}$. The Fourier transform of the difference of their profiles
 has size at most about
 \[
  \exp\Big(-N-\frac{\pi|\omega|}{N}\Big)
@@ -330,8 +328,9 @@ $s<2N$, and from the new atom when $s>2N$. The transition between these regimes 
  \frac1{1+\e^{s/2-N}} ,
 \]
 whose poles nearest to the real axis lie at $2N\pm2\pi\ii$. In the variable $s=\e^x$,
-the Fourier transform of the profile is a Mellin transform, and for the logistic function its size is
-given by the residue at $2N-2\pi\ii$, where
+the Fourier transform of the profile is a Mellin transform. For the logistic function and a frequency $\omega>0$, moving the
+contour of integration below the real axis crosses the pole $2N-2\pi\ii$, where the factor $s^{-\ii\omega}$ of the Mellin
+transform has modulus
 \[
  |(2N-2\pi\ii)^{-\ii\omega}|=\e^{-\omega\arctan(\pi/N)}\approx\e^{-\pi\omega/N}.
 \]
@@ -347,13 +346,12 @@ rectangles and not only at real frequencies.
 
 \subsection{Idea of the identification}\label{identidea}
 To prove the identification theorems, we pass to negative values of $s$, that is, to negative
-times $1/s$ of the heat flow. Although the MMSE itself cannot be continued in this way, the
+times $1/s$ of the heat flow. The MMSE itself is in general not analytic at zero \cite{zhang} and cannot be continued in this way, but the
 integrand in a formula for it can. For a finitely supported law $A$ with masses $p_A(x)$, put
 $P_{A,0}(s,z)=\sum_xp_A(x)\e^{xz-sx^2/2}$. Then $M_A(s)$ is a Gaussian average, with
 variance $s$ in the variable $z$, of a rational expression in $P_{A,0}$ and its
-$z$-derivatives. This average makes no sense for $s<0$, and $M_A$ is not analytic
-at zero in general, but the integrand is jointly analytic near $s=0$. Given two finitely supported laws, let $F$ be
-the even part in $z$ of the difference of their integrands, up to a factor of two. We
+$z$-derivatives. This average makes no sense for $s<0$, but the integrand is jointly analytic near $s=0$. Given two finitely supported laws, let $F$ be
+twice the even part in $z$ of the difference of their integrands. We
 show in Lemma~\ref{period} that, if the two MMSE functions agree to infinite order at zero,
 then the integral of
 \[
@@ -363,9 +361,9 @@ over suitable circles in the $z$-plane is exactly zero for small $s\ne0$. Indeed
 agreement removes every obstruction to finding a primitive in $z$ of the form
 $\e^{-z^2/(2s)}$ times a power series in $s$, and we show that this series converges.
 Unlike the real-line average, such a circle integral can be continued along $s=-t$ to
-$t=+\infty$. As $t\to+\infty$, the terms $\e^{xz+tx^2/2}$ are dominated by the two
-extreme sites of the support, and the residue at one complex zero of the sum of these
-two terms then detects the outermost difference between the two laws
+$t=+\infty$. Leaving aside point masses, we may translate each law so that its two extreme sites are opposite. As $t\to+\infty$, the terms
+$p_A(x)\e^{xz+tx^2/2}$ of these two sites dominate all others on the circle. After normalization the integrand has a limit, and a pole of this limit
+at one complex zero of the sum of the two terms detects the outermost difference between the two laws
 (Figure~\ref{fig:identidea}).
 
 \begin{figure}[t]
@@ -373,7 +371,8 @@ two terms then detects the outermost difference between the two laws
 \input{figures/06_identification}
 \caption{The idea of the identification of two finitely supported laws $A$ and $B$ (schematic). Above, the numbers
 $p_A(x)\e^{-sx^2/2}$, each panel on its own scale. Below, the path of integration in the $z$-plane, with
-crosses at zeros of the denominators. The integral over the real line gives $M_A-M_B$ for $s>0$, but for $s<0$ it diverges in general. The integral over the circle
+crosses at zeros of the denominators. For $s>0$ the integral over the real line is $M_A-M_B$ up to a positive factor, but for $s<0$ it diverges in general. If $M_A$ and $M_B$
+agree to infinite order at zero, then the integral over the circle
 vanishes for small $s\ne0$, and hence for all $s<0$, because no zero crosses the circle. As $s\to-\infty$ the
 two extreme sites dominate.}
 \label{fig:identidea}
@@ -381,25 +380,25 @@ two extreme sites dominate.}
 
 The same primitive on an interval $[-R,R]$ in place of a circle, combined with the
 maximum principle on a disc whose radius does not depend on $R$, gives
-Theorem~\ref{propagation}. For Theorem~\ref{finite}, it remains to rule out the possibility that the two MMSE
-functions agree at a sequence of points
-tending to infinity. A law with infinite compact support has arbitrarily close points in its
-support, and therefore its MMSE decays too slowly to match that of a finitely supported law. For two finitely supported laws we expand
-the difference in exponentials with a remainder uniform in the order of the expansion, which
+Theorem~\ref{propagation}. For Theorem~\ref{finite}, it remains to show that the MMSE functions of two incongruent laws, one with finite and the
+other with compact support, cannot agree at a sequence of points tending to infinity. A law with infinite compact support has arbitrarily close points in its
+support, and therefore its MMSE decays too slowly to match that of a finitely supported law. For two incongruent laws of finite support we expand
+the difference in exponentials with a remainder controlled uniformly in the order of the expansion, which
 gives Theorem~\ref{rates} and leaves only finitely many zeros. For Theorem~\ref{mixture} we
 remove the largest common Gaussian factor of the two mixtures, and the limit of $s$ times the
 MMSE as $s\to\infty$ then determines the total mass of the atoms that remain.
 
 \subsection{Related results}\label{sec:related}
 For two finitely supported laws, Koide \cite[Theorem~4.5]{koide} proves identification
-from the right derivatives of the MMSE at zero, and Badalov \cite[Theorem~1]{badalov}
-proves it from the expansion at zero or from equality for all sufficiently large $s$. Following Zhang \cite{zhang}, both use a
+from the right derivatives of the MMSE at zero, of which finitely many suffice when the numbers of atoms are bounded
+\cite[Theorem~7.2]{koide} (see Remark~\ref{orderbound}). Badalov \cite[Theorem~1]{badalov}
+proves identification from the expansion at zero or from equality for all sufficiently large $s$. Following Zhang \cite{zhang}, both use a
 Borel transform to pass from the expansion at zero to weighted residues, continue these residues to
 negative $s$, where the extreme sites dominate, and then follow zeros that move with $s$ and apply
 a uniqueness property of the heat equation. Our proof shares with theirs the
 singular part of the integrand, the vanishing of weighted contour integrals and the passage to negative $s$, and the choice of the circle in
 Lemma~\ref{circle} has a counterpart in \cite{badalov}. Its two main steps are different. In place of the Borel transform we use a convergent primitive in $z$, which shows directly that the
-integrals over fixed circles vanish (Lemma~\ref{period}). In place of moving zeros we use the residue at one
+integrals over fixed circles vanish (Lemma~\ref{period}). In place of moving zeros we use the pole at one
 fixed zero, which detects the outermost difference between the two laws (Lemma~\ref{test}). The primitive
 is also available for compactly supported laws and for Gaussian mixtures, and this leads to Theorem~\ref{propagation}.
 
@@ -419,21 +418,21 @@ moment-determinate laws with nonnegative cumulants. Mansanarez, Poly and Swan \c
 refine these formulas and treat symmetric moment-determinate laws under further
 conditions on the cumulants, including the Rademacher and uniform laws. Yamana
 \cite[Theorem~1.1(b)]{yamana} shows that Poisson, gamma and negative binomial laws are
-identified up to congruence among laws with all moments finite. This does not
-conflict with Theorem~\ref{main}, because the laws constructed there have infinite moments of
+identified up to congruence among laws with all moments finite. None of these results
+conflicts with Theorem~\ref{main}, because the laws constructed there have infinite moments of
 high order (Remark~\ref{highmoments}).
 
 For Gaussian mixtures, Koide \cite[Theorems~5.1, 6.1 and~6.2]{koide} obtains
 identification from the derivatives at zero when each mixture has a common component
 variance, when each has a unique component of maximal variance, or when the
-variance--mean pairs of each are collinear. By contrast, Theorem~\ref{mixture} imposes
-the common-variance assumption on only one of the two laws.
+variance--mean pairs of each are collinear. In the first of these cases, Theorem~\ref{mixture} imposes
+the assumption on only one of the two laws; it does not cover the other two cases.
 
-The analyticity of a single MMSE function at zero is studied by Zhang \cite{zhang}.
-Other questions about entropy along the heat flow concern the shape of a single function
-\eqref{entropyfunction}, and recent counterexamples are due to Gu and Sellke \cite{gs}, for
-the signs of its derivatives, and to Zou, Fan, Gao and Wang \cite{hex}, for the
-log-convexity of the Fisher information in dimension two.
+Zhang \cite{zhang} proves that, for laws with $\E\e^{\beta X^2}<\infty$ for some $\beta>0$, the MMSE function is
+analytic at zero only if the law is Gaussian or a point mass.
+Other questions concern the shape of the entropy of a single law along the heat flow, on the line or in higher
+dimension. Recent counterexamples are due to Gu and Sellke \cite{gs}, on the signs of its derivatives, and to
+Zou, Fan, Gao and Wang \cite{hex}, on the log-convexity of the Fisher information in dimension two.
 
 The first version of this article \cite{preprint} contains further results on finite
 sampling, among them the sharp number of values of the MMSE that identify laws with at
@@ -448,8 +447,7 @@ Sections~\ref{packets}--\ref{residue} study the response to a rare atom, which i
 Section~\ref{approximation} to prove Proposition~\ref{synthesis}.
 Sections~\ref{contoursec}--\ref{mixproof} contain the identification theorems and, apart
 from Lemma~\ref{elementary}\ref{el4} and the identity \eqref{heat}, can be read
-independently of the construction. Finally, Section~\ref{formal} describes the formal verification. The word \textsf{Lean} in the margin links a
-statement to its formal proof. Figure~\ref{fig:map} shows how the sections
+independently of the construction. Finally, Section~\ref{formal} describes the formal verification. Figure~\ref{fig:map} shows how the sections
 depend on one another.
 
 \begin{figure}[t]

@@ -5,8 +5,8 @@ where $L$ is sufficiently large, and $f=b_P-b_Q$. On each unit interval of the f
 axis we divide $\wt f$ by a transform $t_N$ that does not vanish nearby, or by a
 combination of two of them. We then approximate the localized quotient by a finite sum
 of exponentials $\e^{-\ii vu}$, so that multiplication by $t_N$ turns each exponential
-into the transform of a translate of $T_N$. The width of the rectangle on which the quotient is
-holomorphic controls the localization, while its height controls the size of the
+into the transform of a translate of $T_N$. The quotient is holomorphic on a rectangle around the
+unit interval. The width of this rectangle controls the localization, and its height controls the size of the
 translations.
 
 \subsection{Local inversion}
@@ -16,8 +16,7 @@ For $j\in\Z$ let
 \]
 Only the $j$ with $|j|\le60000L^2$ will matter. Fix $N_0$ so large that the conclusions
 of Lemma~\ref{upper}\ref{up1} and Lemma~\ref{nonvanish}\ref{nv1} hold and $P_N,Q_N$ are
-positive for $N\ge N_0$. We may increase $N_0$ later, by an amount that does not depend
-on $L$.
+positive for $N\ge N_0$. The number $N_0$ does not depend on $L$.
 
 \begin{lemma}\label{inversion}\lean{jinv}
 For all sufficiently large $L$ and all integers $j$ with $|j|\le60000L^2$ there are
@@ -113,7 +112,8 @@ Lemma~\ref{partition} and $W(j)\le\exp(2\sqrt{60000\pi}\,L)\le\e^{900L}$.
 
 \subsection{Approximation by exponentials}
 
-We next show that any function that is holomorphic near $\mathcal R_j$ and satisfies \eqref{tinyg}--\eqref{edgeg} can be approximated on a large real interval by a short exponential sum with small
+Next, let $g$ be any function that is holomorphic near $\mathcal R_j$ and satisfies \eqref{tinyg}--\eqref{edgeg}. We show that the restriction of $g$
+to $[j-\sw,j+\sw]$, extended by zero to $\R$, can be approximated on a large real interval by an exponential sum with at most $\e^{L/1000}$ terms and small
 coefficients. The proof is illustrated in Figure~\ref{fig:window}.
 
 \begin{figure}[t]
@@ -121,8 +121,8 @@ coefficients. The proof is illustrated in Figure~\ref{fig:window}.
 \input{figures/13_window}
 \caption{The rectangle $\mathcal R_j$ with the bounds \eqref{tinyg}--\eqref{edgeg} for $g$ (not to
 scale). Since $g$ is negligible in the shaded parts near the vertical sides, only the integrals
-over the two horizontal sides matter in Cauchy's formula. They are written as a sum of
-exponentials, and the coefficients of this sum are bounded by moving the integrals to the real
+over the two horizontal sides matter in Cauchy's formula. They are approximated by a sum of
+exponentials, and the coefficients of this sum are integrals that we bound by moving them to the real
 segment, where $g$ is small.}
 \label{fig:window}
 \end{figure}
@@ -175,7 +175,7 @@ at most
 \]
 By \eqref{bigg} both errors remain below $\e^{-6000L}$ after multiplication by $g(z)$
 and integration over $\partial^\pm$. Hence for $|u|\le4\cdot10^6L^2$, \eqref{horizontalcauchy} holds with the error
-$\e^{-3000L}$ if the integral there is replaced by
+$\e^{-3000L}$ if the integral there, together with its factor $1/(2\pi\ii)$, is replaced by
 \[
  \mathsf E(u)=\sum_{\sigma=\pm1}\sum_i\Big(-\frac{\sigma\varpi_i}{2\pi}\int_{\partial^\sigma}g(z)\,\e^{\ii\sigma zy_i}\dd z\Big)\e^{-\ii\sigma y_iu}.
 \]
@@ -213,7 +213,7 @@ $N_{j,\ell}$ for the index $N_\ell$ associated with $j$, we sum \eqref{window} t
 \begin{equation}\label{summed}
  \sup_{u\in\R}W(u)\,\Big|\wt f(u)-\sum_{j,\ell}\mathsf E_{j,\ell}(u)\,t_{N_{j,\ell}}(u)\Big|\le\e^{-2200L}.
 \end{equation}
-Each term in the sum has the form $c\,\e^{-\ii vu}t_N(u)$ with $c\in\C$,
+When the sums $\mathsf E_{j,\ell}$ are written out, each term in \eqref{summed} has the form $c\,\e^{-\ii vu}t_N(u)$ with $c\in\C$,
 $|v|\le L/10$ and $N\in[N_0,500L]$. The map
 $\psi(u)\mapsto\frac12(\psi(u)+\overline{\psi(-u)})$ fixes the transforms of real
 functions, does not increase the weighted supremum, and replaces each coefficient $c$ by
@@ -223,11 +223,12 @@ the transform of the function $c\,T_N(\cdot-v)$.
 \emph{Normalization.} To express each packet $T_N$ in terms of probability measures, set
 $A^+=P_N/(1+q_N)$ and $A^-=Q_N/(1+q_N)$. These probability measures match $m$ moments,
 are supported in $[-d,d]$ with $d=m+1$, have sites at distance at least one, and have atoms of mass at least $\e^{-1000L}$ because $N\le500L$. Since
-$c\,T_N=c(1+q_N)(b_{A^+}-b_{A^-})$, the bound \eqref{summed} takes the form
-\eqref{batch} with real weights $w_i=-c_i(1+q_{N_i})$. There are at most
-$O(L^2)\e^{L/1000}\le\e^{L/100}$ terms, and
+$c\,T_N=c(1+q_N)(b_{A^+}-b_{A^-})$, we number the terms in \eqref{summed} consecutively as
+$c_i\,\e^{-\ii v_iu}t_{N(i)}(u)$, and the bound \eqref{summed} takes the form
+\eqref{batch} with real weights $w_i=-c_i(1+q_{N(i)})$. There are at most
+$CL^2\e^{L/1000}\le\e^{L/100}$ terms, and
 \[
- \sum_i|w_i|\le O(L^2)\,\e^{-0.95L}\le\e^{-9L/10}.
+ \sum_i|w_i|\le CL^2\,\e^{-0.95L}\le\e^{-9L/10}.
 \]
 Finally, discard all terms with $|w_i|<\e^{-2000L}$. By \eqref{allt} this changes the
 weighted supremum by at most $\e^{L/100}\e^{-2000L}\e^{L/100}$. The total error is at

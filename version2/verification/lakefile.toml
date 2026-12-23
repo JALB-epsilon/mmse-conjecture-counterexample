@@ -1,10 +1,10 @@
-name = "mmse_journal_export"
-defaultTargets = ["journal_export"]
+name = "mmse_article_export"
+defaultTargets = ["article_export"]
 
 [[lean_lib]]
 name = "Export"
 
 [[lean_exe]]
-name = "journal_export"
-root = "JournalExport"
+name = "article_export"
+root = "ArticleExport"
 supportInterpreter = true

@@ -7,7 +7,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped Real Topology
 
-namespace Journal
+namespace Article
 
 /-- The Gaussian kernel. -/
 def ker (s y u : ℝ) : ℝ := Real.exp (-(s * (y - u) ^ 2 / 2))
@@ -304,4 +304,4 @@ theorem B_copy (P : Measure ℝ) [IsFiniteMeasure P] {w : ℝ} (hw : 0 < w) (c v
 #print axioms B_mono
 #print axioms B_limit
 #print axioms B_copy
-end Journal
+end Article

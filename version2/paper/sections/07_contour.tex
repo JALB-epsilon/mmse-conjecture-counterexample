@@ -18,8 +18,8 @@ This function is homogeneous of degree one. For a law $A$ on $\R$ let
 for those complex $s,z$ for which the integral converges absolutely, and write $P_{A,0}$
 for its first coordinate. We let $M_A$ be the MMSE of a random variable $X$ with law $A$.
 For $s>0$ the density of $\sqrt s\,X+Z$ at $y$ is $\phi(y)P_{A,0}(s,\sqrt s\,y)$, and
-the first two conditional moments of $X$ are the quotients of the other two coordinates
-of $P_A$ by $P_{A,0}$. With $z=\sqrt s\,y$ we obtain
+the first two conditional moments of $X$ given $\sqrt s\,X+Z=y$ are the quotients of the other two coordinates
+of $P_A$ by $P_{A,0}$ at the point $(s,\sqrt s\,y)$. With $z=\sqrt s\,y$ we obtain
 \begin{equation}\label{representation}
  M_A(s)=\frac1{\sqrt{2\pi s}}\int_\R\e^{-z^2/(2s)}\,\loss(P_A(s,z))\dd z\qquad(s>0).
 \end{equation}
@@ -40,8 +40,8 @@ $\{0\}\times\R$, and $F$ is even in $z$. By \eqref{representation},
 \[
  \int_\R\e^{-z^2/(2s)}F(s,z)\dd z=2\sqrt{2\pi s}\,\big(M_A(s)-M_B(s)\big)\qquad(s>0).
 \]
-The symmetrization only doubles this integral, and Lemma~\ref{constants}
-requires $F$ to be even. If $M_A$ and $M_B$ agree to
+The symmetrization in $z$ only doubles the integral from \eqref{representation}, and it makes $F$ even, as
+Lemma~\ref{constants} below requires. If $M_A$ and $M_B$ agree to
 infinite order at zero along a sequence $s_k\downarrow0$, then for every fixed $r>0$ and every
 $n\ge0$
 \begin{equation}\label{flat}
@@ -159,10 +159,10 @@ singularities.
 \subsection{Continuation to negative $s$}
 If $F$ stays holomorphic near $(-t,z)$ for $z\in\Gamma$ and all $t>0$, then
 \eqref{periodzero} persists for $s=-t$ by analytic continuation. As $t\to\infty$ the
-Gaussian factor $\e^{z^2/(2t)}$ tends to one, and after $F$ is multiplied by a suitable power of $\e^t$ the integral detects a pole of its limit.
+Gaussian factor $\e^{z^2/(2t)}$ tends to one, and after multiplication of $F(-t,z)$ by a suitable factor $\e^{\sigma t}$ the integral detects a pole of the limit function.
 
 \begin{lemma}\label{test}\lean{pole}
-Suppose that \eqref{periodzero} holds for all $s\in(-s_0,0)$ with some $s_0>0$, and that
+Let $\Gamma\subset\C$ be a circle. Suppose that \eqref{periodzero} holds for all $s\in(-s_0,0)$ with some $s_0>0$, and that
 $F$ is holomorphic near every point $(-t,z)$ with $t>0$ and $z\in\Gamma$. Let $w$ lie
 inside $\Gamma$ and let $-w$ lie outside the closed disc bounded by $\Gamma$. Suppose
 that for some $\sigma\in\R$ and $\epsilon>0$

@@ -18,7 +18,7 @@ Mellin integral
 with $G_N,\cE_N$ from \eqref{split}. The logistic factor in the model \eqref{model} has
 its first pole below the real axis at $s=2(N+\log\cosh z)-2\pi\ii$. At $z=0$ the
 argument of this pole is $-\arctan(\pi/N)$, and \eqref{modulus} gives a contribution of
-size $\e^{-N+o(1)}$, up to powers of $N$. With the factor $q_N$ this is the size
+size $\e^{-N}$, up to powers of $N$. With the factor $q_N$ this is the size
 $\e^{-2N}$ claimed in \eqref{high}. The proof has three steps: we reduce to the model on
 a contour starting at $\re s=\frac32N$, shift the contour across the first pole, and
 integrate the residue over $z$. The last step is the delicate one, because the residues
@@ -26,7 +26,9 @@ at different $z$ cancel to a large extent and $\tanh^2z$ vanishes at $z=0$, wher
 main contribution arises.
 
 \subsection{Reduction to the model}
-Put $S_0=\frac32N$ and $\beta=5\pi/S_0$. Let $\Gamma$ be the path that runs vertically
+Put $S_0=\frac32N$ and $\beta=5\pi/S_0$. Since $S_0>N$, the error in \eqref{replacement} is exponentially smaller than
+$\e^{-2N}$ on the half-line $s\ge S_0$ and on the segment from $S_0-5\pi\ii$ to $S_0$. Since $S_0<2N$, the poles of the
+logistic factor for real $z$ lie to the right of the line $\re s=S_0$. Let $\Gamma$ be the path that runs vertically
 from $S_0-5\pi\ii$ to $S_0$ and then along the real axis to $+\infty$
 (Figure~\ref{fig:contours}, left). The level $-5\pi$ lies between the
 imaginary parts $-2\pi$ and $-6\pi$ of the first two poles below the real axis. Define
@@ -73,8 +75,7 @@ the sloping segment therefore contributes $O(\e^{-3N})$.
 
 On $\Gamma$ we treat $\cE_N$ and $G_N$ separately. The function $\cE_N$ is holomorphic
 near every point $s\ne0$ of the sector $|\im s|\le c_0\re s$, and it is bounded there by
-$C\e^{-|s|/128}$, by \eqref{spacing} with a fixed $\kappa$. We rotate its integral from
-$\Gamma$ to the ray $s=(1-\ii\beta)r$, $r\ge S_0$, which starts at the same point. The
+$C\e^{-|s|/128}$, by \eqref{spacing} with a fixed $\kappa$. In its integral we deform $\Gamma$ into the ray $s=(1-\ii\beta)r$, $r\ge S_0$, which starts at the same point. The
 exponential factor from \eqref{modulus} is the same as on the sloping segment, so the
 $\cE_N$ integral over $\Gamma$ is also $O(\e^{-3N})$. For $G_N$ we apply
 \eqref{replacement} on $\Gamma$, where $S=\re s\ge S_0$ and $\arg s\le0$, so replacing $G_N$
@@ -181,7 +182,7 @@ and
 \[
  \omega\arg p(z)=-\omega\arctan\frac{3\pi}A\le-\frac{2.9N^2}{N+r}.
 \]
-With $r=uN$ the sum of the two exponents is at most $1-N(2.9+0.24u^2)/(1+u)$. For
+With $r=uN$ the exponent $\omega\arg p(z)-\re(z^2/(2p(z)))$ is therefore at most $1-N(2.9+0.24u^2)/(1+u)$. For
 $u\ge0$,
 \[
  2.9+0.24u^2-(1+u)(1.2+0.02u)=0.22u^2-1.22u+1.7>0,
@@ -210,8 +211,7 @@ $p((1-\ii)r)=p_0(1+w)$ and
  =\frac{\lambda}{N(N-\pi\ii)}\,\ell(r)\,\frac{\log(1+w)}w
  \longrightarrow-\frac\ii\pi\,\ell(r)
 \]
-uniformly on $[0,2\pi]$ because $\lambda=-\ii N^2/\pi+O(1)$, where the quotients are extended
-continuously to $r=0$ and $w=0$. The real part of the limit
+uniformly on $[0,2\pi]$ because $\lambda=-\ii N^2/\pi+O(1)$. Here the quotients are extended continuously to $r=0$ and $w=0$. The real part of the limit
 is $\im\ell(r)/\pi$, which is bounded above by a negative constant. Consequently
 \[
  \bigg|\frac{p((1-\ii)r)^\lambda}{p_0^\lambda}\bigg|\le\e^{-cNr^2}\qquad(0\le r\le2\pi)

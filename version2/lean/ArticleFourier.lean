@@ -8,7 +8,7 @@ import UTInverse
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology Real
-namespace MMSE.Journal
+namespace MMSE.Article
 open Complex (I)
 open Inverse
 
@@ -67,4 +67,4 @@ theorem inversion {d : ℝ} (p : Pattern 1000000 d) (H : ℝ) :
 #print axioms residual_transform
 #print axioms reduction
 #print axioms inversion
-end MMSE.Journal
+end MMSE.Article

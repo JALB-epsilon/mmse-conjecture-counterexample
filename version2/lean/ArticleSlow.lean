@@ -5,7 +5,7 @@ larger error at every sufficiently high signal-to-noise ratio -/
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped Topology
-namespace MMSE.Journal
+namespace MMSE.Article
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
@@ -37,4 +37,4 @@ theorem finite_lt_compact_channel {Ω Ξ : Type*} [MeasurableSpace Ω] [Measurab
   exact ((A.formula s).2.trans_lt h).trans_eq (B.formula s).2.symm
 
 #print axioms finite_lt_compact_channel
-end MMSE.Journal
+end MMSE.Article

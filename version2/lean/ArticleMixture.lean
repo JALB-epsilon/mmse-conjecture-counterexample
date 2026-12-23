@@ -8,7 +8,7 @@ with the explicit expression `Mix.Q`. Here the two are identified. -/
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped Topology Real NNReal ENNReal
-namespace MMSE.Journal
+namespace MMSE.Article
 open SamplingLaw SamplingLaw.Component
 
 private lemma cmul (μ : Measure ℝ) (r : ℂ) (f : ℝ → ℂ) : (∫ x, r * f x ∂μ) = r * ∫ x, f x ∂μ :=
@@ -225,4 +225,4 @@ theorem mixture_growth (a : ℝ) (ha : 0 ≤ a) :
 
 #print axioms mixture_integrand
 #print axioms mixture_growth
-end MMSE.Journal
+end MMSE.Article

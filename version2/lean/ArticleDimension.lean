@@ -1,4 +1,4 @@
-import JournalNoise
+import ArticleNoise
 import Mathlib.Probability.Distributions.Gaussian.Real
 
 /-! # Remark 3.5: laws carried by a line in a space of higher dimension -/
@@ -6,7 +6,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Set
 open scoped Real
 
-namespace Journal
+namespace Article
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {k : ℕ}
 
@@ -222,4 +222,4 @@ theorem vector_entropy (ρ : Measure ℝ) {t : ℝ} (ht : 0 < t) (h₀ : Integra
 #print axioms vector_mmse
 #print axioms vector_incongruent
 #print axioms vector_entropy
-end Journal
+end Article

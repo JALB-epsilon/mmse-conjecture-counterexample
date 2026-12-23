@@ -8,7 +8,7 @@ import NBase
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology Real
-namespace MMSE.Journal
+namespace MMSE.Article
 open Complex (I)
 
 /-- Proposition 3.2, with the existence of the radius `d`. -/
@@ -40,4 +40,4 @@ def representation {μ : Measure ℝ} [IsProbabilityMeasure μ]
 #print axioms approximation
 #print axioms first_pole
 #print axioms representation
-end MMSE.Journal
+end MMSE.Article

@@ -29,7 +29,7 @@ has less weight than the two neighbors together while $s<2N$, and more when $s>2
 \centering
 \input{figures/11_rare_atom}
 \caption{The rare atom between its two neighbors. The curves in the first two panels are
-the terms $p(u)\e^{-s(y-u)^2/2}$ of the density of the observation for $u=-1,0,1$, where
+the terms $p(u)\e^{-s(y-u)^2/2}$ of $D_{P_N}(s,y)$ for $u=-1,0,1$, where
 $p(u)$ is the mass at $u$. Near $y=0$ the shaded term of the rare atom is smaller
 than the sum of the other two for $s<2N$ and larger for $s>2N$. The last panel shows, for these three sites, the
 conditional probability that an observation at $y=0$ comes from $\pm1$. It is drawn for a larger
@@ -43,9 +43,10 @@ three more constants,
  \sk=250000,\qquad \sw=200000,\qquad \sh=100000 .
 \]
 In Section~\ref{approximation} we use rectangles of half-width $\sw$ and half-height
-$\sh$ in the frequency plane. The estimates of this section hold on the larger scale
-$\sk$. What matters is that $\sk<(m-2)/3$, so that matching $m$ moments controls the
-transforms in the strip $|\im\zeta|\le\sk$. Constants may depend on these numbers.
+$\sh$ in the frequency plane. The estimates for the transforms of $T_N$ in this section hold on larger rectangles, with
+$\sk$ in place of $\sw$ and $\sh$. What matters is that $\sk<(m-2)/3$. This is used in the proof of \eqref{gate}, and it implies
+the condition $\sk+2<m/2$ in the proof of Lemma~\ref{upper}\ref{up1}, so that matching $m$ moments controls these
+transforms in the strip $|\im\zeta|\le\sk$. Constants may depend on $\sk$, $\sw$ and $\sh$.
 
 \subsection{Upper bounds}
 We first record upper bounds for the transforms of $T_N$ and of the profile differences
@@ -76,7 +77,7 @@ $s\in\cS_\kappa$ and put $d=m+1$, so that all sites lie in $[-d,d]$. We claim th
 \end{equation}
 If $|s|\le d^{-2}$, then \eqref{cancel} with one group gives the bound
 $\poly(N)q_N|s|^{m/2}$, and $m/2>\sk+2$. If $d^{-2}\le|s|\le256N$, we use \eqref{two}:
-by \eqref{guard} both conditional means are bounded by $\poly(N)$, $\|P_N-Q_N\|_\TV\le Cq_N$, and $\int\e^{-S(y-u)^2/2}\dd y=\sqrt{2\pi/S}$ with $S=\re s$. Hence
+both conditional means are bounded by $\poly(N)$ because of \eqref{guard}, $\|P_N-Q_N\|_\TV\le Cq_N$, and $\int\e^{-S(y-u)^2/2}\dd y=\sqrt{2\pi/S}$ with $S=\re s$. Hence
 the left side of \eqref{packetpoint} is at most $\poly(N)q_N|s|$, which suffices because
 every fixed power of $|s|^{\pm1}$ is at most $\poly(N)$ in this range. Finally, if
 $|s|\ge256N$, then \eqref{spacing} with $\delta=1$ bounds each risk by
@@ -227,7 +228,7 @@ product of the bounded functions $(\Phi'/\Phi)^2$ and $\Phi/(\Phi+q)$. On replac
  =\frac{\Phi_r'\Phi_*-\Phi_*'\Phi_r}{\Phi\,\Phi_*},\qquad
  \frac\Phi{\Phi+q}-\frac{\Phi_*}{\Phi_*+q}=\frac{q\,\Phi_r}{(\Phi+q)(\Phi_*+q)} .
 \]
-By \eqref{phiguard} both differences are at most $C\e^{S(|y|-3/2)}$ for $|y|\le\frac32$;
+By \eqref{phiguard} both differences have modulus at most $C\e^{S(|y|-3/2)}$ for $|y|\le\frac32$;
 for real $s$, including $s>\frac32N$, we use the positivity of all terms instead of the
 bounds for $q/\Phi$ and $q/\Phi_*$. For $|y|>\frac32$ this bound on both differences
 holds trivially. Since $\dd z=s\dd y$, we conclude that
@@ -273,12 +274,12 @@ $(U_N-U_{hN})(Nv)\to-\mathbf 1_{(2,2h)}(v)$ for $v\notin\{2,2h\}$.
  \dd(\delta_0-V)(u)\dd y ,
 \end{equation}
 where the means are taken at $(s,y)$. Hence $|U_N|\le C$ on $(0,\infty)$. To justify
-passing to the limit under the integral sign, we split the domain into four ranges of
-$s$ (equivalently, of $v=s/N$).
+passing to the limit under the integral sign, we split the domain into the four ranges
+$0<s\le1$, $1\le s\le N$, $N\le s\le256hN$ and $s\ge256hN$. In terms of $v=s/N$ the last two are $1\le v\le256h$ and $v\ge256h$.
 
-If $0<s\le N$, then $\Phi(s,sy)\ge a\e^{-s/2}$ and $q_N/\Phi\le\e^{-N/2}$, so the mean
-of $P_N$ differs from that of $P_0$ by at most $C\e^{-N/2}$, while the mean of $Q_N$
-differs from that of $P_0$ by at most $Cq_N$. The same estimates hold with $hN$ in place
+If $0<s\le N$, then $\Phi(s,sy)\ge a\e^{-s/2}$ and $q_N/\Phi\le\e^{-N/2}$, so the conditional mean
+$m_{P_N}$ differs from $m_{P_0}$ by at most $C\e^{-N/2}$, while $m_{Q_N}$
+differs from $m_{P_0}$ by at most $Cq_N$. The same estimates hold with $hN$ in place
 of $N$, and since the signed measure in \eqref{Uformula} does not depend on $N$,
 \[
  |U_N(s)-U_{hN}(s)|\le C\e^{-N/2}\qquad(0<s\le N).
@@ -290,7 +291,7 @@ For $0<s\le1$ we also have $|U_N(s)|\le\poly(N)s^{m/2-1}$. With $d=m+1$, this fo
 Since $(m-2)/3>\sk$, the contribution of $s\le1$ to the integral is at most
 $\poly(N)\e^{-N/6}$, and that of $1\le s\le N$ is at most $\poly(N)\e^{-N/2}$. On
 $1\le v\le256h$ the integrand is bounded, so dominated convergence applies. Finally, for
-$v\ge256h$, \eqref{spacing} implies that the four risks are at most $\poly(N)\,\e^{-Nv/128}$. Since $hN\le Nv/256$, we obtain
+$v\ge256h$, \eqref{spacing} implies that the four risks $B_{P_N}$, $B_{Q_N}$, $B_{P_{hN}}$ and $B_{Q_{hN}}$ at $s=Nv$ are at most $\poly(N)\,\e^{-Nv/128}$. Since $hN\le Nv/256$, we obtain
 $|U_N(Nv)|+|U_{hN}(Nv)|\le\poly(N)\,\e^{hN-Nv/128}\le\poly(N)\,\e^{-Nv/256}$, so this tail also tends to
 zero. Combining the four ranges proves \eqref{gate}.
 

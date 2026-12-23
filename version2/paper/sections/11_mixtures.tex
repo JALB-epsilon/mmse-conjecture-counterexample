@@ -17,7 +17,7 @@ The lemma is a special case of a formula of Wu and Verd\'u for the MMSE dimensio
 % The three tables belong to Section 12. They stand here so that they come before the declarations.
 \begin{table}[!t]
 \small
-\caption{Results of the introduction}\label{tab:main}
+\caption{Results of the introduction and their Lean declarations (Section~\ref{formal})}\label{tab:main}
 \begin{tabular}{@{}ll@{}}
 \hline
 Result&Lean declaration\\
@@ -42,7 +42,7 @@ Corollary~\ref{entropy}, mixtures&\leanname{mixture}\\
 
 \begin{table}[!t]
 \small
-\caption{Steps of the proofs}\label{tab:steps}
+\caption{Steps of the proofs and their Lean declarations (Section~\ref{formal})}\label{tab:steps}
 \begin{tabular}{@{}ll@{}}
 \hline
 Step&Lean declaration\\
@@ -95,7 +95,7 @@ Lemma~\ref{dimension-limit}&\leanname{dimension}\\
 
 \begin{table}[!t]
 \small
-\caption{Statements formalized for this version}\label{tab:new}
+\caption{Statements formalized for this version (Section~\ref{formal})}\label{tab:new}
 \begin{tabular}{@{}ll@{}}
 \hline
 Statement&Lean declaration\\
@@ -138,7 +138,7 @@ Lemma~\ref{slow}&\leanname{jslow}\\
 \begin{proof}
 For the lower bound, suppose that the component label is revealed to the observer, which
 can only decrease the error. A component of variance $b$ then has error $b/(1+sb)$, and
-therefore $\liminf sM_U(s)\ge\varrho_U$.
+therefore $\liminf_{s\to\infty}sM_U(s)\ge\varrho_U$.
 
 For the upper bound, put $\mathcal Y=\sqrt s\,U+Z$. As $\sqrt s\,U=\mathcal Y-Z$, the
 number $sM_U(s)$ is the smallest mean-square error in estimating $Z$ from $\mathcal Y$.

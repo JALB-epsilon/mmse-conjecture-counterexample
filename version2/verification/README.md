@@ -1,6 +1,6 @@
 # Checks of the Lean files for the second version
 
-Five proof checkers accepted the files in [`../lean`](../lean) on 2026-12-23. These files contain 188 declarations, of which 170 are theorems. The root `Journal.lean` only imports the others.
+Five proof checkers accepted the files in [`../lean`](../lean) on 2026-12-23. These files contain 188 declarations, of which 170 are theorems. The root `Article.lean` only imports the others.
 
 | Checker | Result | Record |
 |---|---|---|
@@ -28,14 +28,14 @@ python3 verification/prepare_replay.py "$work/lean4lean"
 git clone https://github.com/leanprover/lean4export.git "$work/export"
 git -C "$work/export" checkout --detach cb4cd708e90f35252735c662bc97b55980d780a4
 mkdir "$work/driver"
-cp "$work/export/Export.lean" version2/verification/JournalExport.lean version2/verification/lakefile.toml lean-toolchain "$work/driver"
-(cd "$work/driver" && lake build journal_export)
+cp "$work/export/Export.lean" version2/verification/ArticleExport.lean version2/verification/lakefile.toml lean-toolchain "$work/driver"
+(cd "$work/driver" && lake build article_export)
 
 cd version2/lean
-modules="$(ls *.lean | sed 's/\.lean$//' | grep -v '^Journal$')"
-lake env leanchecker -v Journal $modules
-lake env "$work/lean4lean/.lake/build/bin/project_replay" Journal $modules
-lake env "$work/driver/.lake/build/bin/journal_export" "$work/inventory.json" Journal $modules > "$work/all.ndjson"
+modules="$(ls *.lean | sed 's/\.lean$//' | grep -v '^Article$')"
+lake env leanchecker -v Article $modules
+lake env "$work/lean4lean/.lake/build/bin/project_replay" Article $modules
+lake env "$work/driver/.lake/build/bin/article_export" "$work/inventory.json" Article $modules > "$work/all.ndjson"
 "$readers/con-ron" --verified --jobs=3 "$work/all.ndjson"
 "$readers/con-leche" --verified --jobs=3 "$work/all.ndjson"
 ```

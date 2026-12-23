@@ -37,8 +37,8 @@ sufficiently small complex $s\ne0$.
 \centering
 \input{figures/14_circle}
 \caption{The circle $\Gamma$ of Lemma~\ref{circle} with the numbers $H$ and $\eta$ from its proof ($\eta$ is enlarged). The crosses are the zeros of $E(z)$ and the small circles those of $E(-z)$.
-The sums in \eqref{terms} do not vanish on $\Gamma$ for two different reasons, one outside the shaded strip and one
-inside it, where $\Gamma$ stays close to the lines $\im z=0$ and $\im z=2H$.}
+The sums in \eqref{terms} do not vanish on $\Gamma$. Outside the shaded strip $|\re z|\le r_0$ one term dominates the
+others. Inside it, $\Gamma$ stays close to the lines $\im z=0$ and $\im z=2H$, where all terms have positive real part.}
 \label{fig:circle}
 \end{figure}
 
@@ -66,8 +66,8 @@ $|\cos\alpha-\cos\beta|\le|\alpha-\beta|$, the cosine of $x\im z$ is at least $\
 these points. Every term therefore has positive real part and the sum does not vanish,
 for every $t\ge0$ and for $E_J$ as well.
 
-To verify the last assertion, note that the points of the segment from $0$ to $\ii\eta$
-have the same property. At $s=0$ the four denominators $P_{J,0}(0,\cdot)$ therefore have
+To verify the last assertion, note that at the points of the segment from $0$ to $\ii\eta$
+all terms in \eqref{terms} have positive real part as well. At $s=0$ the four denominators $P_{J,0}(0,\cdot)$ therefore have
 no zeros on the connected compact set formed by this segment and $\Gamma$. By
 \eqref{reflection} the function $F$ is jointly holomorphic near $\{0\}\times\mathcal U$ for a
 connected open neighborhood $\mathcal U$ of this set. Since \eqref{flat} holds,
@@ -105,10 +105,10 @@ Lemma~\ref{test} applied to $F$ with $\sigma=-\rho^2/2$ gives $\mathcal N(w)=0$,
 contradiction. By symmetry $\rho_A=\rho_B=\rho$.
 
 Suppose that $E_B(w)\ne0$ and $E_B(-w)\ne0$. Then the main term for $B$ in the analogue
-of \eqref{outer} is regular at $w$ and at $-w$. Multiplying numerator and denominator of
-the difference by the even function $E_B(z)E_B(-z)$, we again contradict
-Lemma~\ref{test}. Thus $E_B(w)=0$ or $E_B(-w)=0$, and replacing $B$ by $B^*$ if
-necessary, we may assume that $E_B(w)=0$. Then $p_B(-\rho)/p_B(\rho)=-\e^{2\rho w}=p/q$,
+of \eqref{outer} is regular at $w$ and at $-w$. Writing the difference of the two main terms with
+the even denominator $\mathcal D(z)E_B(z)E_B(-z)$, we again contradict
+Lemma~\ref{test}. Thus $E_B(w)=0$ or $E_B(-w)=0$. Replacing $B$ by $B^*$ does not change $F$, by \eqref{reflection}, and
+Lemma~\ref{circle} treats $B$ and $B^*$ alike, so we may assume that $E_B(w)=0$. Then $p_B(-\rho)/p_B(\rho)=-\e^{2\rho w}=p/q$,
 so $E_B=\lambda E$ for some $\lambda>0$. By \eqref{endpointloss} the main term for $B$
 is $\lambda$ times that for $A$. Applying Lemma~\ref{test} to the difference gives
 $(1-\lambda)\mathcal N(w)=0$, so $\lambda=1$ and

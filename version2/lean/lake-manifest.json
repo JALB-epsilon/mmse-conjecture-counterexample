@@ -123,6 +123,6 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "mmseJournal",
+ "name": "mmseArticle",
  "lakeDir": ".lake"
 }

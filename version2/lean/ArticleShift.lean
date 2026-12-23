@@ -11,7 +11,7 @@ open MeasureTheory Filter Set
 open scoped Real Topology
 open Complex (I)
 
-namespace Journal
+namespace Article
 
 /-- A line integral can be moved vertically if the integrand tends to zero uniformly in the strip. -/
 theorem line_shift {g : ℂ → ℂ} {v : ℝ}
@@ -203,4 +203,4 @@ theorem loss_value {κ : ℝ} (hκ : 1 < κ) :
 #print axioms horizontal
 #print axioms weight_loss
 #print axioms loss_value
-end Journal
+end Article

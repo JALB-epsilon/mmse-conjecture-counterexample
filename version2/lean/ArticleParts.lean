@@ -12,7 +12,7 @@ The library proves the parts of these statements in separate declarations. -/
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped Topology Real
-namespace MMSE.Journal
+namespace MMSE.Article
 open Inverse Inverse.GaussianWindow
 
 /-- Lemma 4.3. The measures `P_N` and `Q_N` are `p.left N` and `p.right N`, and `q_N` is
@@ -119,4 +119,4 @@ theorem finite_expandable {μ : Measure ℝ} [IsProbabilityMeasure μ] (hμ : μ
 #print axioms partition
 #print axioms local_approximation
 #print axioms finite_expandable
-end MMSE.Journal
+end MMSE.Article
